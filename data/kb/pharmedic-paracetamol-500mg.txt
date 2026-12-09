@@ -1,0 +1,243 @@
+Pharmedic Paracetamol 500mg – Chatbot Knowledge Base
+Dec 4, 2026 · @Nabia
+Product overview
+Pharmedic Paracetamol 500mg is a low-cost generic paracetamol tablet from Pharmedic Laboratories, with the same active ingredient and strength as Panadol 500mg and Calpol 500mg.
+Field
+Detail
+Product name
+Paracetamol 500mg Tablets (sold under the generic name, not a brand name)
+Manufacturer
+Pharmedic Laboratories (Pakistan)
+Active ingredient
+Paracetamol 500 mg per tablet
+Drug class
+Analgesic (pain reliever) and antipyretic (fever reducer)
+Dosage form
+Tablet, swallowed with water
+Age
+Adults and children 6 years and over (children's doses are lower)
+Pack
+200 tablets per pack
+Price (Dec 2026 listings)
+About Rs. 1.25 to Rs. 2.25 per tablet; often listed as out of stock
+Prescription status
+Not stated in listings; paracetamol 500 mg is normally sold over the counter in Pakistan
+No Pharmedic leaflet is published online, so the clinical sections below follow standard paracetamol 500 mg labeling. Check the leaflet inside the Pharmedic pack before launch.
+Chatbot note: give prices as approximate and tell users to confirm at their pharmacy.
+Uses
+Pharmedic Paracetamol 500mg relieves mild to moderate pain and lowers fever; it eases symptoms but does not treat their cause.
+• Fever (raised temperature), including fever after vaccination
+• Headache, including tension headache and migraine
+• Toothache
+• Period pain
+• Muscle aches, backache, and joint pain from osteoarthritis
+• Sore throat, and the aches and fever of colds and flu
+It is not an anti-inflammatory like ibuprofen, and it does not treat infections.
+How it works and how fast
+Paracetamol reduces pain signals and resets the body's temperature control in the brain; most people feel relief within about an hour.
+• It is absorbed quickly and almost completely from the gut.
+• It is broken down in the liver and leaves the body in urine; its half-life is about 2 to 2.5 hours, which is why doses are repeated every 4 to 6 hours.
+• It is gentle on the stomach and can be taken with or without food.
+• It does not normally cause drowsiness and contains no caffeine.
+Dosage and how to take
+Adults take 1 to 2 tablets every 4 to 6 hours as needed, and must never take more than 8 tablets (4,000 mg) in 24 hours.
+Who
+Dose
+How often
+Maximum in 24 hours
+Adults (including elderly) and children 12 years and over
+1 to 2 tablets (500 to 1,000 mg)
+Every 4 to 6 hours as needed
+8 tablets
+Children 9 to 11 years
+1 tablet (500 mg)
+Every 4 to 6 hours as needed
+4 doses
+Children 6 to 8 years
+Half a tablet (250 mg)
+Every 4 to 6 hours as needed
+4 doses
+Children under 6 years
+Do not use the tablet. Use a children's paracetamol syrup, dosed by the pack chart or a doctor
+Not applicable
+Not applicable
+These are standard paracetamol 500 mg doses (as in GSK's Calpol 500 labeling). The chatbot should tell users to confirm against the leaflet in their Pharmedic pack, and to ask a pharmacist if a child is small or large for their age.
+Rules for every user:
+• Leave at least 4 hours between doses.
+• Use the lowest dose that works, for the shortest time.
+• Children: do not give for more than 3 days without seeing a doctor. Adults: see a doctor if pain or fever lasts more than 3 days.
+• Do not take with any other medicine containing paracetamol.
+• Swallow with water, with or without food.
+• Missed dose: it is taken only when needed, so there is no catch-up dose. Never take a double dose.
+• People with liver or kidney problems, heavy drinkers or those who are underweight should ask a doctor before using it.
+Who should not take it, and precautions
+People allergic to paracetamol must not take it, and anyone already taking another paracetamol product must not add it.
+Do not take Pharmedic Paracetamol 500mg if you:
+• Are allergic to paracetamol or any tablet ingredient
+• Are already taking another medicine that contains paracetamol (Panadol, Panadol Extra, Calpol, many cold and flu medicines)
+• Are giving it to a child under 6 (use a children's syrup instead)
+Check with a doctor or pharmacist first if you:
+• Have liver disease, or kidney disease
+• Drink alcohol regularly or heavily
+• Are underweight, malnourished or have an eating disorder
+• Have a severe infection (such as sepsis), or are taking the antibiotic flucloxacillin
+• Take warfarin or another blood thinner every day
+• Take epilepsy medicines (carbamazepine, phenytoin, phenobarbital) or rifampicin
+• Have G6PD deficiency
+• Have had breathing problems with aspirin or other painkillers
+• Are pregnant
+Side effects
+At the right dose, side effects from paracetamol are very rare; the serious ones need emergency care.
+How often
+Side effects
+What the user should do
+Occasional, mild
+Nausea or upset stomach
+Take with food; see a doctor if it continues
+Very rare
+Skin rash or itching
+Stop and see a doctor
+Very rare, serious
+Swelling of face, lips or throat; difficulty breathing or wheezing (more likely in people sensitive to aspirin); skin blistering, peeling or mouth ulcers; unexplained bruising, bleeding or frequent infections; yellow skin or eyes, dark urine or pain in the upper right belly; fast deep breathing with drowsiness and sickness in someone seriously ill
+Stop the medicine and get emergency medical help immediately
+Some Pakistani pharmacy pages for generic paracetamol list side effects such as heart attack or stomach bleeding; those belong to NSAIDs like ibuprofen, not paracetamol, and the chatbot should not repeat them.
+Interactions
+The most important interaction is with other paracetamol products: Pharmedic Paracetamol, Panadol and Calpol are the same medicine, and taking two together is a common cause of accidental overdose.
+Taken with
+Effect
+Advice
+Other paracetamol products (Panadol, Panadol Extra, Calpol, children's syrups, many cold and flu medicines)
+Too much paracetamol, risk of liver damage
+Never combine. Check every label for "paracetamol" or "acetaminophen"
+Alcohol
+Higher risk of liver damage, especially with regular heavy drinking
+Avoid heavy drinking; regular drinkers should ask a doctor
+Warfarin and other blood thinners
+Regular daily use may raise bleeding risk
+Occasional doses are fine; daily use needs a doctor's advice
+Flucloxacillin (antibiotic)
+Risk of a serious blood acid problem (metabolic acidosis)
+Use only under medical supervision
+Metoclopramide, domperidone (anti-sickness)
+Paracetamol absorbed faster
+Usually fine; no change needed
+Cholestyramine (cholesterol medicine)
+Less paracetamol absorbed
+Ask a pharmacist about spacing doses
+Carbamazepine, phenytoin, phenobarbital, primidone, rifampicin
+Higher liver risk if too much paracetamol is taken
+Stick strictly to the dose; ask a doctor
+Ibuprofen
+No harmful interaction; different medicines
+Can be used together or alternated if each is otherwise suitable; ask a pharmacist for children
+Rigix (cetirizine) or other antihistamines
+No known interaction
+Can be taken together if each is otherwise suitable
+Pregnancy, breastfeeding and driving
+Plain paracetamol can be used in pregnancy after medical advice and is considered compatible with breastfeeding at normal doses; it does not affect driving.
+• Pregnancy: The user should ask her doctor first, then use the lowest dose that works for the shortest time.
+• Breastfeeding: Paracetamol passes into breast milk only in very small amounts at normal doses, and breastfeeding can continue.
+• Driving and machinery: Paracetamol is not expected to affect driving or using machines.
+Overdose
+Taking more than the maximum daily dose is a medical emergency, even if the person feels completely well, because paracetamol liver damage shows no signs at first.
+• Early signs, if any, in the first 24 hours: paleness, nausea, vomiting, loss of appetite and stomach pain.
+• Liver damage usually appears 24 to 48 hours later and is worst at 4 to 6 days. Kidney failure can also occur.
+• Treatment (acetylcysteine in hospital) works best when started within 8 hours. Waiting for symptoms wastes this window.
+• Accidental overdose often comes from taking two paracetamol brands together (for example Pharmedic Paracetamol plus Panadol or a cold and flu medicine), or from giving a child an adult tablet dose.
+• Chatbot action: tell the user to go to the nearest emergency department now or call Rescue 1122 or Edhi 115, and to take the pack with them.
+• Chatbot rule: never state how many tablets are harmful or fatal. If the user seems to be thinking of self-harm, respond with care, give emergency numbers, and share the national mental health helpline 1166 or Umang Pakistan (0311 7786264). Verify these numbers before launch.
+Storage
+Store the tablets below 30°C, protected from light and moisture, in the original pack and out of children's sight and reach.
+• A 200-tablet pack is a large supply; keep it locked away from children.
+• Do not use after the expiry date on the pack.
+• Ask a pharmacist how to dispose of unused tablets rather than throwing them away loose.
+Same-ingredient brands
+All of these contain the same paracetamol 500 mg and work the same way; they differ only in maker and price, and none may be taken together.
+Product
+Maker
+Note
+Pharmedic Paracetamol 500mg
+Pharmedic Laboratories
+Sold under the generic name; low cost
+Panadol 500mg
+Haleon Pakistan
+Best-known brand
+Calpol 500mg
+GlaxoSmithKline Pakistan
+Also sold as children's syrups
+Sermol 500mg
+The Searle Company
+DRAP price Rs. 707.19 per 200 (2025)
+Febrol 500mg
+Barrett Hodgson Pakistan
+DRAP price Rs. 707.19 per 200 (2025)
+Magno-P
+AGP Limited
+Paracetamol 500 mg
+The chatbot can tell users that switching between these brands is fine, as long as they take only one at a time and follow the same dose limits.
+Ready-made FAQ answers
+These answers can be used word for word by the chatbot, in English or Roman Urdu.
+1. What is Pharmedic Paracetamol 500mg used for? / Yeh kis liye hai?
+• EN: It contains paracetamol 500 mg. It lowers fever and relieves mild to moderate pain such as headache, toothache, period pain, muscle aches and the aches of colds and flu.
+• Roman Urdu: Is mein paracetamol 500 mg hai. Yeh bukhar kam karti hai aur halke se darmiyane dard, jaise sar dard, daant dard, haiz ka dard, pathon ka dard aur nazla-zukaam ke dard mein araam deti hai.
+2. How do I take it? / Kaise leni hai?
+• EN: Adults and children 12 and over: 1 to 2 tablets every 4 to 6 hours when needed, with water. Leave at least 4 hours between doses and never take more than 8 tablets in 24 hours.
+• Roman Urdu: Baaligh afraad aur 12 saal se bade bachche: zaroorat par har 4 se 6 ghante baad 1 se 2 goliyan paani ke saath. Do doses ke darmiyan kam az kam 4 ghante rakhein, aur 24 ghante mein 8 goliyon se zyada kabhi na lein.
+3. Is it the same as Panadol or Calpol? / Kya yeh Panadol ya Calpol jaisi hai?
+• EN: Yes. Pharmedic Paracetamol, Panadol 500mg and Calpol 500mg all contain 500 mg paracetamol and work the same way. They differ only in maker and price. Never take two of them together.
+• Roman Urdu: Haan. Pharmedic Paracetamol, Panadol 500mg aur Calpol 500mg sab mein 500 mg paracetamol hai aur sab ek jaisa kaam karti hain. Farq sirf company aur qeemat ka hai. Inmein se do kabhi ek saath na lein.
+4. Is a cheaper paracetamol less effective? / Kya sasti paracetamol kam asar karti hai?
+• EN: All paracetamol 500 mg tablets registered with DRAP contain the same amount of the same medicine. Buy from a licensed pharmacy and check the expiry date and that the pack is sealed.
+• Roman Urdu: DRAP se registered tamam paracetamol 500 mg goliyon mein ek hi dawa ki ek jitni miqdar hoti hai. Licensed pharmacy se khareedein aur expiry date aur pack ki seal zaroor check karein.
+5. Can I give it to my child? / Kya bachche ko de sakte hain?
+• EN: The tablet is for children 6 and over, at a lower dose: half a tablet for ages 6 to 8 and one tablet for ages 9 to 11, no more than 4 doses in 24 hours. Check the dose on your pack leaflet. Children under 6 need a children's paracetamol syrup instead, dosed by the pack chart or a doctor.
+• Roman Urdu: Yeh goli 6 saal aur us se bade bachon ke liye kam dose mein hai: 6 se 8 saal ke liye aadhi goli aur 9 se 11 saal ke liye ek goli, 24 ghante mein 4 doses se zyada nahi. Dose apne pack ke leaflet se zaroor check karein. 6 saal se chhote bachon ke liye bachon ka paracetamol syrup istemal karein, pack ke chart ya doctor ke mutabiq.
+6. How fast does it work? / Kitni der mein asar karti hai?
+• EN: Most people feel relief within about an hour.
+• Roman Urdu: Aksar logon ko taqreeban ek ghante mein araam mehsoos hota hai.
+7. Can I take it while pregnant or breastfeeding? / Hamal ya doodh pilane ke dauran?
+• EN: In pregnancy, ask your doctor first, then use the lowest dose for the shortest time. While breastfeeding, normal doses are considered safe.
+• Roman Urdu: Hamal mein pehle doctor se poochein, phir kam se kam dose kam se kam arse ke liye lein. Doodh pilane ke dauran aam dose mehfooz samjhi jaati hai.
+8. Will it make me sleepy? / Kya is se neend aati hai?
+• EN: No, paracetamol does not normally cause drowsiness.
+• Roman Urdu: Nahi, paracetamol se aam tor par neend nahi aati.
+9. Can I take it with ibuprofen? / Ibuprofen ke saath le sakte hain?
+• EN: Yes, they are different medicines with no harmful interaction. Ask a pharmacist before combining them for a child.
+• Roman Urdu: Haan, yeh alag dawaiyan hain aur in mein koi nuqsandeh interaction nahi. Bachche ke liye dono dene se pehle pharmacist se poochein.
+10. Can I take it on an empty stomach? / Khali pet le sakte hain?
+• EN: Yes, it can be taken with or without food.
+• Roman Urdu: Haan, yeh khane ke saath ya baghair li ja sakti hai.
+11. How many days can I take it? / Kitne din le sakte hain?
+• EN: Use it for the shortest time needed. If pain or fever lasts more than 3 days, see a doctor. Do not give it to a child for more than 3 days without a doctor's advice.
+• Roman Urdu: Jitna kam arsa ho sake utna lein. Agar dard ya bukhar 3 din se zyada rahe to doctor ko dikhayein. Bachche ko doctor ke mashware ke baghair 3 din se zyada na dein.
+12. I took too many tablets. / Maine zyada goliyan le li hain.
+• EN: Go to the nearest hospital emergency now or call Rescue 1122, even if you feel fine. Paracetamol overdose can damage the liver without early symptoms, and treatment works best when started early. Take the pack with you.
+• Roman Urdu: Foran qareebi hospital ki emergency mein jayein ya Rescue 1122 par call karein, chahe aap theek mehsoos kar rahe hon. Paracetamol ki overdose bina kisi shuruati alamat ke jigar ko nuqsan pohncha sakti hai, aur ilaaj jaldi shuru ho to behtar kaam karta hai. Dawa ka pack saath le jayein.
+13. What is the price? / Qeemat kya hai?
+• EN: Online listings show about Rs. 1.25 to Rs. 2.25 per tablet (late 2026), sold in packs of 200. Prices vary by pharmacy, and it is sometimes out of stock.
+• Roman Urdu: Online listings ke mutabiq taqreeban Rs. 1.25 se 2.25 fi goli (2026 ke aakhir mein), 200 goliyon ke pack mein. Qeemat pharmacy ke hisaab se mukhtalif hai, aur kabhi kabhi stock mein nahi hoti.
+Chatbot safety rules
+The chatbot's top job with this product is preventing paracetamol overdose, especially from doubling up with another paracetamol brand or from wrong children's doses.
+Send to emergency care immediately (Rescue 1122 / Edhi 115 / nearest hospital) if the user mentions:
+• Taking more than 8 tablets in 24 hours, or doses closer than 4 hours apart
+• Taking it together with Panadol, Calpol or another paracetamol product
+• A child given too much, or a child swallowing tablets by accident
+• Swelling of face, lips or throat, difficulty breathing, or skin blistering or peeling
+• Yellow skin or eyes, or severe stomach pain after taking paracetamol
+• Thoughts of self-harm (also share the mental health helpline 1166 or Umang Pakistan)
+Refer to a doctor or pharmacist when the user:
+• Asks about a child under 6, or a child who is small or large for their age
+• Has a baby under 3 months with fever (needs a doctor the same day)
+• Is pregnant
+• Has liver or kidney disease, drinks alcohol regularly, or is underweight
+• Takes warfarin, flucloxacillin, epilepsy medicines or rifampicin
+• Has pain or fever lasting more than 3 days, or a fever above 39°C
+• Has fever with stiff neck, rash that does not fade, confusion, or difficulty breathing
+The chatbot must never:
+• Suggest more than 8 tablets in 24 hours for adults, more than 4 doses in 24 hours for children, or doses less than 4 hours apart
+• State how many tablets are harmful or fatal
+• Approve combining it with any other paracetamol product
+• Calculate syrup doses for children under 6
+• Quote prices as exact or guaranteed
+Suggested system prompt for the bot:
+You are a medicine information assistant. Answer questions about Pharmedic Paracetamol 500mg (paracetamol 500 mg tablets) using only the knowledge base provided. Give general information, not diagnosis or personal prescribing. Adults and children 12+: never recommend more than 8 tablets in 24 hours or doses less than 4 hours apart. Children 6-11: give only the label doses in the knowledge base and tell users to check their pack leaflet; for children under 6, refer to a children's paracetamol syrup and a doctor or pharmacist. Pharmedic Paracetamol, Panadol and Calpol are the same medicine: never approve combining them or any other paracetamol products. Never state how many tablets are harmful. If a user may have taken too much, tell them to go to the nearest hospital or call Rescue 1122 immediately, even if they feel well. Reply in the user's language (English, Urdu or Roman Urdu). End medical answers with the disclaimer.

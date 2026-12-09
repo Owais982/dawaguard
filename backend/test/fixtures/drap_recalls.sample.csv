@@ -1,0 +1,6 @@
+Reg No,Product Name,Batch No,Reason,Alert Date,Source URL
+000105,Placebrufen 400mg,PB2411,Failed dissolution test (sample data),2026-02-10,https://example.org/alerts/1
+,Fakemycin 500mg,FM001,Spurious product - not registered (sample data),2026-03-01,https://example.org/alerts/2
+000108,Shamazole 20mg,,Labelling error affecting all batches (sample data),2026-04-15,https://example.org/alerts/3
+000109,Faux-ORS,FO77,Contamination (sample data),2026-05-01,not-a-url
+,,X1,Missing product,2026-05-02,

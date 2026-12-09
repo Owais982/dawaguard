@@ -1,0 +1,4 @@
+Shop Name,Website,Cities,Licence No,Address,Phone,Prescription Policy,Return Policy,Cold Chain,Complaints,Last Reviewed
+Sample Pharmacy Online,https://sample-pharmacy.example,Lahore; Karachi,DSL-LHR-0001,"12 Example Road, Lahore",+92 42 1234567,Prescription required for Rx items,7-day return for unopened packs,yes,,2026-11-01
+Quick Meds Demo,https://quickmeds.example,Islamabad,,,0300-1234567,Not stated,None stated,unknown,Two user complaints about late delivery,2026-10-15
+Bad Row Shop,ftp://bad.example,Karachi,,,,,,maybe,,

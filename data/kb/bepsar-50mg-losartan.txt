@@ -1,0 +1,262 @@
+Bepsar (Bepser) 50mg (Losartan Potassium) – Chatbot Knowledge Base
+Dec 4, 2026 · @Nabia
+Product overview
+Bepsar 50mg (sometimes written "Bepser") is Nabiqasim Industries' losartan tablet, a once-daily prescription blood pressure medicine of the ARB (angiotensin II receptor blocker) type.
+Field
+Detail
+Brand name
+Bepsar Tablets 50mg (spelled "Bepsar" in Pakistani listings)
+Manufacturer
+Nabiqasim Industries (Pvt) Ltd, Pakistan
+Active ingredient
+Losartan potassium USP 50 mg per tablet
+Drug class
+Angiotensin II receptor blocker (ARB); blood pressure medicine
+Dosage form
+Film-coated tablet, swallowed whole with water
+Age
+Adults; children 6 to 18 only for high blood pressure, dosed by weight by a doctor
+Pack
+20 tablets (2 strips of 10)
+Price (Dec 2026 listings)
+Listings vary widely, from about Rs. 380 to Rs. 686 per pack of 20; check with your pharmacy
+Prescription status
+Prescription required
+Like Zestril, Bepsar is a long-term medicine taken every day, even when the person feels well. It is often used instead of an ACE inhibitor (like Zestril) when that causes a dry cough.
+Chatbot note: give prices as approximate and tell users to confirm at their pharmacy.
+Uses
+Losartan is prescribed for four main conditions.
+• High blood pressure (hypertension) in adults, and in children and teenagers aged 6 to 18
+• Kidney disease in adults with high blood pressure and type 2 diabetes who have protein in the urine
+• Long-term heart failure, when an ACE inhibitor is not suitable (for example because of cough)
+• Lowering the risk of stroke in people with high blood pressure and a thickened heart muscle (left ventricular hypertrophy) seen on an ECG
+High blood pressure usually causes no symptoms, so the medicine is working even when the person feels nothing; stopping it can let blood pressure rise again.
+How it works and how fast
+Losartan blocks the receptor that angiotensin II acts on, so this hormone can no longer tighten blood vessels or make the body hold salt and water; blood vessels relax and blood pressure falls.
+• Losartan reaches its peak about 1 hour after a dose, and its active form at 3 to 4 hours; one dose lasts a full day.
+• The full blood pressure effect builds over 3 to 6 weeks, so doctors wait before changing the dose.
+• Unlike ACE inhibitors such as Zestril, it rarely causes a dry cough.
+• Like ACE inhibitors, it can raise blood potassium and affect kidney function, so blood tests are needed.
+• Food does not affect it.
+Dosage and how to take
+Bepsar is taken once a day; the doctor sets and adjusts the dose, and the chatbot should never change it.
+Standard doses (UK labeling):
+Condition
+Starting dose
+Usual or maximum dose
+High blood pressure
+50 mg once daily (25 mg if dehydrated or on high-dose water tablets, or over 75)
+Can be raised to 100 mg once daily; full effect in 3 to 6 weeks
+Diabetic kidney disease
+50 mg once daily
+Can be raised to 100 mg after a month
+Heart failure
+12.5 mg once daily, raised weekly
+Up to 150 mg once daily
+Stroke risk reduction (thick heart muscle)
+50 mg once daily
+Up to 100 mg; a low-dose water tablet is often added
+Children 6 to 18 (20 to 50 kg)
+25 mg once daily
+Up to 50 mg in exceptional cases
+Children 6 to 18 (over 50 kg)
+50 mg once daily
+Up to 100 mg
+Liver problems
+A lower dose may be used
+Must not be used in severe liver disease
+Kidney problems or dialysis
+Usually no starting change
+Doctor monitors potassium and kidney function
+How to take it:
+• Take once a day at about the same time, swallowed whole with water, with or without food.
+• Missed dose: take it when remembered the same day; if the next dose is nearly due, skip the missed one. Never take two doses together.
+• Keep taking it even when you feel well. Do not stop without talking to your doctor.
+• Get blood tests for kidney function and potassium as advised.
+• Avoid grapefruit juice, which may reduce the effect.
+Who should not take it, and precautions
+Bepsar must not be taken in the second or third trimester of pregnancy, in severe liver disease, or with aliskiren by people with diabetes or kidney problems.
+Do not take Bepsar if you:
+• Are allergic to losartan or any tablet ingredient
+• Are pregnant, especially after the first 3 months
+• Have severe liver disease
+• Have diabetes or kidney problems and take aliskiren
+Check with a doctor first if you:
+• Are planning a pregnancy (the doctor will usually switch the medicine first)
+• Have ever had angioedema (swelling of face, lips, tongue or throat), including from an ACE inhibitor
+• Have kidney disease, narrowing of the kidney arteries, a single kidney, or a recent kidney transplant
+• Have liver problems
+• Have heart failure, heart valve narrowing, thickened heart muscle, or coronary or brain blood vessel disease
+• Are dehydrated from vomiting or diarrhoea, on a low-salt diet, or on high-dose water tablets
+• Take potassium supplements, salt substitutes, or an ACE inhibitor such as Zestril
+• Have primary hyperaldosteronism (Conn's syndrome)
+• Are breastfeeding
+• Have a rare inherited problem with lactose
+Side effects
+Dizziness is the most common side effect; high potassium is also common, and swelling of the face or throat is rare but an emergency.
+How often
+Side effects
+What the user should do
+Common (up to 1 in 10)
+Dizziness or a spinning feeling, tiredness, weakness; high potassium (found on blood tests); in diabetes, low blood sugar; in heart failure, low blood pressure, anaemia and reduced kidney function
+Get up slowly; keep blood test appointments; tell the doctor
+Uncommon (up to 1 in 100)
+Low blood pressure, sleepiness, headache, rash; cough, nausea, vomiting
+Tell the doctor
+Rare
+Raised liver enzymes, fainting, tingling, irregular heartbeat
+Contact a doctor
+Serious: stop and get emergency help
+Swelling of face, lips, tongue or throat, or difficulty breathing or swallowing (angioedema); severe belly pain with vomiting (rare intestinal swelling); fainting; yellow skin or eyes; muscle weakness with an irregular heartbeat (possible very high potassium); very little urine; unexplained muscle pain with dark urine
+Stop the medicine and call Rescue 1122 or go to hospital immediately
+Interactions
+The most important interactions are with anything that raises potassium, painkillers like Brufen, other medicines that act on the same hormone system (Zestril, aliskiren), and lithium.
+Taken with
+Effect
+Advice
+Potassium supplements, potassium salt substitutes, potassium-sparing water tablets (spironolactone, amiloride)
+Dangerously high potassium
+Avoid unless the doctor prescribes and monitors
+Trimethoprim / co-trimoxazole (antibiotic), heparin
+Higher potassium
+Doctor should check potassium
+ACE inhibitors (lisinopril/Zestril, enalapril, captopril, ramipril)
+Low blood pressure, high potassium, kidney damage
+Not recommended together; never combine in diabetic kidney disease unless a specialist decides
+Aliskiren
+Same risks
+Must not be combined in diabetes or kidney disease
+NSAID painkillers: ibuprofen (Brufen), diclofenac, naproxen, anti-inflammatory doses of aspirin
+Weaker blood pressure control; kidney damage, especially in the elderly or dehydrated
+Avoid regular use; ask a doctor. Paracetamol is preferred
+Lithium
+Lithium levels rise, risk of toxicity
+Doctor must monitor lithium levels
+Other blood pressure medicines, some antidepressants and antipsychotics, baclofen, alcohol
+Extra blood pressure lowering, dizziness
+Take care when standing; limit alcohol
+Fluconazole, rifampicin
+Reduce losartan's active form
+Doctor may need to check blood pressure
+Grapefruit juice
+May reduce the effect
+Avoid
+Diabetes medicines and insulin
+Blood sugar can fall, especially with kidney disease
+Check sugar regularly
+Paracetamol (Panadol, Calpol), omeprazole (Risek), cetirizine (Rigix)
+No significant interaction
+Can be used together
+Pregnancy, breastfeeding and driving
+Bepsar can seriously harm an unborn baby after the first 3 months of pregnancy, so women who are or may become pregnant must talk to their doctor; it is not recommended while breastfeeding.
+• Planning pregnancy: The doctor will usually switch to a blood pressure medicine that is safe in pregnancy before trying to conceive.
+• Pregnancy: Not recommended in the first 3 months and must not be used after that, as it can harm the baby's kidneys and skull development. A woman who finds she is pregnant should contact her doctor straight away; she should not simply stop her treatment without a replacement plan.
+• Breastfeeding: Not recommended, as there is no safety information; the doctor can choose another medicine, especially for a newborn or premature baby.
+• Driving and machinery: Dizziness or drowsiness can occur, especially at the start or after a dose increase. Do not drive if affected.
+Overdose
+An overdose can cause a dangerous drop in blood pressure and needs emergency care.
+• Signs include severe dizziness or fainting and a fast (or sometimes slow) heartbeat.
+• Hospital treatment supports blood pressure; dialysis does not remove losartan.
+• Chatbot action: tell the user to go to the nearest emergency department or call Rescue 1122 or Edhi 115, to lie down with legs raised if dizzy, and to take the pack with them.
+• Chatbot rule: never state how many tablets are harmful. If the user seems to be thinking of self-harm, respond with care, encourage them to reach out now, give emergency numbers, and share the national mental health helpline 1166 or Umang Pakistan (0311 7786264). Verify these numbers before launch.
+Storage
+Store Bepsar at room temperature in the original pack, away from heat and moisture, out of children's sight and reach.
+• Follow the storage temperature printed on the pack.
+• Do not use after the expiry date on the pack.
+• Keep enough supply so doses are not missed; ask the pharmacy before the pack runs out.
+Other strengths and alternatives
+Bepsar also comes as a 25 mg tablet and as Bepsar Plus with a water tablet added, and other Pakistani brands contain the same losartan; any switch should go through the doctor, and two losartan products must never be taken together.
+Product
+Maker
+Contains
+Bepsar 25mg
+Nabiqasim Industries
+Losartan 25 mg (starting dose)
+Bepsar 50mg
+Nabiqasim Industries
+Losartan 50 mg (this product)
+Bepsar Plus 50mg/12.5mg
+Nabiqasim Industries
+Losartan 50 mg + hydrochlorothiazide 12.5 mg (water tablet); one tablet daily
+Losartan 50mg
+Don Valley Pharmaceuticals
+Losartan 50 mg
+Zostat 50mg
+Not stated in listings
+Losartan 50 mg
+Zosartan-K 50mg
+Not stated in listings
+Losartan 50 mg
+The chatbot should check whether the user means Bepsar or Bepsar Plus, because Bepsar Plus also contains a water tablet with its own side effects.
+Ready-made FAQ answers
+These answers can be used word for word by the chatbot, in English or Roman Urdu.
+1. What is Bepsar used for? / Bepsar kis liye hai?
+• EN: Bepsar contains losartan, a blood pressure medicine (ARB). Doctors prescribe it for high blood pressure, to protect the kidneys in people with diabetes, for heart failure, and to lower stroke risk in some people with high blood pressure.
+• Roman Urdu: Bepsar mein losartan hai, jo blood pressure ki dawa (ARB) hai. Doctor ise high blood pressure, sugar ke mareezon mein gurdon ki hifazat, dil ki kamzori (heart failure), aur kuch BP ke mareezon mein falij (stroke) ka khatra kam karne ke liye dete hain.
+2. Is it Bepsar or Bepser? / Bepsar ya Bepser?
+• EN: The brand is listed in Pakistan as Bepsar (losartan potassium), made by Nabiqasim Industries. Please check the name and strength on your pack.
+• Roman Urdu: Pakistan mein yeh brand Bepsar (losartan potassium) ke naam se milta hai, jo Nabiqasim Industries banati hai. Apne pack par naam aur strength zaroor check karein.
+3. When and how should I take it? / Kab aur kaise leni hai?
+• EN: Take it once a day at about the same time, with water, with or without food, exactly as your doctor prescribed. Keep taking it even when you feel well.
+• Roman Urdu: Din mein ek dafa taqreeban ek hi waqt par, paani ke saath, khane ke saath ya baghair, bilkul jaise doctor ne likha hai. Theek mehsoos karein tab bhi lete rahein.
+4. How long until it works? / Kitni der mein asar hota hai?
+• EN: It starts working within hours, but the full blood pressure effect builds over 3 to 6 weeks. Keep taking it and check your blood pressure as your doctor advises.
+• Roman Urdu: Ghanton mein asar shuru ho jata hai, lekin BP par poora asar 3 se 6 hafton mein hota hai. Lete rahein aur doctor ki hidayat ke mutabiq BP check karte rahein.
+5. I had a cough with another BP medicine. Will Bepsar cause it? / Doosri BP dawa se khansi thi, kya Bepsar se bhi hogi?
+• EN: Cough is much less common with losartan than with ACE inhibitors like Zestril, which is why doctors often switch to it. Tell your doctor if a cough continues.
+• Roman Urdu: Losartan se khansi Zestril jaisi ACE inhibitor dawaon ke muqable mein bohat kam hoti hai, isi liye doctor aksar ise tajweez karte hain. Agar khansi jaari rahe to doctor ko batayein.
+6. Can I take Bepsar and Zestril together? / Bepsar aur Zestril ek saath le sakte hain?
+• EN: Not unless a specialist has specifically prescribed both. Taking them together can cause low blood pressure, high potassium and kidney problems. Ask your doctor.
+• Roman Urdu: Nahi, jab tak specialist ne khaas tor par dono na likhi hon. Dono ek saath lene se BP bohat kam, potassium zyada aur gurdon ke masle ho sakte hain. Doctor se poochein.
+7. Can I take Brufen or another painkiller? / Brufen ya koi dard ki dawa le sakta hoon?
+• EN: Paracetamol (Panadol) is the safer choice. Avoid regular use of ibuprofen (Brufen), diclofenac or similar painkillers, as they can raise blood pressure and harm the kidneys with Bepsar. Ask your doctor or pharmacist.
+• Roman Urdu: Paracetamol (Panadol) zyada mehfooz hai. Ibuprofen (Brufen), diclofenac ya aisi dawaiyan baqaidgi se na lein, kyunke Bepsar ke saath yeh BP barha aur gurdon ko nuqsan pohncha sakti hain. Doctor ya pharmacist se poochein.
+8. Can I use low-sodium salt? / Kam namak wala namak istemal kar sakta hoon?
+• EN: Avoid salt substitutes that contain potassium, and potassium supplements, unless your doctor approves; with Bepsar they can raise potassium to dangerous levels.
+• Roman Urdu: Potassium wale namak ke mutabadil aur potassium ki goliyan doctor ki ijazat ke baghair na lein; Bepsar ke saath yeh potassium khatarnak had tak barha sakte hain.
+9. I feel dizzy. / Chakkar aate hain.
+• EN: Dizziness is the most common side effect, especially at first or after a dose increase. Get up slowly, drink enough water, and tell your doctor if it continues. If you faint, get medical help.
+• Roman Urdu: Chakkar aana sab se aam side effect hai, khaas tor par shuru mein ya dose barhne ke baad. Aahista uthein, kaafi paani piyein, aur jaari rahe to doctor ko batayein. Behoshi ho to tibbi madad lein.
+10. My BP is normal now. Can I stop? / BP theek hai, kya band kar doon?
+• EN: No, not without your doctor. Your blood pressure is normal because the medicine is working.
+• Roman Urdu: Nahi, doctor ke baghair nahi. Aap ka BP isi dawa ki wajah se theek hai.
+11. Can I take it if I am pregnant or planning pregnancy? / Hamal ya hamal ki planning mein?
+• EN: Talk to your doctor before trying to get pregnant, as Bepsar can harm the baby. If you find you are pregnant, contact your doctor straight away so they can switch your medicine safely.
+• Roman Urdu: Hamal ki koshish se pehle doctor se baat karein, kyunke Bepsar bachche ko nuqsan pohncha sakti hai. Agar pata chale ke aap hamla hain to foran doctor se rabta karein taake woh mehfooz tareeqe se dawa badal sakein.
+12. I missed a dose. / Dose reh gayi.
+• EN: Take it when you remember the same day. If it is nearly time for the next dose, skip the missed one. Never take two doses together.
+• Roman Urdu: Usi din yaad aate hi le lein. Agar agli dose ka waqt qareeb ho to reh jane wali chhor dein. Kabhi do doses ek saath na lein.
+13. My lips or face are swelling. / Honth ya chehra soojh raha hai.
+• EN: This can be a serious reaction. Stop taking it and call Rescue 1122 or go to the nearest hospital immediately, especially if your tongue or throat is swelling or breathing is difficult.
+• Roman Urdu: Yeh sangeen reaction ho sakta hai. Dawa band karein aur foran Rescue 1122 par call karein ya qareebi hospital jayein, khaas tor par agar zabaan ya gala soojh raha ho ya saans lene mein mushkil ho.
+14. Do I need a prescription, and what is the price? / Prescription aur qeemat?
+• EN: Yes, Bepsar is a prescription medicine. A pack of 20 tablets is listed at about Rs. 380 to Rs. 686 (late 2026); prices vary widely, so check with your pharmacy.
+• Roman Urdu: Haan, Bepsar prescription wali dawa hai. 20 goliyon ka pack taqreeban Rs. 380 se 686 tak listed hai (2026 ke aakhir mein); qeemat mein kaafi farq hai, is liye apni pharmacy se poochein.
+Chatbot safety rules
+The chatbot's top jobs with Bepsar are catching angioedema and heart or stroke emergencies, protecting pregnancies, and making sure users never stop, change or double up their blood pressure treatment on their own.
+Send to emergency care immediately (Rescue 1122 / Edhi 115 / nearest hospital) if the user mentions:
+• Swelling of the face, lips, tongue or throat, or difficulty breathing or swallowing
+• Chest pain or pressure, or sudden breathlessness
+• Signs of a stroke: face drooping, arm or leg weakness, slurred speech, sudden confusion or vision loss
+• A very high blood pressure reading together with severe headache, chest pain, confusion, vision changes or weakness
+• Fainting, or severe dizziness with a very fast or slow heartbeat
+• Muscle weakness with an irregular heartbeat (possible high potassium)
+• Severe belly pain with vomiting, yellow skin or eyes, or very little urine
+• An overdose, or a child swallowing tablets
+• Thoughts of self-harm (also share the mental health helpline 1166 or Umang Pakistan)
+Refer to a doctor or pharmacist when the user:
+• Is pregnant, may be pregnant, is planning pregnancy or is breastfeeding
+• Has ongoing dizziness, or home readings that stay high or low
+• Has kidney or liver disease, diabetes with low sugar readings, or vomiting or diarrhoea that could cause dehydration
+• Takes potassium supplements, salt substitutes, water tablets, NSAID painkillers, lithium, Zestril or another ACE inhibitor
+• Asks about Bepsar Plus or switching between brands or strengths
+• Asks about a child
+The chatbot must never:
+• Change a prescribed dose, or tell a user to stop or restart Bepsar on their own
+• Approve potassium salt substitutes or regular NSAID painkillers alongside it
+• Approve combining it with an ACE inhibitor (such as Zestril), aliskiren or another losartan product unless the user's specialist prescribed it
+• Diagnose or interpret blood pressure readings as "safe" for a particular person
+• State how many tablets are harmful
+• Quote prices as exact or guaranteed
+Suggested system prompt for the bot:
+You are a medicine information assistant. Answer questions about Bepsar 50mg (losartan potassium 50 mg tablets, Nabiqasim Industries; sometimes spelled Bepser) using only the knowledge base provided. Give general information, not diagnosis or personal prescribing. Bepsar is a long-term prescription medicine: never change the dose or advise stopping it; refer such questions to the doctor. Tell pregnant users or those planning pregnancy to contact their doctor promptly. Advise paracetamol rather than NSAIDs such as Brufen, no potassium salt substitutes, and no combining with Zestril or other ACE inhibitors unless a specialist prescribed it. If the user reports swelling of the face, lips, tongue or throat, breathing difficulty, chest pain, stroke signs, fainting, or a very high reading with symptoms, tell them to call Rescue 1122 or go to the nearest hospital immediately. Reply in the user's language (English, Urdu or Roman Urdu). End medical answers with the disclaimer.

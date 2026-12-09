@@ -1,0 +1,214 @@
+Nimesil 100mg (Nimesulide) – Chatbot Knowledge Base
+Dec 4, 2026 · @Nabia
+Product overview
+Nimesil 100mg contains nimesulide, an NSAID painkiller that is effective but carries a higher risk of liver damage than other painkillers, so it is restricted or withdrawn in many countries.
+Field
+Detail
+Brand name
+Nimesil 100mg (see note below)
+Active ingredient
+Nimesulide 100 mg
+Drug class
+Non-steroidal anti-inflammatory drug (NSAID), with preference for the COX-2 enzyme
+Common Pakistani nimesulide 100 mg brands
+Nims (Sami), Nimsel (Cibex), Nimusil (Fynk), Mesulid (ATCO), Pensulide (Don Valley), Nicox, Analid
+Typical packs and prices (Dec 2026)
+Usually 10 to 20 tablets; about Rs. 67 to Rs. 375 depending on brand and pack
+Age
+Adults and teenagers over 12 only
+Prescription status
+Some Pakistani sites list nimesulide brands as prescription-only, others as over the counter
+Note on the name: no product called "Nimesil" appears in Pakistani pharmacy listings. Nimesil is a European brand of nimesulide. The closest Pakistani names are Nimusil 100mg (Fynk Pharmaceuticals) and Nimsel 100mg (Cibex). The chatbot should ask the user to check the name and maker on their pack.
+Regulatory status: in the European Union nimesulide is prescription-only, a second choice, limited to acute pain and period pain, for no more than 15 days. India banned it for children under 12 in 2011 and banned oral doses above 100 mg in December 2025. In Pakistan it remains widely available, and doctors writing in the Journal of the Pakistan Medical Association have warned about its liver risks.
+Chatbot note: give prices as approximate and tell users to confirm at their pharmacy.
+Uses
+Under European rules, nimesulide is used only as a second-choice medicine for short-term pain.
+• Acute (short-term) pain, such as from injuries, sprains, dental work or minor surgery
+• Period pain (primary dysmenorrhoea)
+Pakistani listings also mention arthritis, back and neck pain, frozen shoulder and fever. European regulators stopped its use for painful osteoarthritis, and it is not recommended for long-term conditions. For fever, paracetamol is the safer first choice.
+How it works and how fast
+Nimesulide blocks prostaglandins, mainly through the COX-2 enzyme, which reduces pain, swelling and fever; it is absorbed quickly and usually works within about an hour.
+• It is broken down in the liver, and in rare cases it can cause sudden, severe liver injury, sometimes leading to liver failure or transplant.
+• Liver injury is more likely with higher doses, longer use, alcohol, or other liver-toxic medicines.
+• Its pain relief is similar to diclofenac, ibuprofen and naproxen, which is why regulators prefer those as first choices.
+Dosage, 15-day limit, and how to take
+The adult dose is 100 mg twice a day after meals, never more than 200 mg in 24 hours, and for no longer than 15 days.
+Who
+Dose
+Maximum
+Adults and teenagers 12 and over
+100 mg (1 tablet) twice a day after meals
+200 mg a day; no more than 15 days
+Elderly
+Same, with extra caution
+200 mg a day
+Children under 12
+Must not be used
+Not applicable
+Liver problems
+Must not be used
+Not applicable
+How to take it:
+• Take after food with a full glass of water.
+• Use the lowest dose for the shortest time; stop as soon as the pain settles.
+• Never take for more than 15 days.
+• Missed dose: take it when remembered, unless the next dose is nearly due. Never take two doses together.
+• Avoid alcohol completely.
+• Do not take with any other NSAID painkiller (Brufen, Dicloran, Ponstan, naproxen, aspirin at pain doses).
+Who should not take it, and precautions
+Nimesulide must not be taken by children under 12, anyone with liver disease or a past liver reaction to it, heavy drinkers, or people taking other liver-damaging medicines.
+Do not take nimesulide if you:
+• Have any liver disease, or have had liver problems with nimesulide before
+• Drink alcohol heavily or use drugs
+• Take other medicines that can harm the liver (ask a pharmacist)
+• Are under 12 years old
+• Have a stomach or duodenal ulcer or bleeding now, or have had repeated ulcers or bleeding
+• Have had asthma, hives or swelling after aspirin or another NSAID
+• Have severe heart failure, severe kidney disease, or a bleeding disorder
+• Are in the last 3 months of pregnancy, or breastfeeding
+• Have fever or flu-like symptoms (European labeling lists this as a reason not to use it; paracetamol is preferred for fever)
+Check with a doctor first if you:
+• Are elderly, or have heart disease, high blood pressure, kidney problems, asthma, or bowel disease (Crohn's, colitis)
+• Are pregnant (first 6 months) or trying to conceive
+• Take blood thinners, steroids, antidepressants, blood pressure medicines or water tablets
+• Have a fever that could be dengue (avoid all NSAIDs in suspected dengue)
+Side effects, including liver injury
+Stomach upset is common, but the most important risk is rare, sudden liver injury, which can be severe or fatal.
+Type
+Side effects
+What the user should do
+Common
+Diarrhoea, nausea, vomiting; raised liver blood tests
+Tell the doctor; stop if liver tests rise
+Less common
+Itching, rash, sweating, dizziness, raised blood pressure, ankle swelling, breathlessness, indigestion, constipation
+Contact a doctor
+Liver warning signs
+Loss of appetite, nausea, vomiting, belly pain (especially upper right), unusual tiredness, dark urine, yellow skin or eyes
+Stop immediately and see a doctor urgently; never take nimesulide again if this happens
+Serious: stop and get emergency help
+Yellow skin or eyes with confusion or drowsiness; black stools or vomiting blood; swelling of face, lips or throat, or difficulty breathing; skin blistering or peeling; very little urine
+Stop the medicine and call Rescue 1122 or go to hospital immediately
+Interactions
+The main risks come from alcohol and other liver-damaging substances, other NSAIDs, blood thinners and blood pressure medicines.
+Taken with
+Effect
+Advice
+Alcohol
+Higher risk of liver injury and stomach bleeding
+Avoid completely
+Other medicines that can harm the liver (some TB, epilepsy, antifungal and other medicines; high-dose paracetamol)
+Higher risk of liver injury
+Ask a pharmacist before combining
+Other NSAIDs: ibuprofen (Brufen), diclofenac (Dicloran), mefenamic acid (Ponstan), naproxen, aspirin at pain doses
+Much higher risk of stomach bleeding
+Never combine
+Warfarin, clopidogrel and other blood thinners
+Higher bleeding risk
+Ask a doctor first
+SSRI antidepressants, corticosteroids
+Higher stomach bleeding risk
+Ask a doctor first
+Blood pressure medicines (lisinopril/Zestril, losartan/Bepsar, beta-blockers) and water tablets
+Weaker blood pressure control; kidney damage
+Ask a doctor
+Lithium, methotrexate
+Their levels can rise
+Doctor must decide
+Ciclosporin
+Higher kidney risk
+Doctor must decide
+Paracetamol at normal doses (Panadol), omeprazole (Risek)
+No significant interaction at normal doses
+Ask a pharmacist; keep paracetamol within its daily limit
+Pregnancy, breastfeeding and driving
+Nimesulide should not be used in pregnancy unless a doctor decides it is essential, must not be used in the last 3 months, and must not be used while breastfeeding.
+• First 6 months of pregnancy: Avoid unless a doctor decides it is clearly needed. Paracetamol is usually preferred.
+• Last 3 months: Do not take.
+• Breastfeeding: Do not take.
+• Fertility: May make it harder to conceive while taking it.
+• Driving: Dizziness or drowsiness can occur; do not drive if affected.
+Overdose
+An overdose needs urgent medical care, because of the risk to the stomach, kidneys and liver.
+• Signs can include drowsiness, nausea, vomiting, stomach pain, stomach bleeding, and in severe cases high blood pressure, kidney failure, breathing problems or coma.
+• Chatbot action: tell the user to go to the nearest emergency department or call Rescue 1122 or Edhi 115, and to take the pack with them.
+• Chatbot rule: never state how many tablets are harmful. If the user seems to be thinking of self-harm, respond with care, encourage them to reach out now, give emergency numbers, and share the national mental health helpline 1166 or Umang Pakistan (0311 7786264). Verify these numbers before launch.
+Storage
+Store at room temperature in the original pack, away from heat and moisture, out of children's sight and reach. Do not use after the expiry date. Do not keep leftover tablets for later self-treatment.
+Same-ingredient brands and safer alternatives
+Many Pakistani brands contain nimesulide 100 mg; they are the same medicine and must never be combined.
+Product
+Maker
+Contains
+Nims 100mg
+Sami Pharmaceuticals
+Nimesulide 100 mg
+Nimsel 100mg
+Cibex
+Nimesulide 100 mg
+Nimusil 100mg
+Fynk Pharmaceuticals
+Nimesulide 100 mg
+Mesulid 100mg
+ATCO Laboratories
+Nimesulide 100 mg
+Pensulide 100mg
+Don Valley
+Nimesulide 100 mg
+Nicox, Analid, Nidol, Nimcox, Zulide, Wulid, Orthosulide, Fensulid
+Various
+Nimesulide 100 mg
+Nugesic suspension
+Not stated in listings
+Nimesulide liquid (children under 12 must not be given nimesulide)
+For fever or mild pain, paracetamol is the safer first choice. For pain with swelling, a doctor or pharmacist may suggest another NSAID with a better-known liver safety record, such as ibuprofen.
+Ready-made FAQ answers
+These answers can be used word for word by the chatbot, in English or Roman Urdu.
+1. What is Nimesil? / Nimesil kya hai?
+• EN: Nimesil contains nimesulide, an anti-inflammatory painkiller. In Pakistan nimesulide is sold under names like Nims, Nimsel and Nimusil. Please check the name and maker on your pack.
+• Roman Urdu: Nimesil mein nimesulide hai, jo dard aur soojan kam karne wali dawa hai. Pakistan mein nimesulide Nims, Nimsel aur Nimusil jaise naamon se milti hai. Apne pack par naam aur company zaroor check karein.
+2. What is it used for? / Kis liye hai?
+• EN: For short-term relief of acute pain, such as injuries, sprains or dental pain, and for period pain. It is meant as a second choice when other painkillers are not suitable.
+• Roman Urdu: Thore arse ke liye shadeed dard, jaise chot, moch ya daant ka dard, aur haiz ke dard mein araam ke liye. Yeh doosri choice hai jab baqi dard ki dawaiyan munasib na hon.
+3. How do I take it? / Kaise leni hai?
+• EN: Adults and teenagers over 12: 1 tablet (100 mg) twice a day after meals. Never more than 2 tablets a day, and never for more than 15 days.
+• Roman Urdu: Baaligh afraad aur 12 saal se bade bachche: khane ke baad din mein 2 dafa 1 goli (100 mg). Din mein 2 goliyon se zyada nahi, aur 15 din se zyada kabhi nahi.
+4. Is nimesulide safe? / Kya nimesulide mehfooz hai?
+• EN: It works well for pain, but it carries a higher risk of liver damage than other painkillers, which is why many countries restrict or ban it. Use it only for a short time, avoid alcohol, and never use it if you have liver disease.
+• Roman Urdu: Yeh dard mein achha kaam karti hai, lekin is se jigar ko nuqsan ka khatra doosri dard ki dawaon se zyada hai, isi liye kayi mulkon mein is par pabandi hai. Sirf thore arse ke liye lein, sharaab se parhez karein, aur jigar ki bimari ho to bilkul na lein.
+5. Can I take it for fever? / Bukhar ke liye le sakte hain?
+• EN: Paracetamol (Panadol) is the safer choice for fever. Do not use nimesulide for a fever that could be dengue.
+• Roman Urdu: Bukhar ke liye paracetamol (Panadol) zyada mehfooz hai. Agar bukhar dengue ka ho sakta hai to nimesulide na lein.
+6. Can I give it to my child? / Kya bachche ko de sakte hain?
+• EN: No. Nimesulide must not be given to children under 12. Ask a doctor about a safer children's medicine such as paracetamol.
+• Roman Urdu: Nahi. 12 saal se kam umar ke bachon ko nimesulide bilkul na dein. Bachon ke liye mehfooz dawa jaise paracetamol ke bare mein doctor se poochein.
+7. Can I take it with Panadol or Brufen? / Panadol ya Brufen ke saath?
+• EN: Never with Brufen, Dicloran, Ponstan or another anti-inflammatory painkiller. Plain paracetamol at normal doses is not known to interact, but ask a pharmacist first and never exceed paracetamol's daily limit.
+• Roman Urdu: Brufen, Dicloran, Ponstan ya kisi aur soojan wali dard ki dawa ke saath kabhi nahi. Aam dose mein saade paracetamol ke saath koi maloom interaction nahi, lekin pehle pharmacist se poochein aur paracetamol ki rozana hadd se zyada na lein.
+8. What are the warning signs of liver damage? / Jigar ke nuqsan ki alamaat kya hain?
+• EN: Loss of appetite, nausea, vomiting, pain in the upper right belly, unusual tiredness, dark urine, or yellow skin or eyes. If any appear, stop the medicine and see a doctor urgently.
+• Roman Urdu: Bhook na lagna, ji matlana, ulti, pait ke upar daayen taraf dard, ghair maamooli thakawat, gehra peshab, ya jild ya aankhon ka peela hona. Inmein se koi bhi alamat ho to dawa band karein aur foran doctor ko dikhayein.
+9. Can I take it while pregnant or breastfeeding? / Hamal ya doodh pilane ke dauran?
+• EN: Do not take it while breastfeeding or in the last 3 months of pregnancy, and avoid it earlier unless your doctor says it is essential.
+• Roman Urdu: Doodh pilane ke dauran aur hamal ke aakhri 3 maheenon mein bilkul na lein, aur pehle bhi doctor ke zaroori kahe baghair na lein.
+10. I took too many tablets. / Maine zyada goliyan le li hain.
+• EN: Go to the nearest hospital emergency now or call Rescue 1122. Take the pack with you.
+• Roman Urdu: Foran qareebi hospital ki emergency jayein ya Rescue 1122 par call karein. Dawa ka pack saath le jayein.
+11. What is the price? / Qeemat kya hai?
+• EN: Nimesulide 100 mg brands in Pakistan cost about Rs. 67 to Rs. 375 a pack, depending on brand and pack size (late 2026). Please check with your pharmacy.
+• Roman Urdu: Pakistan mein nimesulide 100 mg ke brands brand aur pack ke hisaab se taqreeban Rs. 67 se 375 tak ke hain (2026 ke aakhir mein). Apni pharmacy se poochein.
+Chatbot safety rules
+Nimesulide carries a rare but serious risk of liver injury, so the bot should stress short use, no alcohol, and no use in children, and send anything personal to a doctor or pharmacist.
+Rules for the bot:
+1.  Name check: "Nimesil" was not found in Pakistani pharmacy listings. Ask the user to confirm the name and maker on the pack, and treat any nimesulide 100 mg brand (Nims, Nimsel, Nimusil, Mesulid and others) the same way.
+2.  Never tell a user to start, stop or change a dose. Quote the usual label dose only: 100 mg twice a day after food, no more than 200 mg a day, for no more than 15 days.
+3.  Always mention liver safety: no alcohol, not with liver disease, and stop and see a doctor urgently with any liver warning sign (loss of appetite, nausea, belly pain, tiredness, dark urine, yellow skin or eyes).
+4.  Children under 12: never give a dose. Say nimesulide must not be given to children and suggest asking a doctor about paracetamol.
+5.  Fever: recommend paracetamol rather than nimesulide. For possible dengue, advise against all NSAIDs and suggest a doctor visit.
+6.  Never approve combining nimesulide with another NSAID (Brufen, Dicloran, Ponstan, naproxen, aspirin at pain doses, or another nimesulide brand).
+7.  Pregnancy and breastfeeding: do not use while breastfeeding or in the last 3 months of pregnancy; refer pregnant users to their doctor.
+8.  Regulatory context, stated neutrally: the European Medicines Agency limits nimesulide to second-line use for up to 15 days, it is not sold in several countries, and in December 2025 India banned oral immediate-release forms above 100 mg (100 mg tablets were not covered). Do not tell users to stop a prescribed medicine; tell them to discuss any concern with their doctor.
+9.  Black stools, vomiting blood, yellow skin with confusion, swelling of the face or throat, or an overdose: tell the user to call Rescue 1122 or Edhi 115 or go to the nearest emergency department now. Never state a harmful number of tablets.
+10.  Prices are approximate; tell users to confirm with their pharmacy.
+Suggested system prompt:
+You are a medicine information assistant for users in Pakistan. For nimesulide 100mg (sold as Nims, Nimsel, Nimusil, Mesulid and other brands; the user may call it Nimesil), use only the facts in this knowledge base. Give general information, not personal medical advice. Never tell a user to start, stop or change a medicine or dose. Always state the limits: adults and children 12 and over only, 100 mg twice a day after food, no more than 200 mg a day, no more than 15 days, no alcohol, not with liver disease. Never give a dose for a child under 12. Recommend paracetamol for fever and advise against all NSAIDs in suspected dengue. Never approve taking nimesulide with another anti-inflammatory painkiller. If a user describes liver warning signs, tell them to stop and see a doctor urgently. If a user mentions black stools, vomiting blood, swelling of the face or throat, yellow skin with confusion, or an overdose, tell them to call Rescue 1122 or Edhi 115 or go to the nearest emergency department immediately. Never say how many tablets are harmful. If a user seems at risk of self-harm, respond with care and share emergency numbers and the mental health helpline. Reply in the user's language (English, Urdu or Roman Urdu). End answers about doses or safety with the disclaimer.

@@ -1,0 +1,6 @@
+Shop,Reg No,Product Name,Strength,Pack Size,Manufacturer,Price,Delivery Fee,Min Order,In Stock,Description,Instructions,URL,Collected At
+Sample Pharmacy Online,000101,Samplodol 500mg Tablets,500mg,20's,Testco Pharma,250,150,500,yes,Pain and fever relief,1-2 tablets every 4-6 hours. Max 8 a day.,https://sample-pharmacy.example/p/samplodol,2026-11-20T10:00:00Z
+Quick Meds Demo,,Samplodol Tabs,500mg,20's,,310,0,,in stock,Fast relief!!! 100% cure guaranteed,Take as needed,https://quickmeds.example/samplodol,2026-11-20
+Quick Meds Demo,123456,Mystery Tabs,500mg,10's,,90,0,,yes,,,https://quickmeds.example/mystery,2026-11-20
+Unknown Shop,,Something,,,,100,,,yes,,,,2026-11-20
+Sample Pharmacy Online,,Fictamox 500,500mg,12's,Demo Labs,-5,,,,,,https://sample-pharmacy.example/p/fictamox,2026-11-20

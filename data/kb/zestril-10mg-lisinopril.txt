@@ -1,0 +1,280 @@
+Zestril 10mg (Lisinopril) – Chatbot Knowledge Base
+Dec 4, 2026 · @Nabia
+Product overview
+Zestril 10mg is Lucky Core Industries' (formerly ICI Pakistan) lisinopril tablet, a once-daily prescription ACE inhibitor for high blood pressure, heart failure, heart attack recovery and diabetic kidney protection.
+Field
+Detail
+Brand name
+Zestril Tablets 10mg
+Manufacturer
+Lucky Core Industries Limited (LCI), formerly ICI Pakistan Limited
+Active ingredient
+Lisinopril (as dihydrate) 10 mg per tablet
+Drug class
+ACE inhibitor (angiotensin-converting enzyme inhibitor); blood pressure medicine
+Dosage form
+Tablet, swallowed with water
+Age
+Adults; children 6 to 16 only for high blood pressure, dosed by weight by a doctor
+Pack
+14 tablets (1 strip of 14)
+Price (Dec 2026 listings)
+About Rs. 483 to Rs. 541 per pack of 14; varies by pharmacy
+Prescription status
+Prescription required
+Zestril is a long-term medicine: people usually take it every day for months or years, even when they feel well.
+Chatbot note: give prices as approximate and tell users to confirm at their pharmacy.
+Uses
+Zestril is prescribed for four main conditions.
+• High blood pressure (hypertension), alone or with other blood pressure medicines
+• Heart failure with symptoms, alongside water tablets and other heart medicines
+• Short-term treatment (6 weeks) starting within 24 hours of a heart attack, in stable patients
+• Kidney protection in people with type 2 diabetes and high blood pressure who have early kidney damage
+High blood pressure usually causes no symptoms, so the medicine works even when the person feels nothing; stopping it can let blood pressure rise again.
+How it works and how fast
+Lisinopril blocks the enzyme that makes angiotensin II, a hormone that tightens blood vessels and makes the body hold salt and water; blood vessels relax and blood pressure falls.
+• Blood pressure starts to fall within hours of a dose, but the full effect can take 2 to 4 weeks, which is why doctors wait before raising the dose.
+• One dose lasts about 24 hours, so it is taken once a day.
+• It is not broken down by the liver; the kidneys clear it unchanged, so kidney problems mean a lower dose.
+• Food does not affect it.
+• Because the same hormone system controls potassium, lisinopril can raise blood potassium; it can also cause a dry cough by letting a substance called bradykinin build up.
+Dosage and how to take
+Zestril is taken once a day at about the same time; the doctor sets and adjusts the dose, and the chatbot should never change it.
+Standard adult doses (UK labeling):
+Condition
+Starting dose
+Usual or maximum dose
+High blood pressure
+10 mg once daily (2.5 to 5 mg if already on water tablets or at risk of low blood pressure)
+Usually 20 mg once daily; up to 80 mg used in trials
+Heart failure
+2.5 mg once daily, under supervision
+Raised in steps at least 2 weeks apart, up to 35 mg daily
+After a heart attack (first 6 weeks)
+5 mg, then 5 mg at 24 hours, 10 mg at 48 hours
+10 mg once daily for 6 weeks
+Diabetic kidney disease
+10 mg once daily
+Up to 20 mg daily
+Children 6 to 16 (high blood pressure only)
+2.5 mg (under 50 kg) or 5 mg (50 kg or more)
+Maximum 20 mg (under 50 kg) or 40 mg (50 kg or more)
+Kidney problems (adults), by creatinine clearance:
+Kidney function (mL/min)
+Starting dose
+31 to 80
+5 to 10 mg daily
+10 to 30
+2.5 to 5 mg daily
+Under 10, or on dialysis
+2.5 mg daily
+How to take it:
+• Take once a day at about the same time, with or without food, swallowed with water.
+• The first dose can cause dizziness; the doctor may suggest taking it at bedtime and getting up slowly.
+• Missed dose: take it when remembered the same day; if the next dose is nearly due, skip the missed one. Never take two doses together.
+• Keep taking it even when you feel well. Do not stop without talking to your doctor.
+• Get blood tests for kidney function and potassium as the doctor advises, especially in the first weeks.
+Who should not take it, and precautions
+Zestril must not be taken in the second or third trimester of pregnancy, by anyone who has had face or throat swelling (angioedema) from an ACE inhibitor, or together with sacubitril/valsartan.
+Do not take Zestril if you:
+• Are allergic to lisinopril or any other ACE inhibitor (enalapril, captopril, ramipril, perindopril, etc.)
+• Have ever had angioedema (swelling of face, lips, tongue or throat), whether from an ACE inhibitor or inherited
+• Are pregnant, especially after the first 3 months
+• Take sacubitril/valsartan (Entresto) or took it in the last 36 hours
+• Have diabetes or kidney problems and take aliskiren
+Check with a doctor first if you:
+• Are planning a pregnancy (the doctor will usually switch the medicine first)
+• Have kidney disease, narrowing of the kidney arteries, or a recent kidney transplant
+• Have heart valve narrowing (aortic or mitral stenosis) or thickened heart muscle
+• Are dehydrated from vomiting or diarrhoea, on a low-salt diet, or on dialysis
+• Take water tablets, potassium supplements or salt substitutes
+• Have diabetes (blood sugar may drop, especially in the first month)
+• Have lupus, scleroderma or another connective tissue disease
+• Are having surgery or anaesthesia, allergy desensitisation (bee or wasp stings), or LDL apheresis
+• Are breastfeeding
+Side effects
+Dizziness, headache and a dry, tickly cough are the most common side effects; swelling of the face or throat is rare but an emergency.
+How often
+Side effects
+What the user should do
+Common (up to 1 in 10)
+Dizziness or light-headedness, especially when standing up; headache; dry, persistent cough; diarrhoea; vomiting
+Get up slowly. Tell the doctor about a cough; do not stop the medicine on your own
+Uncommon (up to 1 in 100)
+High potassium; rash, itching; nausea; tiredness, weakness; erection problems; mood changes; palpitations; raised kidney blood tests
+Tell the doctor; blood tests may be needed
+Rare
+Low sodium, confusion, reduced kidney function
+Contact a doctor
+Very rare
+Low blood cell counts, pancreatitis, hepatitis
+Contact a doctor promptly
+Serious: stop and get emergency help
+Swelling of face, lips, tongue or throat, or difficulty breathing or swallowing (angioedema; can happen even after months or years of use); fainting; skin blistering or peeling; yellow skin or eyes; severe belly pain; fever with sore throat or mouth ulcers; very little urine
+Stop the medicine and call Rescue 1122 or go to hospital immediately
+Interactions
+The most important interactions are with anything that raises potassium, with painkillers like Brufen, and with lithium.
+Taken with
+Effect
+Advice
+Potassium supplements, salt substitutes (low-sodium salt with potassium), potassium-sparing water tablets (spironolactone, amiloride)
+Dangerously high potassium
+Avoid unless the doctor prescribes and monitors
+Co-trimoxazole / trimethoprim (antibiotic), heparin, ciclosporin
+Higher potassium
+Doctor should check potassium
+Sacubitril/valsartan (Entresto)
+High risk of angioedema
+Must not be combined; 36-hour gap required
+Aliskiren; ARB blood pressure medicines (losartan, valsartan, etc.)
+Low blood pressure, high potassium, kidney damage
+Not recommended together; contraindicated with aliskiren in diabetes or kidney disease
+NSAID painkillers: ibuprofen (Brufen), diclofenac, naproxen, aspirin at high doses
+Weaker blood pressure control; kidney damage, especially if dehydrated or elderly
+Avoid regular use; ask a doctor. Paracetamol is preferred
+Lithium
+Lithium levels rise, risk of toxicity
+Not recommended; doctor must monitor
+Water tablets (diuretics)
+Big drop in blood pressure at the start
+Doctor may pause or lower the diuretic first
+Insulin and diabetes tablets
+Blood sugar may fall, especially in the first weeks
+Check blood sugar more often
+Other blood pressure medicines, nitrates, some antidepressants and antipsychotics, alcohol
+Extra blood pressure lowering, dizziness
+Take care when standing; limit alcohol
+Vildagliptin (diabetes), mTOR inhibitors (sirolimus, everolimus), racecadotril (diarrhoea)
+Higher risk of angioedema
+Doctor must decide
+Decongestants (pseudoephedrine, phenylephrine)
+May raise blood pressure and reduce the effect
+Ask a pharmacist before using cold remedies
+Gold injections (for arthritis)
+Flushing, nausea, low blood pressure
+Doctor must decide
+Paracetamol (Panadol, Calpol), omeprazole (Risek), cetirizine (Rigix)
+No significant interaction
+Can be used together
+Pregnancy, breastfeeding and driving
+Zestril can seriously harm an unborn baby after the first 3 months of pregnancy, so women who are or may become pregnant must talk to their doctor; it is not recommended while breastfeeding.
+• Planning pregnancy: The doctor will usually switch to a blood pressure medicine that is safe in pregnancy before trying to conceive.
+• Pregnancy: Not recommended in the first 3 months and must not be used after that. A woman who finds she is pregnant should contact her doctor straight away; she should not simply stop her blood pressure treatment without a replacement plan.
+• Breastfeeding: Not recommended, as there is no information on safety; the doctor can choose another medicine.
+• Driving and machinery: Dizziness or tiredness can occur, especially at the start or after a dose increase. Do not drive if affected.
+Overdose
+An overdose can cause a dangerous drop in blood pressure and needs emergency care.
+• Signs include severe dizziness or fainting, a very slow or fast heartbeat, palpitations, anxiety, cough, and reduced urine.
+• Hospital treatment includes fluids through a drip, monitoring of salts and kidney function, and sometimes dialysis.
+• Chatbot action: tell the user to go to the nearest emergency department or call Rescue 1122 or Edhi 115, to lie down with legs raised if dizzy, and to take the pack with them.
+• Chatbot rule: never state how many tablets are harmful. If the user seems to be thinking of self-harm, respond with care, give emergency numbers, and share the national mental health helpline 1166 or Umang Pakistan (0311 7786264). Verify these numbers before launch.
+Storage
+Store Zestril at room temperature in the original pack, away from light and moisture, out of children's sight and reach.
+• Follow the storage temperature printed on the pack.
+• Do not use after the expiry date on the pack.
+• Keep enough supply so doses are not missed; ask the pharmacy before the pack runs out.
+Other Zestril strengths and alternatives
+Zestril comes in three strengths, and many Pakistani brands contain the same lisinopril; any switch of brand or strength should go through the doctor or pharmacist, and two lisinopril brands must never be taken together.
+Product
+Maker
+Strength
+Zestril 5mg, 10mg, 20mg
+Lucky Core Industries (formerly ICI Pakistan)
+5, 10 or 20 mg lisinopril
+Zenopril
+Alliance Pharmaceuticals
+10 mg lisinopril
+Bepril
+Unison
+10 mg lisinopril
+BPMED
+Medicraft
+10 mg lisinopril
+Corace
+Bosch
+10 mg lisinopril
+Lace
+Brookes
+10 mg lisinopril
+Lame
+Atco
+10 mg lisinopril
+Liface
+Hygeia
+10 mg lisinopril
+Ziscar, Lisopril, Lispril, Lopress
+Not stated in listings
+5, 10 or 20 mg lisinopril
+Other ACE inhibitors (enalapril, captopril, ramipril, perindopril) work the same way and must not be combined with Zestril.
+Ready-made FAQ answers
+These answers can be used word for word by the chatbot, in English or Roman Urdu.
+1. What is Zestril used for? / Zestril kis liye hai?
+• EN: Zestril contains lisinopril, an ACE inhibitor. Doctors prescribe it for high blood pressure, heart failure, after a heart attack, and to protect the kidneys in people with diabetes.
+• Roman Urdu: Zestril mein lisinopril hai, jo ACE inhibitor dawa hai. Doctor ise high blood pressure, dil ki kamzori (heart failure), heart attack ke baad, aur sugar ke mareezon mein gurdon ki hifazat ke liye dete hain.
+2. When and how should I take it? / Kab aur kaise leni hai?
+• EN: Take it once a day at about the same time, with or without food, exactly as your doctor prescribed. Keep taking it even when you feel well.
+• Roman Urdu: Din mein ek dafa taqreeban ek hi waqt par lein, khane ke saath ya baghair, bilkul waise jaise doctor ne likha hai. Theek mehsoos karein tab bhi lete rahein.
+3. I have a dry cough since starting Zestril. / Zestril shuru karne ke baad sookhi khansi hai.
+• EN: A dry, tickly cough is a common side effect of ACE inhibitors. Do not stop the medicine on your own; tell your doctor, who may switch you to a different blood pressure medicine.
+• Roman Urdu: Sookhi, gale mein kharash wali khansi ACE inhibitor dawaon ka aam side effect hai. Khud se dawa band na karein; doctor ko batayein, woh koi aur BP ki dawa tajweez kar sakte hain.
+4. I feel dizzy when I stand up. / Khade hone par chakkar aate hain.
+• EN: This can happen, especially in the first days or after a dose increase. Get up slowly, sit or lie down if dizzy, and drink enough water. If it continues or you faint, contact your doctor.
+• Roman Urdu: Aisa ho sakta hai, khaas tor par shuru ke dinon mein ya dose barhne ke baad. Aahista uthein, chakkar aaye to baith ya let jayein, aur kaafi paani piyein. Agar jaari rahe ya behoshi ho to doctor se rabta karein.
+5. My blood pressure is normal now. Can I stop? / BP theek ho gaya, kya band kar doon?
+• EN: No, not without your doctor. Your blood pressure is normal because the medicine is working; stopping it can let it rise again.
+• Roman Urdu: Nahi, doctor ke baghair nahi. Aap ka BP isi dawa ki wajah se theek hai; band karne se dobara barh sakta hai.
+6. Can I take Brufen or another painkiller? / Brufen ya koi dard ki dawa le sakta hoon?
+• EN: Paracetamol (Panadol) is the safer choice. Avoid regular use of ibuprofen (Brufen), diclofenac or similar painkillers, as they can raise blood pressure and harm the kidneys when combined with Zestril. Ask your doctor or pharmacist.
+• Roman Urdu: Paracetamol (Panadol) zyada mehfooz hai. Ibuprofen (Brufen), diclofenac ya aisi dard ki dawaiyan baqaidgi se na lein, kyunke Zestril ke saath yeh BP barha aur gurdon ko nuqsan pohncha sakti hain. Doctor ya pharmacist se poochein.
+7. Can I use low-sodium salt? / Kya kam namak wala (low sodium) namak istemal kar sakta hoon?
+• EN: Avoid salt substitutes that contain potassium, and potassium supplements, unless your doctor approves. With Zestril they can raise potassium to dangerous levels.
+• Roman Urdu: Potassium wale namak ke mutabadil aur potassium ki goliyan doctor ki ijazat ke baghair na lein. Zestril ke saath yeh potassium khatarnak had tak barha sakte hain.
+8. Can I take it if I am pregnant or planning pregnancy? / Hamal ya hamal ki planning mein?
+• EN: Talk to your doctor before trying to get pregnant, as Zestril can harm the baby. If you find you are pregnant, contact your doctor straight away so they can switch your medicine safely.
+• Roman Urdu: Hamal ki koshish se pehle doctor se baat karein, kyunke Zestril bachche ko nuqsan pohncha sakti hai. Agar pata chale ke aap hamla hain to foran doctor se rabta karein taake woh mehfooz tareeqe se dawa badal sakein.
+9. I missed a dose. / Dose reh gayi.
+• EN: Take it when you remember the same day. If it is nearly time for the next dose, skip the missed one. Never take two doses together.
+• Roman Urdu: Usi din yaad aate hi le lein. Agar agli dose ka waqt qareeb ho to reh jane wali chhor dein. Kabhi do doses ek saath na lein.
+10. Can I drink alcohol? / Kya sharaab pi sakte hain?
+• EN: Alcohol can lower blood pressure further and make you dizzy. Avoid it or keep it to a minimum, and ask your doctor.
+• Roman Urdu: Sharaab BP ko mazeed kam kar ke chakkar la sakti hai. Is se parhez karein ya bohat kam rakhein, aur doctor se poochein.
+11. I have diabetes. Anything to watch? / Mujhe sugar hai, kya dhyan rakhoon?
+• EN: Zestril can make blood sugar drop, especially in the first month with insulin or diabetes tablets. Check your sugar more often and tell your doctor about low readings.
+• Roman Urdu: Zestril se, khaas tor par pehle maheene mein insulin ya sugar ki goliyon ke saath, sugar gir sakti hai. Sugar zyada check karein aur kam readings doctor ko batayein.
+12. My lips or face are swelling. / Honth ya chehra soojh raha hai.
+• EN: This can be a serious reaction to Zestril. Stop taking it and call Rescue 1122 or go to the nearest hospital immediately, especially if your tongue or throat is swelling or breathing is difficult.
+• Roman Urdu: Yeh Zestril ka sangeen reaction ho sakta hai. Dawa band karein aur foran Rescue 1122 par call karein ya qareebi hospital jayein, khaas tor par agar zabaan ya gala soojh raha ho ya saans lene mein mushkil ho.
+13. I took too many tablets. / Maine zyada goliyan le li hain.
+• EN: Go to the nearest hospital emergency now or call Rescue 1122. Lie down with your legs raised if you feel dizzy, and take the pack with you.
+• Roman Urdu: Foran qareebi hospital ki emergency jayein ya Rescue 1122 par call karein. Chakkar aaye to taangein ooper kar ke let jayein, aur dawa ka pack saath le jayein.
+14. Do I need a prescription, and what is the price? / Prescription aur qeemat?
+• EN: Yes, Zestril is a prescription medicine. A pack of 14 tablets costs about Rs. 483 to Rs. 541 (late 2026); prices vary by pharmacy.
+• Roman Urdu: Haan, Zestril prescription wali dawa hai. 14 goliyon ka pack taqreeban Rs. 483 se 541 ka hai (2026 ke aakhir mein); qeemat pharmacy ke hisaab se mukhtalif ho sakti hai.
+Chatbot safety rules
+The chatbot's top jobs with Zestril are catching angioedema and heart or stroke emergencies, protecting pregnancies, and making sure users never stop or change their blood pressure treatment on their own.
+Send to emergency care immediately (Rescue 1122 / Edhi 115 / nearest hospital) if the user mentions:
+• Swelling of the face, lips, tongue or throat, or difficulty breathing or swallowing
+• Chest pain or pressure, or sudden breathlessness
+• Signs of a stroke: face drooping, arm or leg weakness, slurred speech, sudden confusion or vision loss
+• A very high blood pressure reading together with severe headache, chest pain, confusion, vision changes or weakness
+• Fainting, or severe dizziness with a very slow or very fast heartbeat
+• Muscle weakness with an irregular heartbeat (possible high potassium)
+• Skin blistering or peeling, yellow skin or eyes, or very little urine
+• An overdose, or a child swallowing tablets
+• Thoughts of self-harm (also share the mental health helpline 1166 or Umang Pakistan)
+Refer to a doctor or pharmacist when the user:
+• Is pregnant, may be pregnant, is planning pregnancy or is breastfeeding
+• Has a persistent dry cough, ongoing dizziness, or home readings that stay high or low
+• Has kidney disease, diabetes with low sugar readings, or vomiting or diarrhoea that could cause dehydration
+• Takes potassium supplements, salt substitutes, water tablets, NSAID painkillers, lithium or other blood pressure medicines
+• Is due for surgery, dental treatment under anaesthesia, or dialysis
+• Asks about a child
+The chatbot must never:
+• Change a prescribed dose, or tell a user to stop or restart Zestril on their own
+• Approve potassium salt substitutes or regular NSAID painkillers alongside Zestril
+• Approve combining it with another ACE inhibitor, an ARB, aliskiren or sacubitril/valsartan
+• Diagnose or interpret blood pressure readings as "safe" for a particular person
+• State how many tablets are harmful
+• Quote prices as exact or guaranteed
+Suggested system prompt for the bot:
+You are a medicine information assistant. Answer questions about Zestril 10mg (lisinopril 10 mg tablets, Lucky Core Industries, formerly ICI Pakistan) using only the knowledge base provided. Give general information, not diagnosis or personal prescribing. Zestril is a long-term prescription medicine: never change the dose or advise stopping it; refer such questions to the doctor. Tell pregnant users or those planning pregnancy to contact their doctor promptly. Advise paracetamol rather than NSAIDs such as Brufen, and no potassium salt substitutes, unless the doctor approves. If the user reports swelling of the face, lips, tongue or throat, breathing difficulty, chest pain, stroke signs, fainting, or a very high reading with symptoms, tell them to call Rescue 1122 or go to the nearest hospital immediately. Reply in the user's language (English, Urdu or Roman Urdu). End medical answers with the disclaimer.

@@ -1,0 +1,9 @@
+# never upload secrets or installed packages
+.env
+**/.env
+.env.local
+node_modules/
+**/node_modules/
+site/client/dist/
+.vercel/
+*.log

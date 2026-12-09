@@ -1,0 +1,22 @@
+Reg. No.,Brand Name,Generic Name,Strength,Dosage Form,Manufacturer,DML No,Category,NEML
+000101,Samplodol,Paracetamol,500mg,Tablet,Testco Pharma (Pvt) Ltd,000512,OTC,Yes
+000102,Samplodol Forte,"Paracetamol, Caffeine",500mg+65mg,Tablet,Testco Pharma (Pvt) Ltd,000512,OTC,No
+000103,Fictamox,Amoxicillin,500mg,Capsule,Demo Labs,000733,Rx,Yes
+000104,Fictamox,Amoxicillin,250mg/5ml,Dry Powder for Suspension,Demo Labs,000733,Rx,Yes
+000105,Placebrufen,Ibuprofen,400mg,Tablet,Example Pharmaceuticals,000821,OTC,Yes
+000106,Mockformin,Metformin HCl,500mg,Tablet,Example Pharmaceuticals,000821,Rx,Yes
+000107,Testinsulin,Insulin Human (rDNA),100IU/ml,Injection,Demo Biologics,000940,Rx,Yes
+000108,Shamazole,Omeprazole,20mg,Capsule,Testco Pharma (Pvt) Ltd,000512,Rx,Yes
+000109,Faux-ORS,Oral Rehydration Salts,20.5g,Sachet,Demo Labs,000733,OTC,Yes
+000110,Simuvastin,Atorvastatin,10mg,Tablet,Example Pharmaceuticals,000821,Rx,No
+000111,Dummyzine,Cetirizine,10mg,Tablet,Testco Pharma (Pvt) Ltd,000512,OTC,No
+000112,Mocksartan,Losartan Potassium,50mg,Tablet,Demo Labs,000733,Rx,Yes
+000101,Samplodol,Paracetamol,500mg,Tablet,Testco Pharma (Pvt) Ltd,000512,OTC,Yes
+000113,Pretendin,Azithromycin,500mg,Tablet,Demo Labs,000733,Rx,Yes
+000113,Pretendin,Azithromycin,250mg,Capsule,Demo Labs,000733,Rx,Yes
+1.01E+05,Badexcel,Paracetamol,500mg,Tablet,Testco Pharma (Pvt) Ltd,000512,OTC,No
+000115,,Ciprofloxacin,500mg,Tablet,Demo Labs,000733,Rx,Yes
+000 116,Spacey,Diclofenac,50mg,Tablet,Demo Labs,000733,Rx,No
+117,Shortno,Loratadine,10mg,Tablet,Example Pharmaceuticals,000821,OTC,No
+000118,"Calpol-ish ""Kids""",Paracetamol,120mg/5ml,Syrup,Testco Pharma (Pvt) Ltd,000512,OTC,Maybe
+000119,ڈیمو سیرپ,Salbutamol,2mg/5ml,Syrup,Demo Labs,000733,Rx,No

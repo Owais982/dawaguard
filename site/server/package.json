@@ -1,0 +1,26 @@
+{
+  "name": "dawaguard-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DawaGuard API: medicine data, scanner checks, chatbot, user accounts",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node src/db/migrate.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^9.0.0",
+    "nodemailer": "^10.6.5",
+    "pg": "^8.23.1"
+  }
+}

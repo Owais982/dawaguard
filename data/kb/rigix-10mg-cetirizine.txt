@@ -1,0 +1,234 @@
+Rigix 10mg (Cetirizine) – Chatbot Knowledge Base
+Dec 4, 2026 · @Nabia
+Product overview
+Rigix 10mg is AGP Limited's brand of cetirizine, a once-daily antihistamine tablet for allergy symptoms, sold in Pakistan.
+Field
+Detail
+Brand name
+Rigix 10mg Tablet
+Manufacturer
+AGP Limited (Pakistan)
+Active ingredient
+Cetirizine hydrochloride (dihydrochloride) 10 mg per tablet
+Drug class
+Second-generation H1 antihistamine (low-sedating)
+Dosage form
+Film-coated tablet, swallowed whole with water
+Pack size
+30 tablets (3 strips of 10); a 15-tablet pack is also listed
+Price (Dec 2026 listings)
+About Rs. 330 to Rs. 390 per 30-tablet pack; varies by pharmacy
+Prescription status
+Listed as prescription-required by Pakistani online pharmacies
+Other Rigix forms
+Syrup / oral solution 5 mg per 5 mL (120 mL); oral drops 10 mg per mL (15 mL)
+Chatbot note: prices change often. Give the price as approximate and tell users to confirm at their pharmacy.
+Uses
+Rigix relieves symptoms caused by allergies; it controls symptoms but does not cure the allergy itself.
+• Seasonal allergic rhinitis (hay fever) and year-round allergic rhinitis: sneezing, runny or itchy nose, blocked nose
+• Allergic conjunctivitis: red, itchy, watery eyes
+• Urticaria (hives), both short-term and chronic
+• Itchy skin (pruritus) from allergic skin reactions, including eczema/dermatitis itch as add-on treatment
+• Allergy symptoms triggered by dust, pollen, pet dander or insect bites
+Local product pages also mention allergy-related asthma. Cetirizine does not treat an asthma attack; the chatbot should never present it as an asthma reliever.
+How it works and how fast
+Cetirizine blocks histamine at H1 receptors outside the brain, so a single 10 mg dose starts working within about 20 to 60 minutes and lasts at least 24 hours.
+• Histamine is the chemical the body releases during an allergic reaction; blocking it reduces itching, sneezing, runny nose and hives.
+• Peak blood level is reached about 1 hour after a dose. Food slows absorption slightly but does not reduce the total effect.
+• Half-life is about 8 to 10 hours in adults; it does not build up with daily use.
+• About two-thirds of each dose leaves the body unchanged in urine, which is why kidney function affects the dose.
+• No tolerance to its antihistamine effect has been seen with daily use. After stopping, its effect on the skin wears off within about 3 days.
+Dosage and how to take
+The usual adult dose is one 10 mg tablet once a day, and no one should take more than 10 mg in 24 hours unless a doctor says so.
+Who
+Usual dose (Rigix 10mg tablet)
+Adults and children 12 years and over
+10 mg (1 tablet) once daily
+Children 6 to 12 years
+5 mg (half tablet) twice daily in standard labeling; some local listings say 10 mg once daily. Follow the doctor or pack leaflet
+Children under 6 years
+Tablet not recommended. A child's form (Rigix syrup or drops) is used, with the dose set by a doctor
+Elderly (65+)
+Same as adults if kidneys work normally; a doctor may lower the dose
+Liver problems only
+No change needed
+Liver and kidney problems together
+Dose must be adjusted by a doctor
+Kidney problems (adults), by eGFR or creatinine clearance:
+Kidney function (mL/min)
+Dose
+60 or more
+10 mg once daily
+30 to under 60
+5 mg once daily
+15 to under 30, not on dialysis
+5 mg once every 2 days
+Under 15, or on dialysis
+Do not use
+How to take it:
+• Take with or without food, swallowed whole with a glass of water.
+• Take at the same time each day. If it makes you drowsy, take it in the evening.
+• Missed dose: take it when remembered, unless the next dose is nearly due. Never take two doses to make up.
+• Do not raise the dose on your own if symptoms continue; see a doctor instead.
+Who should not take it, and precautions
+People allergic to cetirizine, hydroxyzine or similar medicines, and people with end-stage kidney disease, must not take Rigix.
+Do not take Rigix if you:
+• Are allergic to cetirizine, levocetirizine, hydroxyzine, other piperazine-type antihistamines, or any tablet ingredient
+• Have severe kidney failure (clearance under 15 mL/min) or are on dialysis
+• Have a rare inherited problem with galactose or lactose (the tablets contain lactose in standard formulations)
+• Are giving it to a child under 6 (use a child's form instead, on a doctor's advice)
+Check with a doctor first if you:
+• Have kidney or liver disease
+• Have epilepsy or a history of seizures
+• Have trouble passing urine, an enlarged prostate or a spinal cord injury
+• Are pregnant, planning pregnancy or breastfeeding
+• Are 65 or older
+• Take other antihistamines, sleeping pills, sedatives or strong painkillers
+Other precautions:
+• Stop Rigix 3 days before an allergy skin test, as it can hide the result.
+• Itching or hives can come back when long-term treatment stops; a doctor may restart it.
+Side effects
+Most people have no side effects; drowsiness is the most common, affecting about 1 in 10 adults in trials (versus 1 in 20 on placebo).
+How often
+Side effects
+What the user should do
+Common
+Drowsiness, tiredness, headache, dry mouth, dizziness, sore throat, nausea, stomach pain. In children: drowsiness, diarrhoea, runny nose
+Usually mild and passes. Avoid driving if drowsy. See a doctor if it persists
+Uncommon
+Diarrhoea, itching, rash, restlessness, tingling, weakness
+Tell a doctor or pharmacist
+Rare
+Fast heartbeat, swelling of ankles or legs, weight gain, trouble sleeping, low mood, abnormal liver tests
+Stop and contact a doctor
+Very rare / serious
+Swelling of face, lips, tongue or throat; difficulty breathing; fainting; fits (seizures); unusual bruising or bleeding; blurred vision; shaking or abnormal movements; yellow skin or eyes; inability to pass urine; widespread rash with small pus spots; thoughts of self-harm
+Stop the medicine and get emergency medical help immediately
+Interactions
+Rigix has few serious drug interactions; the main risk is extra drowsiness when combined with alcohol or other sedating medicines.
+Taken with
+Effect
+Advice
+Alcohol
+More drowsiness and slower reactions
+Avoid alcohol during treatment
+Sleeping pills, sedatives, anxiety medicines, opioid painkillers
+Added drowsiness
+Ask a doctor before combining
+Other antihistamines (levocetirizine, loratadine, fexofenadine, chlorpheniramine, many cough/cold mixes)
+Double antihistamine dose, more side effects
+Do not combine unless a doctor advises
+Theophylline (high doses)
+Cetirizine clears slightly slower
+Usually no change needed; doctor to decide
+Ritonavir (HIV medicine)
+Raises cetirizine levels by about 40%
+Doctor may lower the dose
+Pseudoephedrine (decongestant)
+No significant interaction found
+Can be used together if otherwise suitable
+Food
+Slows absorption a little, same overall effect
+Take with or without food
+Chatbot rule: if a user lists other medicines, advise them to confirm the combination with a pharmacist or doctor.
+Pregnancy, breastfeeding and driving
+Rigix should be used in pregnancy or breastfeeding only on a doctor's advice, and users should not drive if it makes them drowsy.
+• Pregnancy: Studies have not shown extra risk to the baby, but the medicine is used with caution. The user should ask their doctor before taking it.
+• Breastfeeding: Cetirizine passes into breast milk (25% to 90% of the mother's blood level), and effects on the baby cannot be ruled out. Use only if a doctor advises.
+• Driving and machinery: At 10 mg most people are not affected in driving tests. Anyone who feels sleepy should not drive, operate machinery or do risky tasks. Taking more than 10 mg increases this risk.
+Overdose
+Anyone who has taken more than the prescribed dose, or a child who swallowed tablets by accident, needs medical help right away.
+• Symptoms seen at 5 or more times the daily dose (50 mg+): heavy drowsiness or stupor, confusion, restlessness, dizziness, headache, fast heartbeat, shaking, dilated pupils, itching, diarrhoea, and difficulty passing urine.
+• There is no specific antidote. Hospital treatment is supportive; dialysis does not remove cetirizine well.
+• Chatbot action: tell the user to go to the nearest emergency department or call emergency services (Rescue 1122 or Edhi 115 in Pakistan), and to take the pack with them.
+Storage
+Store Rigix below 30°C in a dry place, protected from light, in its original pack and out of children's reach.
+• Do not keep it in a bathroom or near a sink, where moisture is high.
+• Do not use after the expiry date printed on the pack.
+• Do not throw medicines into wastewater; ask a pharmacist how to dispose of them.
+Other Rigix forms and alternatives
+Rigix also comes in liquid forms for children, and several other Pakistani brands contain the same 10 mg cetirizine.
+Product
+Strength
+Note
+Rigix syrup / oral solution
+5 mg per 5 mL, 120 mL
+For children and people who cannot swallow tablets
+Rigix oral drops
+10 mg per mL, 15 mL
+For young children; dose set by a doctor
+Alerid 10mg (Pharmatec)
+10 mg tablet
+Same active ingredient
+Alerwise 10mg (Pharma Wise)
+10 mg tablet
+Same active ingredient
+C-Zine 10mg (Cherwel)
+10 mg tablet
+Same active ingredient
+Cetrix 10mg (Saffron)
+10 mg tablet
+Same active ingredient
+Levocetirizine (5 mg) is a related but different medicine. The chatbot should not present it as the same product, and any brand switch should be confirmed by a pharmacist.
+Ready-made FAQ answers
+These answers can be used word for word by the chatbot, in English or Roman Urdu.
+1. What is Rigix 10mg used for? / Rigix kis liye hai?
+• EN: Rigix 10mg contains cetirizine, an anti-allergy medicine (antihistamine). It relieves sneezing, runny or itchy nose, itchy watery eyes, hives and skin itching.
+• Roman Urdu: Rigix 10mg mein cetirizine hai, jo ek anti-allergy dawa hai. Yeh cheenkon, naak behne ya khujli, aankhon ki khujli aur paani, pitti (hives) aur jild ki khujli mein araam deti hai.
+2. How do I take it? / Kaise leni hai?
+• EN: Adults and children 12 and over: one tablet once a day, with or without food, swallowed with water. Do not take more than one tablet in 24 hours unless your doctor says so.
+• Roman Urdu: Baaligh afraad aur 12 saal se bade bachche: din mein ek dafa ek goli, khane ke saath ya baghair, paani se nigal lein. 24 ghante mein ek se zyada goli na lein jab tak doctor na kahe.
+3. How fast does it work? / Kitni der mein asar karti hai?
+• EN: It usually starts working within 20 to 60 minutes, and one dose lasts about 24 hours.
+• Roman Urdu: Aam tor par 20 se 60 minute mein asar shuru hota hai, aur ek dose taqreeban 24 ghante chalti hai.
+4. Will it make me sleepy? / Kya is se neend aati hai?
+• EN: It causes less drowsiness than older antihistamines, but about 1 in 10 people feel sleepy. If you do, avoid driving or using machinery, and try taking it at night.
+• Roman Urdu: Yeh purani anti-allergy dawaon se kam neend laati hai, lekin taqreeban 10 mein se 1 shakhs ko ghunoodgi hoti hai. Aisa ho to gaari ya machine na chalayein, aur raat ko lene ki koshish karein.
+5. Can I take it every day? / Kya rozana le sakte hain?
+• EN: Yes, it is a once-daily medicine. If your symptoms don't improve in a few days, or you need it for a long time, see a doctor.
+• Roman Urdu: Haan, yeh din mein ek dafa li jaati hai. Agar kuch din mein farq na pare ya lambe arse tak leni ho to doctor se mashwara karein.
+6. Can I drink alcohol with it? / Kya sharaab ke saath le sakte hain?
+• EN: Avoid alcohol while taking Rigix, because it can make drowsiness worse.
+• Roman Urdu: Rigix ke dauran sharaab se parhez karein, kyunke is se ghunoodgi barh sakti hai.
+7. Can I give it to my child? / Kya bachche ko de sakte hain?
+• EN: The tablet is not for children under 6. Children aged 6 to 12 need a lower dose set by a doctor or the pack leaflet. Younger children use Rigix syrup or drops, only as a doctor directs.
+• Roman Urdu: Yeh goli 6 saal se kam umar ke bachon ke liye nahi. 6 se 12 saal ke bachon ki dose kam hoti hai, jo doctor ya leaflet ke mutabiq ho. Chhote bachon ke liye Rigix syrup ya drops sirf doctor ki hidayat par.
+8. Can I take it while pregnant or breastfeeding? / Hamal ya doodh pilane ke dauran?
+• EN: Please ask your doctor before using it if you are pregnant, trying to get pregnant or breastfeeding.
+• Roman Urdu: Agar aap hamla hain, hamal ki koshish kar rahi hain ya bachche ko doodh pila rahi hain, to lene se pehle doctor se poochein.
+9. I missed a dose. / Dose reh gayi.
+• EN: Take it when you remember, unless your next dose is nearly due. Never take two doses together.
+• Roman Urdu: Yaad aate hi le lein, lekin agar agli dose ka waqt qareeb ho to chhor dein. Kabhi do doses ek saath na lein.
+10. Can I take two tablets if one doesn't work? / Ek se farq na pare to do le loon?
+• EN: No. More than 10 mg a day increases side effects such as drowsiness. If one tablet isn't enough, see a doctor.
+• Roman Urdu: Nahi. Din mein 10 mg se zyada lene se neend jaise side effects barhte hain. Ek goli se araam na aaye to doctor se rabta karein.
+11. Can I take it with Panadol? / Panadol ke saath le sakte hain?
+• EN: No interaction is known between cetirizine and plain paracetamol (Panadol). Some cold and flu tablets also contain an antihistamine, so check the label or ask a pharmacist before combining.
+• Roman Urdu: Cetirizine aur saade paracetamol (Panadol) mein koi maloom interaction nahi. Lekin kuch nazla-zukaam ki goliyon mein bhi anti-allergy dawa hoti hai, is liye label dekhein ya pharmacist se poochein.
+12. What is the price? / Qeemat kya hai?
+• EN: About Rs. 330 to Rs. 390 for a pack of 30 tablets (late 2026). Prices vary by pharmacy.
+• Roman Urdu: 30 goliyon ka pack taqreeban Rs. 330 se 390 (2026 ke aakhir mein). Qeemat pharmacy ke hisaab se mukhtalif ho sakti hai.
+13. Do I need a prescription? / Kya prescription chahiye?
+• EN: Pakistani pharmacies list Rigix as a prescription medicine, so some may ask for one.
+• Roman Urdu: Pakistani pharmacies Rigix ko prescription wali dawa ke tor par list karti hain, is liye kuch pharmacy prescription maang sakti hain.
+Chatbot safety rules
+The chatbot should give general product information only, send emergencies to urgent care, and pass personal medical decisions to a doctor or pharmacist.
+Send to emergency care immediately (Rescue 1122 / Edhi 115 / nearest hospital) if the user mentions:
+• Swelling of face, lips, tongue or throat, or difficulty breathing
+• Fainting, fits (seizures), chest pain or a racing or irregular heartbeat
+• Taking too many tablets, or a child swallowing tablets by accident
+• Thoughts of self-harm
+Refer to a doctor or pharmacist when the user:
+• Asks about a child's dose, or any use in a child under 6
+• Is pregnant, trying to conceive or breastfeeding
+• Has kidney or liver disease, epilepsy, urine-flow problems, or is 65+
+• Takes sedatives, sleeping pills, other antihistamines or ritonavir
+• Has wheezing, fever, or symptoms that last more than a few days or get worse
+The chatbot must never:
+• Suggest more than 10 mg in 24 hours
+• Tell a user to stop or change a medicine their doctor prescribed
+• Calculate syrup or drop doses for children from weight or age
+• Say Rigix cures allergies, treats an asthma attack, or causes no drowsiness at all
+• Quote prices or prescription rules as exact or guaranteed
+Suggested system prompt for the bot:
+You are a medicine information assistant. Answer questions about Rigix 10mg (cetirizine) using only the knowledge base provided. Give general information, not diagnosis or personal prescribing. Never recommend more than 10 mg in 24 hours. For emergency symptoms (face/throat swelling, breathing difficulty, fainting, seizures, overdose, a child swallowing tablets), tell the user to call Rescue 1122 or go to the nearest hospital right away. For children, pregnancy, breastfeeding, kidney or liver disease, or other medicines, advise checking with a doctor or pharmacist. Reply in the user's language (English, Urdu or Roman Urdu). End medical answers with the disclaimer.

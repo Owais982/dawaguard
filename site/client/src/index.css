@@ -1,0 +1,58 @@
+/* DawaGuard theme: plum #86396E, rose #C23E73, sun #EEE280 */
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/noto-nastaliq-urdu/400.css";
+@import "@fontsource/noto-nastaliq-urdu/700.css";
+
+@theme {
+  --color-plum: #86396E;
+  --color-plum-dark: #5E2650;
+  --color-plum-50: #F8EEF5;
+  --color-plum-100: #F0DCEA;
+  --color-rose: #C23E73;
+  --color-rose-50: #FCEFF4;
+  --color-sun: #EEE280;
+  --color-sun-50: #FCFAE6;
+  --color-ink: #2A1424;
+  --color-muted: #6E5A68;
+  --color-line: #E9DCE5;
+  --color-ok: #0B7A55;
+  --color-ok-50: #E7F6EF;
+  --color-warn: #9A5B00;
+  --color-warn-50: #FFF4E0;
+  --color-bad: #B4232F;
+  --color-bad-50: #FDECEE;
+  --color-info: #285E9E;
+  --color-info-50: #EAF2FB;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-plum-50 text-ink font-sans antialiased; }
+[dir="rtl"] body, [lang="ur"] body { font-family: var(--font-urdu); line-height: 2.1; }
+[lang="ur"] input, [lang="ur"] textarea, [lang="ur"] select { font-family: var(--font-urdu); }
+/* Nastaliq needs tall lines: never squeeze Urdu headings */
+[lang="ur"] h1, [lang="ur"] h2, [lang="ur"] .h1, [lang="ur"] .h2, [lang="ur"] .verdict-word { line-height: 1.9 !important; letter-spacing: 0 !important; }
+[lang="ur"] .chip { line-height: 1.9; }
+.num, bdi.num { font-variant-numeric: tabular-nums; unicode-bidi: isolate; direction: ltr; }
+:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+@layer components {
+  .card { @apply bg-white rounded-2xl border border-line shadow-sm p-5 sm:p-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 min-h-11 font-semibold text-white bg-rose hover:bg-plum transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 min-h-11 font-semibold text-plum bg-white border border-line hover:bg-plum-50; }
+  .btn-sun { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 min-h-11 font-semibold text-plum-dark bg-sun hover:brightness-95; }
+  .input { @apply w-full rounded-xl border border-line bg-white px-3.5 min-h-11 text-base text-ink placeholder:text-muted/70 focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/30; }
+  .label { @apply block text-sm font-semibold text-plum-dark mb-1.5; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold bg-plum-100 text-plum-dark; }
+  .chip-ok { @apply bg-ok-50 text-ok; } .chip-warn { @apply bg-warn-50 text-warn; } .chip-bad { @apply bg-bad-50 text-bad; } .chip-sun { @apply bg-sun text-plum-dark; }
+  .alert { @apply rounded-xl border px-4 py-3 text-sm; }
+  .alert-ok { @apply bg-ok-50 border-ok/25 text-ink; } .alert-warn { @apply bg-warn-50 border-warn/25 text-ink; }
+  .alert-bad { @apply bg-bad-50 border-bad/30 text-ink; } .alert-info { @apply bg-info-50 border-info/25 text-ink; }
+  .h1 { @apply text-3xl sm:text-4xl font-extrabold tracking-tight text-plum-dark; }
+  .h2 { @apply text-lg font-bold text-plum-dark mb-3; }
+  .muted { @apply text-muted; }
+  .tbl { @apply w-full text-sm; } .tbl th { @apply text-start font-semibold text-muted py-2 pe-3 border-b border-line; } .tbl td { @apply py-2.5 pe-3 border-b border-line align-top; }
+}

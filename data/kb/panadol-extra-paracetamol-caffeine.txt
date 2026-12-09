@@ -1,0 +1,254 @@
+Panadol Extra (Paracetamol + Caffeine) – Chatbot Knowledge Base
+Dec 4, 2026 · @Nabia
+Product overview
+Panadol Extra is Haleon Pakistan's over-the-counter painkiller combining paracetamol 500 mg with caffeine 65 mg per tablet, for people aged 12 and over.
+Field
+Detail
+Brand name
+Panadol Extra Tablets
+Manufacturer
+Haleon Pakistan Limited (formerly GlaxoSmithKline Consumer Healthcare)
+Active ingredients
+Paracetamol 500 mg + Caffeine 65 mg per tablet
+Drug class
+Analgesic (pain reliever) and antipyretic (fever reducer); caffeine is an adjuvant that boosts paracetamol's pain relief
+Dosage form
+Film-coated tablet, swallowed with water
+Age
+12 years and over only
+Pack
+Strips of 10 tablets; boxes of 100 tablets (10 strips)
+Price (Dec 2026 listings)
+About Rs. 57 to Rs. 60 per strip of 10; about Rs. 600 per box of 100; varies by pharmacy
+Prescription status
+Over the counter (no prescription needed)
+Chatbot note: give prices as approximate and tell users to confirm at their pharmacy.
+Uses
+Panadol Extra relieves mild to moderate pain and lowers fever; it eases symptoms but does not treat their cause.
+• Headache, including migraine and tension headache
+• Toothache and pain after dental work
+• Period pain
+• Backache, muscle aches and rheumatic or joint pain
+• Sore throat, and the fever, aches and pains of colds and flu
+• Fever (raised temperature)
+It is not an anti-inflammatory like ibuprofen, and it does not treat infections.
+How it works and how fast
+Paracetamol relieves pain and brings down fever, and the added caffeine makes the paracetamol work better for pain than paracetamol alone; most people feel relief within about an hour.
+• Paracetamol is absorbed quickly and almost completely from the gut, and is cleared mainly by the liver and kidneys.
+• Caffeine reaches its peak in the blood within about 1 hour and has a half-life of about 3.5 hours.
+• Each tablet has 65 mg caffeine, roughly the amount in a cup of tea or a small coffee. A full day's maximum (8 tablets) gives 520 mg of caffeine.
+• Unlike Panadol Extend, it is not a slow-release tablet; doses are repeated every 4 to 6 hours as needed.
+Dosage and how to take
+Adults take 1 to 2 tablets every 4 to 6 hours as needed, and must never take more than 8 tablets (4,000 mg paracetamol) in 24 hours.
+Who
+Dose
+Maximum in 24 hours
+Adults (including elderly) and children 12 years and over
+1 to 2 tablets every 4 to 6 hours as needed
+8 tablets
+Children 12 to 15 years (UK labeling, more cautious)
+1 tablet every 4 to 6 hours
+4 tablets
+Children under 12
+Do not give Panadol Extra. Use a children's Panadol product as the doctor or pack directs
+Not applicable
+Haleon's labels in Saudi Arabia and Malaysia use the first row for everyone 12 and over; the UK label limits ages 12 to 15 to 1 tablet. The chatbot should tell users to follow their own pack leaflet and ask a pharmacist for teenagers.
+Rules for every user:
+• Leave at least 4 hours between doses.
+• Use the lowest dose that works, for the shortest time.
+• Do not use for more than 3 days without seeing a doctor.
+• Do not take with any other medicine containing paracetamol.
+• Take with or without food, swallowed with water.
+• Missed dose: it is taken only when needed, so there is no catch-up dose. Never take a double dose.
+• People with liver or kidney problems, heavy drinkers or those who are underweight should ask a doctor for a lower maximum.
+Who should not take it, and precautions
+People allergic to paracetamol or caffeine, children under 12, and pregnant or breastfeeding women should not take Panadol Extra.
+Do not take Panadol Extra if you:
+• Are allergic to paracetamol, caffeine or any tablet ingredient
+• Are under 12 years old
+• Are pregnant or breastfeeding (because of the caffeine)
+• Are already taking another medicine that contains paracetamol
+• Take lithium (caffeine can change lithium levels)
+Check with a doctor or pharmacist first if you:
+• Have liver or kidney disease
+• Drink alcohol regularly or heavily
+• Are underweight, malnourished or have an eating disorder
+• Have a severe infection (such as sepsis), or are taking the antibiotic flucloxacillin
+• Take warfarin or another blood thinner every day
+• Take epilepsy medicines (carbamazepine, phenytoin, phenobarbital) or rifampicin
+• Are sensitive to caffeine, or have trouble sleeping, anxiety or palpitations
+• Have had breathing problems with aspirin or other painkillers
+Also limit tea, coffee, cola and energy drinks while taking it, as too much caffeine can cause sleeplessness, shaking and an uncomfortable feeling in the chest.
+Side effects
+Side effects are uncommon at the right dose; most are mild caffeine effects such as restlessness or trouble sleeping.
+Source
+Side effects
+What the user should do
+Caffeine (more likely with extra tea or coffee)
+Restlessness, nervousness, trouble sleeping, irritability, dizziness, headache, palpitations, upset stomach
+Cut down on tea, coffee and energy drinks. See a doctor if it continues
+Paracetamol (very rare)
+Skin rash or itching
+Stop and see a doctor
+Paracetamol (very rare, serious)
+Swelling of face, lips or throat; difficulty breathing or wheezing; skin blistering, peeling or mouth ulcers; unexplained bruising, bleeding or frequent infections; yellow skin or eyes, dark urine or pain in the upper right belly; fast deep breathing with drowsiness and sickness in someone seriously ill
+Stop the medicine and get emergency medical help immediately
+Interactions
+The most important interaction is with other paracetamol products: taking two at once is the most common way people overdose by accident.
+Taken with
+Effect
+Advice
+Other paracetamol products (Panadol, Panadol CF, Panadol Extend, Calpol, many cold and flu medicines)
+Too much paracetamol, risk of liver damage
+Never combine. Check every label for "paracetamol" or "acetaminophen"
+Tea, coffee, cola, energy drinks
+Extra caffeine: sleeplessness, shaking, palpitations
+Limit while taking Panadol Extra
+Alcohol
+Higher risk of liver damage, especially with regular drinking
+Avoid heavy drinking; regular drinkers should ask a doctor
+Warfarin and other blood thinners
+Regular daily use may raise bleeding risk
+Occasional doses are fine; daily use needs a doctor's advice
+Lithium
+Caffeine can change lithium levels
+Not recommended together
+Flucloxacillin (antibiotic)
+Risk of a serious blood acid problem (metabolic acidosis)
+Use only under medical supervision
+Metoclopramide, domperidone (anti-sickness)
+Paracetamol absorbed faster
+Usually fine; no change needed
+Cholestyramine (cholesterol medicine)
+Less paracetamol absorbed
+Ask a pharmacist about spacing doses
+Carbamazepine, phenytoin, phenobarbital, rifampicin
+Higher liver risk if too much paracetamol is taken
+Stick strictly to the dose; ask a doctor
+Rigix (cetirizine) or other antihistamines
+No known interaction
+Can be taken together if each is otherwise suitable
+Pregnancy, breastfeeding and driving
+Panadol Extra is not recommended in pregnancy or breastfeeding because of its caffeine; it has no known effect on driving.
+• Pregnancy: Caffeine may be linked to lower birth weight and miscarriage. A pregnant user should ask her doctor, who may suggest plain paracetamol instead.
+• Breastfeeding: Caffeine passes into breast milk and can make the baby restless. Not recommended; the user should ask her doctor about alternatives.
+• Driving and machinery: No effect expected. Anyone who feels dizzy should not drive.
+Overdose
+Taking more than 8 tablets in 24 hours is a medical emergency, even if the person feels completely well, because paracetamol liver damage shows no signs for the first day or two.
+• Early signs, if any, in the first 24 hours: paleness, nausea, vomiting, loss of appetite and stomach pain. Liver damage may only appear 12 to 48 hours later.
+• Treatment (acetylcysteine in hospital) works best when started within 8 hours, and its benefit drops sharply after that. Waiting for symptoms wastes this window.
+• Too much caffeine can also cause vomiting, a racing heart, shaking, agitation and, rarely, fits.
+• Accidental double-dosing often comes from taking Panadol Extra together with another paracetamol product, such as a cold and flu medicine.
+• Chatbot action: tell the user to go to the nearest emergency department now or call Rescue 1122 or Edhi 115, and to take the pack with them.
+• Chatbot rule: never state how many tablets are harmful or fatal. If the user seems to be thinking of self-harm, respond with care, give emergency numbers, and share the national mental health helpline 1166 or Umang Pakistan (0311 7786264). Verify these numbers before launch.
+Storage
+Store Panadol Extra at room temperature in a dry place, in its original pack, out of the sight and reach of children.
+• Keep it away from direct heat and sunlight.
+• Do not use after the expiry date on the pack.
+• Ask a pharmacist how to dispose of unused tablets rather than throwing them away loose.
+Other Panadol variants
+Every Panadol product contains paracetamol, so they must never be taken together; Panadol Extra differs only by its added caffeine.
+Product
+Contains
+Age group
+How it differs from Panadol Extra
+Panadol (regular)
+Paracetamol 500 mg
+6 years and over (half to 1 tablet for ages 6 to 11)
+No caffeine; suitable when caffeine should be avoided
+Panadol Extra
+Paracetamol 500 mg + Caffeine 65 mg
+12 years and over
+Caffeine boosts pain relief
+Panadol Extend
+Paracetamol 665 mg, bi-layer slow release
+Adults
+Relief for up to 8 hours per dose
+Panadol Night
+Paracetamol 500 mg + 25 mg sleep aid (diphenhydramine)
+Adults
+Causes drowsiness; for pain at bedtime
+Panadol CF
+Paracetamol plus cold-relief ingredients
+12 years and over
+For cold and flu symptoms; check pack for full ingredients
+Children's Panadol Drops
+Paracetamol 80 mg per 0.8 mL
+2 months to 2 years
+Infant form; dose by pack chart or doctor
+Children's Panadol Liquid
+Paracetamol liquid
+2 to 12 years
+Child form; dose by pack chart or doctor
+Panadol Forte Suspension
+Paracetamol liquid (higher strength)
+6 to 12 years
+Older-child liquid
+Ready-made FAQ answers
+These answers can be used word for word by the chatbot, in English or Roman Urdu.
+1. What is Panadol Extra used for? / Panadol Extra kis liye hai?
+• EN: Panadol Extra contains paracetamol 500 mg and caffeine 65 mg. It relieves headache, migraine, toothache, period pain, back and muscle pain, sore throat, and the aches and fever of colds and flu.
+• Roman Urdu: Panadol Extra mein paracetamol 500 mg aur caffeine 65 mg hai. Yeh sar dard, migraine, daant dard, haiz ke dard, kamar aur pathon ke dard, gale ki kharash, aur nazla-zukaam ke dard aur bukhar mein araam deti hai.
+2. How do I take it? / Kaise leni hai?
+• EN: Adults and children 12 and over: 1 to 2 tablets every 4 to 6 hours when needed, with water. Leave at least 4 hours between doses and never take more than 8 tablets in 24 hours.
+• Roman Urdu: Baaligh afraad aur 12 saal se bade bachche: zaroorat par har 4 se 6 ghante baad 1 se 2 goliyan paani ke saath. Do doses ke darmiyan kam az kam 4 ghante ka waqfa rakhein, aur 24 ghante mein 8 goliyon se zyada kabhi na lein.
+3. What is the difference between Panadol and Panadol Extra? / Panadol aur Panadol Extra mein kya farq hai?
+• EN: Both contain 500 mg paracetamol. Panadol Extra also has 65 mg caffeine, which makes the pain relief stronger. Plain Panadol is better if you need to avoid caffeine.
+• Roman Urdu: Dono mein 500 mg paracetamol hai. Panadol Extra mein 65 mg caffeine bhi hai, jo dard mein araam ko barhata hai. Agar caffeine se parhez karna ho to saada Panadol behtar hai.
+4. How fast does it work? / Kitni der mein asar karti hai?
+• EN: Most people feel relief within about an hour.
+• Roman Urdu: Aksar logon ko taqreeban ek ghante mein araam mehsoos hota hai.
+5. Can I take it with tea or coffee? / Chai ya coffee ke saath le sakte hain?
+• EN: Yes, but keep tea, coffee, cola and energy drinks low. Too much caffeine can cause sleeplessness, shaking and a racing heart.
+• Roman Urdu: Haan, lekin chai, coffee, cola aur energy drinks kam rakhein. Zyada caffeine se neend na aana, haath kaanpna aur dil ki dharkan tez ho sakti hai.
+6. Will it keep me awake at night? / Kya raat ko neend kharab karegi?
+• EN: It can in some people because of the caffeine. If you need pain relief at bedtime, plain Panadol may suit you better; ask a pharmacist.
+• Roman Urdu: Caffeine ki wajah se kuch logon ki neend kharab ho sakti hai. Agar raat ko dard ki dawa chahiye to saada Panadol behtar ho sakta hai; pharmacist se poochein.
+7. Can I give it to my child? / Kya bachche ko de sakte hain?
+• EN: No, Panadol Extra is not for children under 12. Children's Panadol drops, liquid or suspension are made for younger children; follow the pack chart or ask a doctor.
+• Roman Urdu: Nahi, Panadol Extra 12 saal se kam umar ke bachon ke liye nahi. Chhote bachon ke liye Children's Panadol drops, liquid ya suspension hain; pack par diye gaye chart ya doctor ke mashware par amal karein.
+8. Can I take it while pregnant or breastfeeding? / Hamal ya doodh pilane ke dauran?
+• EN: It is not recommended because of the caffeine. Please ask your doctor; they may suggest plain paracetamol instead.
+• Roman Urdu: Caffeine ki wajah se is ki salah nahi di jaati. Apne doctor se poochein; woh saada paracetamol tajweez kar sakte hain.
+9. Can I take it with Panadol CF or a cold medicine? / Panadol CF ya nazle ki dawa ke saath?
+• EN: No. Panadol CF and many cold and flu medicines already contain paracetamol. Taking both can cause a dangerous overdose. Check every label for paracetamol.
+• Roman Urdu: Nahi. Panadol CF aur nazla-zukaam ki kayi dawaon mein pehle se paracetamol hota hai. Dono ek saath lene se khatarnak overdose ho sakti hai. Har dawa ka label paracetamol ke liye check karein.
+10. Can I take it with Rigix (cetirizine)? / Rigix ke saath le sakte hain?
+• EN: Yes, there is no known interaction between Panadol Extra and cetirizine.
+• Roman Urdu: Haan, Panadol Extra aur cetirizine ke darmiyan koi maloom interaction nahi.
+11. Can I take it on an empty stomach? / Khali pet le sakte hain?
+• EN: Yes, it can be taken with or without food.
+• Roman Urdu: Haan, yeh khane ke saath ya baghair li ja sakti hai.
+12. How many days can I take it? / Kitne din le sakte hain?
+• EN: Use it for the shortest time needed. If pain or fever lasts more than 3 days, see a doctor.
+• Roman Urdu: Jitna kam arsa ho sake utna lein. Agar dard ya bukhar 3 din se zyada rahe to doctor ko dikhayein.
+13. I took too many tablets. / Maine zyada goliyan le li hain.
+• EN: Go to the nearest hospital emergency now or call Rescue 1122, even if you feel fine. Paracetamol overdose can damage the liver without early symptoms, and treatment works best when started early. Take the pack with you.
+• Roman Urdu: Foran qareebi hospital ki emergency mein jayein ya Rescue 1122 par call karein, chahe aap theek mehsoos kar rahe hon. Paracetamol ki overdose bina kisi shuruati alamat ke jigar ko nuqsan pohncha sakti hai, aur ilaaj jaldi shuru ho to behtar kaam karta hai. Dawa ka pack saath le jayein.
+14. What is the price, and do I need a prescription? / Qeemat aur prescription?
+• EN: No prescription is needed. A strip of 10 tablets costs about Rs. 57 to Rs. 60 (late 2026); prices vary by pharmacy.
+• Roman Urdu: Prescription ki zaroorat nahi. 10 goliyon ki patti taqreeban Rs. 57 se 60 ki hai (2026 ke aakhir mein); qeemat pharmacy ke hisaab se mukhtalif ho sakti hai.
+Chatbot safety rules
+The chatbot's top job with Panadol Extra is preventing paracetamol overdose: it must enforce the 8-tablet daily limit and treat any overdose as an emergency.
+Send to emergency care immediately (Rescue 1122 / Edhi 115 / nearest hospital) if the user mentions:
+• Taking more than 8 tablets in 24 hours, or doses closer than 4 hours apart
+• Taking Panadol Extra together with another paracetamol product
+• A child swallowing tablets by accident
+• Swelling of face, lips or throat, difficulty breathing, or skin blistering or peeling
+• Yellow skin or eyes, or severe stomach pain after taking paracetamol
+• Thoughts of self-harm (also share the mental health helpline 1166 or Umang Pakistan)
+Refer to a doctor or pharmacist when the user:
+• Is under 12, or aged 12 to 15 (check the pack dose)
+• Is pregnant, trying to conceive or breastfeeding
+• Has liver or kidney disease, drinks alcohol regularly, or is underweight
+• Takes warfarin, lithium, flucloxacillin, epilepsy medicines or rifampicin
+• Has pain or fever lasting more than 3 days, or a fever above 39°C
+• Has severe or unusual headache, or headache with stiff neck, confusion or rash
+The chatbot must never:
+• Suggest more than 8 tablets in 24 hours, or doses less than 4 hours apart
+• State how many tablets are harmful or fatal
+• Approve combining it with any other paracetamol product
+• Calculate children's doses from weight or age
+• Quote prices as exact or guaranteed
+Suggested system prompt for the bot:
+You are a medicine information assistant. Answer questions about Panadol Extra (paracetamol 500 mg + caffeine 65 mg) using only the knowledge base provided. Give general information, not diagnosis or personal prescribing. Never recommend more than 8 tablets in 24 hours or doses less than 4 hours apart, and never approve combining it with other paracetamol products. Never state how many tablets are harmful. If a user may have taken too much, tell them to go to the nearest hospital or call Rescue 1122 immediately, even if they feel well. Panadol Extra is not for children under 12 or for pregnant or breastfeeding women. For liver or kidney disease, regular alcohol use, or other medicines, advise checking with a doctor or pharmacist. Reply in the user's language (English, Urdu or Roman Urdu). End medical answers with the disclaimer.

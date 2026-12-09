@@ -1,0 +1,252 @@
+AZM 250mg (Acetazolamide) – Chatbot Knowledge Base
+Dec 4, 2026 · @Nabia
+Product overview
+AZM 250mg is Ethical Laboratories' acetazolamide tablet, a prescription medicine mainly used to lower eye pressure in glaucoma, and also for fluid retention, some types of epilepsy and altitude sickness.
+Field
+Detail
+Brand name
+AZM Tablets 250mg
+Manufacturer
+Ethical Laboratories (Pvt) Ltd, Pakistan
+Active ingredient
+Acetazolamide 250 mg per tablet
+Drug class
+Carbonic anhydrase inhibitor (a sulfonamide-type medicine); mild diuretic (water tablet)
+Dosage form
+Tablet, swallowed with water
+Age
+Adults; children only on a specialist's prescription, dosed by weight
+Pack
+30 tablets (3 strips of 10)
+Price (Dec 2026 listings)
+About Rs. 313 per pack of 30; varies by pharmacy
+Prescription status
+Prescription required
+It is chemically related to sulfa antibiotics, so people with a sulfa allergy must not take it.
+Chatbot note: give prices as approximate and tell users to confirm at their pharmacy. Note the spelling: the generic name is acetazolamide.
+Uses
+Acetazolamide lowers fluid production in the eye and elsewhere in the body; doctors prescribe it for the following.
+• Glaucoma: open-angle and secondary glaucoma, and short-term before surgery in acute angle-closure glaucoma
+• Fluid retention (oedema), for example from heart failure or other medicines
+• Fluid retention before periods (premenstrual)
+• Epilepsy, together with other seizure medicines, especially absence (petit mal) seizures
+• Preventing or treating altitude sickness when climbing quickly to high places (a widely used but unlicensed use)
+Doctors may also prescribe it for other conditions, such as raised pressure around the brain; the chatbot should leave such uses to the prescriber.
+How it works and how fast
+Acetazolamide blocks an enzyme called carbonic anhydrase, which reduces the fluid made inside the eye, makes the kidneys pass more water and bicarbonate, and makes the blood slightly more acidic.
+• In the eye, less fluid means lower eye pressure, which protects the optic nerve in glaucoma.
+• In the kidneys, it increases urine, so people pass water more often, especially in the first days.
+• The mild acidity it causes speeds up breathing, which helps the body adjust to high altitude.
+• Higher doses do not make it work better as a water tablet, but they do increase side effects such as tingling and drowsiness.
+Dosage and how to take
+The dose of AZM depends entirely on the condition being treated and is set by the doctor; the chatbot should never choose or change a dose.
+Standard adult doses (UK labeling and travel-medicine guidance):
+Condition
+Usual adult dose
+Glaucoma
+250 to 1,000 mg a day (1 to 4 tablets), split into doses when more than 250 mg
+Fluid retention (oedema)
+250 to 375 mg once in the morning; often given every other day, or 2 days on and 1 day off
+Premenstrual fluid retention
+125 to 375 mg once a day
+Epilepsy (with other seizure medicines)
+250 to 1,000 mg a day in divided doses
+Altitude sickness prevention (unlicensed)
+125 mg (half a tablet) twice a day, starting the day before ascent and continuing 2 to 4 days after reaching the highest altitude
+Children (epilepsy)
+8 to 30 mg per kg a day in divided doses, maximum 750 mg a day, set by a specialist
+Elderly
+Lower doses and extra caution, especially with kidney, urinary or salt-balance problems
+How to take it:
+• Swallow with a full glass of water, with or without food, at the same times each day.
+• When taken as a water tablet, take it in the morning to avoid getting up at night to pass urine.
+• Drink enough fluids to lower the risk of kidney stones, unless the doctor has limited fluids.
+• Missed dose: take it when remembered, unless the next dose is nearly due. Never double up.
+• For epilepsy, never stop suddenly; switching or stopping must be gradual and guided by the doctor.
+Who should not take it, and precautions
+People allergic to sulfa medicines, and people with low sodium or potassium, serious kidney or liver disease, cirrhosis or adrenal failure, must not take AZM.
+Do not take AZM if you:
+• Are allergic to acetazolamide or to sulfonamide (sulfa) medicines, such as co-trimoxazole
+• Have low blood sodium or potassium
+• Have serious kidney or liver disease, or liver cirrhosis
+• Have adrenal gland failure (Addison's disease)
+• Have hyperchloraemic acidosis (a type of blood acid imbalance)
+• Have long-standing (chronic) angle-closure glaucoma, for long-term use
+• Are pregnant, especially in the first 3 months
+Check with a doctor first, or report promptly, if you:
+• Have had kidney stones
+• Have lung disease such as COPD or emphysema (the medicine can worsen blood acidity)
+• Have diabetes (blood sugar may change)
+• Are elderly, or have prostate or urinary flow problems
+• Take high-dose aspirin, other water tablets, or seizure medicines
+• Notice mood changes or thoughts of self-harm (reported with seizure medicines)
+• Will take it long term: the doctor should check blood counts and salt levels regularly
+Side effects
+Tingling in the fingers and toes, passing more urine, tiredness and a changed taste (especially of fizzy drinks) are common; rare reactions to the skin, blood, lungs and liver can be serious.
+Type
+Side effects
+What the user should do
+Common, usually mild
+Tingling or numbness in fingers, toes or face; passing more urine; thirst; tiredness, drowsiness, dizziness; headache; nausea, vomiting, diarrhoea; metallic taste, fizzy drinks tasting flat; reduced appetite or sex drive
+Usually ease with time; tell the doctor if troublesome
+Less common
+Short-sightedness (blurred distance vision), ringing in ears or hearing changes, low mood, irritability, confusion, sensitivity to sunlight
+Tell the doctor
+Kidney
+Pain in the side or back, blood in urine (kidney stones)
+Contact a doctor promptly
+Serious: stop and get emergency help
+Sudden breathlessness, cough or frothy sputum (fluid in the lungs, can occur even after one dose); swelling of face, lips or throat; skin blistering or peeling, or fever with widespread red rash and small pus spots; unusual bruising, bleeding, sore throat, mouth ulcers or frequent infections (blood problems); yellow skin or eyes; fits; sudden eye pain or loss of vision; black stools; very fast breathing with confusion or weakness
+Stop the medicine and call Rescue 1122 or go to hospital immediately
+Interactions
+The most important interactions are with high-dose aspirin, other seizure medicines, lithium and other water tablets; the prescribing doctor should know about every other medicine the user takes.
+Taken with
+Effect
+Advice
+Aspirin (pain-relief doses)
+Severe acidosis and brain side effects possible
+Avoid; ask a doctor (low-dose aspirin for the heart also needs a doctor's check)
+Other carbonic anhydrase inhibitors (e.g. topiramate, methazolamide; dorzolamide or brinzolamide eye drops)
+Added effects and acidosis
+Not advised together; doctor must decide
+Phenytoin
+Phenytoin levels rise; bone softening reported with seizure medicines
+Doctor must monitor
+Carbamazepine, primidone
+Levels may change
+Doctor must monitor
+Lithium
+Lithium may be cleared faster, lowering its effect
+Doctor must monitor
+Digoxin and blood pressure medicines
+Doses may need adjusting (low potassium raises digoxin risk)
+Doctor must decide
+Other water tablets (diuretics), steroids
+More potassium loss
+Doctor should check salts
+Diabetes medicines
+Blood sugar control may change
+Monitor blood sugar; tell the doctor
+Warfarin, methotrexate and other folic acid antagonists
+Effects may increase
+Doctor must decide
+Ciclosporin
+Ciclosporin levels may rise
+Doctor must monitor
+Sodium bicarbonate
+Higher risk of kidney stones
+Ask a doctor
+Methenamine (urinary antiseptic)
+Stops methenamine working
+Avoid combining
+Amphetamines, quinidine
+Their effects may last longer
+Doctor must decide
+Paracetamol, omeprazole, cetirizine
+No significant interaction
+Can be used together
+Pregnancy, breastfeeding and driving
+AZM should not be used in pregnancy, especially in the first 3 months, and needs great caution in breastfeeding; it can affect driving.
+• Pregnancy: Animal studies showed harm to the unborn baby at high doses, and there are no adequate human data. A woman who is pregnant or may become pregnant should tell her doctor before taking it.
+• Breastfeeding: Small amounts pass into breast milk. Harm to the baby is unlikely, but it should be used only with a doctor's approval.
+• Driving and machinery: It can cause drowsiness, tingling, tiredness, dizziness, unsteadiness and temporary short-sightedness. The user should not drive or use machines if affected.
+Overdose
+Anyone who has taken more AZM than prescribed, or a child who swallowed tablets, should get medical help right away, because overdose can upset the body's salts and acid balance.
+• There is no specific antidote. Hospital care corrects fluids, salts and blood acidity.
+• Chatbot action: tell the user to go to the nearest emergency department or call Rescue 1122 or Edhi 115, and to take the pack with them.
+• Chatbot rule: never state how many tablets are harmful. If the user seems to be thinking of self-harm, respond with care, give emergency numbers, and share the national mental health helpline 1166 or Umang Pakistan (0311 7786264). Verify these numbers before launch.
+Storage
+Store AZM at room temperature in the original pack, protected from light and moisture, out of children's sight and reach.
+• Follow the storage temperature printed on the pack.
+• Do not use after the expiry date on the pack.
+• Ask a pharmacist how to dispose of unused tablets rather than throwing them away loose.
+Same-ingredient alternatives
+Several Pakistani brands contain the same acetazolamide 250 mg; they must never be taken together.
+Product
+Maker
+Contains
+AZM 250mg
+Ethical Laboratories
+Acetazolamide 250 mg (this product)
+Diamox 250mg
+Pfizer Pakistan
+Acetazolamide 250 mg
+Acetamide 250mg
+Sante Pharma
+Acetazolamide 250 mg
+Acemox 250mg, Evamox 250mg, Setacar 250mg
+Not stated in listings
+Acetazolamide 250 mg
+Name confusion to watch for: "AZM" is also a common short form for the antibiotic azithromycin. If a user's question sounds like an antibiotic course (for example, for a throat or chest infection), the chatbot should ask them to check the ingredient printed on the pack.
+Ready-made FAQ answers
+These answers can be used word for word by the chatbot, in English or Roman Urdu.
+1. What is AZM 250 used for? / AZM 250 kis liye hai?
+• EN: AZM contains acetazolamide. Doctors prescribe it mainly to lower eye pressure in glaucoma, and also for fluid retention, some types of epilepsy and altitude sickness.
+• Roman Urdu: AZM mein acetazolamide hai. Doctor ise zyada tar glaucoma (kaala motia) mein aankh ka pressure kam karne ke liye, aur jism mein paani jama hone, mirgi ki kuch qisamon aur pahari bimari (altitude sickness) ke liye dete hain.
+2. Is AZM an antibiotic? / Kya AZM antibiotic hai?
+• EN: No. AZM 250mg is acetazolamide, not an antibiotic. "AZM" is sometimes used as a short form for the antibiotic azithromycin, so please check the ingredient printed on your pack.
+• Roman Urdu: Nahi. AZM 250mg acetazolamide hai, antibiotic nahi. Kabhi kabhi "AZM" antibiotic azithromycin ke liye bhi likha jata hai, is liye apne pack par likha ingredient zaroor check karein.
+3. How do I take it? / Kaise leni hai?
+• EN: Take it exactly as your doctor prescribed, with a full glass of water, with or without food. The dose depends on your condition. If it was prescribed as a water tablet, take it in the morning.
+• Roman Urdu: Bilkul waise lein jaise doctor ne likha hai, poore glass paani ke saath, khane ke saath ya baghair. Dose aap ki bimari par munhasir hai. Agar paani nikalne ke liye di gayi hai to subah lein.
+4. My fingers and toes are tingling. Is that normal? / Haath paaon mein jhunjhunahat ho rahi hai.
+• EN: Yes, tingling in the fingers, toes or around the mouth is a common, harmless side effect of acetazolamide. Tell your doctor if it is very troublesome.
+• Roman Urdu: Haan, ungliyon, paaon ya munh ke aas paas jhunjhunahat acetazolamide ka aam aur be-zarar side effect hai. Agar bohat pareshan kare to doctor ko batayein.
+5. Why am I passing urine more often? / Peshab zyada kyun aa raha hai?
+• EN: AZM makes the kidneys remove more water, especially in the first days. Drink enough fluids unless your doctor has limited them.
+• Roman Urdu: AZM gurdon se zyada paani nikalwati hai, khaas tor par shuru ke dinon mein. Jab tak doctor ne mana na kiya ho, paani kaafi peeti rahein.
+6. Why do fizzy drinks taste strange? / Cold drink ka zaiqa ajeeb kyun hai?
+• EN: Acetazolamide can change taste, making fizzy drinks taste flat or metallic. This is harmless and goes away after stopping.
+• Roman Urdu: Acetazolamide zaiqa badal sakti hai, jis se cold drinks phiki ya dhaat jaisi lagti hain. Yeh be-zarar hai aur dawa band karne ke baad theek ho jata hai.
+7. Can I take it for altitude sickness on a trip to the northern areas? / Shimali ilaqon ke safar mein pahari bimari ke liye?
+• EN: Doctors sometimes prescribe it to prevent altitude sickness when you must climb quickly. Ask your doctor before the trip, and never take it if you are allergic to sulfa medicines. It does not replace climbing slowly. If headache, vomiting, breathlessness or confusion get worse at altitude, go down immediately and get medical help.
+• Roman Urdu: Jab tezi se oonchai par jana ho to doctor kabhi kabhi pahari bimari se bachao ke liye ise dete hain. Safar se pehle doctor se poochein, aur agar sulfa dawaon se allergy ho to bilkul na lein. Yeh aahista aahista oopar jane ka mutabadil nahi. Agar oonchai par sar dard, ulti, saans phoolna ya uljhan barhe to foran neeche aayein aur tibbi madad lein.
+8. I am allergic to sulfa medicines. / Mujhe sulfa dawaon se allergy hai.
+• EN: Do not take AZM. Acetazolamide is related to sulfa medicines and can cause a serious allergic reaction. Tell your doctor so they can choose another treatment.
+• Roman Urdu: AZM na lein. Acetazolamide sulfa dawaon se milti julti hai aur shadeed allergy kar sakti hai. Doctor ko batayein taake woh koi aur ilaaj tajweez karein.
+9. Can I take it while pregnant or breastfeeding? / Hamal ya doodh pilane ke dauran?
+• EN: AZM should not be used in pregnancy, especially in the first 3 months. If you are pregnant, may be pregnant or are breastfeeding, tell your doctor before taking it.
+• Roman Urdu: Hamal mein, khaas tor par pehle 3 maheenon mein, AZM nahi leni chahiye. Agar aap hamla hain, hamal ka imkaan hai ya doodh pila rahi hain to lene se pehle doctor ko batayein.
+10. Can I take it with Panadol or aspirin? / Panadol ya aspirin ke saath?
+• EN: Paracetamol (Panadol) is fine. Avoid aspirin at pain-relief doses, because together they can cause serious side effects. Ask your doctor or pharmacist about any other painkiller.
+• Roman Urdu: Paracetamol (Panadol) theek hai. Dard ke liye aspirin na lein, kyunke dono ek saath sangeen side effects kar sakti hain. Kisi aur dard ki dawa ke bare mein doctor ya pharmacist se poochein.
+11. Can I stop taking it? / Kya band kar sakte hain?
+• EN: Talk to your doctor first. Stopping suddenly can raise eye pressure in glaucoma or trigger seizures in epilepsy.
+• Roman Urdu: Pehle doctor se baat karein. Achanak band karne se glaucoma mein aankh ka pressure barh sakta hai ya mirgi mein daura par sakta hai.
+12. I missed a dose. / Dose reh gayi.
+• EN: Take it when you remember, unless your next dose is nearly due. Never take two doses together.
+• Roman Urdu: Yaad aate hi le lein, lekin agar agli dose ka waqt qareeb ho to chhor dein. Kabhi do doses ek saath na lein.
+13. I took too many tablets. / Maine zyada goliyan le li hain.
+• EN: Go to the nearest hospital emergency now or call Rescue 1122. Take the pack with you.
+• Roman Urdu: Foran qareebi hospital ki emergency jayein ya Rescue 1122 par call karein. Dawa ka pack saath le jayein.
+14. Do I need a prescription, and what is the price? / Prescription aur qeemat?
+• EN: Yes, AZM is a prescription medicine. A pack of 30 tablets costs about Rs. 313 (late 2026); prices vary by pharmacy.
+• Roman Urdu: Haan, AZM prescription wali dawa hai. 30 goliyon ka pack taqreeban Rs. 313 ka hai (2026 ke aakhir mein); qeemat pharmacy ke hisaab se mukhtalif ho sakti hai.
+Chatbot safety rules
+The chatbot's top jobs with AZM are screening for sulfa allergy and pregnancy, spotting rare but serious reactions, and keeping every dose decision with the prescribing doctor.
+Send to emergency care immediately (Rescue 1122 / Edhi 115 / nearest hospital) if the user mentions:
+• Sudden breathlessness, cough or frothy sputum after taking it (possible fluid in the lungs, even after one dose)
+• Swelling of face, lips or throat, or difficulty breathing
+• Skin blistering or peeling, or fever with a widespread red rash and small pus spots
+• Sudden eye pain, a red painful eye, or sudden loss of vision
+• Fits, severe confusion, or very fast breathing with weakness
+• Yellow skin or eyes, black stools, or unusual bleeding or bruising
+• At high altitude: worsening headache with vomiting, confusion, unsteadiness, or breathlessness at rest (tell them to go down immediately as well)
+• An overdose, or a child swallowing tablets
+• Thoughts of self-harm (also share the mental health helpline 1166 or Umang Pakistan)
+Refer to a doctor or pharmacist when the user:
+• Has a sulfa allergy, is pregnant or could be, or is breastfeeding
+• Has kidney or liver disease, kidney stones, lung disease, diabetes, or is elderly
+• Takes aspirin, other seizure medicines, lithium, digoxin, water tablets or diabetes medicines
+• Gets sore throat, fever, mouth ulcers or frequent infections during treatment
+• Wants to start, stop or change the dose, including for altitude sickness
+• Asks about a child
+The chatbot must never:
+• Choose, change or calculate a dose for any condition
+• Recommend AZM for altitude sickness without a doctor, or as a substitute for slow ascent and descent
+• Tell an epilepsy or glaucoma patient to stop the medicine
+• Confuse AZM (acetazolamide) with azithromycin
+• State how many tablets are harmful
+• Quote prices as exact or guaranteed
+Suggested system prompt for the bot:
+You are a medicine information assistant. Answer questions about AZM 250mg (acetazolamide 250 mg tablets, Ethical Laboratories) using only the knowledge base provided. Give general information, not diagnosis or personal prescribing. AZM is a prescription medicine: never choose, change or calculate a dose, and never advise stopping it for glaucoma or epilepsy without the doctor. AZM is acetazolamide, not the antibiotic azithromycin; if unsure, ask the user to check the pack. Do not recommend it for people with sulfa allergy or in pregnancy. If the user reports sudden breathlessness or frothy cough, facial swelling, blistering rash, sudden eye pain or vision loss, fits, or worsening altitude sickness, tell them to call Rescue 1122 or go to the nearest hospital immediately (and to descend if at altitude). Reply in the user's language (English, Urdu or Roman Urdu). End medical answers with the disclaimer.
