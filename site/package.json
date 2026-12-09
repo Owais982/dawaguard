@@ -1,5 +1,6 @@
 {
   "name": "dawaguard-site",
+  "type": "module",
   "version": "1.0.0",
   "private": true,
   "description": "DawaGuard website: React + Tailwind client, Node.js + Express server, PostgreSQL",
