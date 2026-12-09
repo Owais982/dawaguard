@@ -5,7 +5,8 @@
 // Results are cached for a day, so the same area is fetched once, not on every visit.
 
 // public Overpass servers with the same OpenStreetMap data; if one is busy the next is tried
-export const OVERPASS_SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+export const OVERPASS_SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
 const DAY = 864e5;
 
@@ -32,15 +33,16 @@ export function toPharmacy(el, from) {
     dispensing: tg.dispensing === 'yes' ? true : tg.dispensing === 'no' ? false : null };
 }
 
-export function createOsm({ fetch = globalThis.fetch, userAgent = 'DawaGuard/1.0 (medicine safety website)', timeoutMs = 15000, servers = OVERPASS_SERVERS } = {}) {
+export function createOsm({ fetch = globalThis.fetch, userAgent = 'DawaGuard/1.0 (medicine safety website)', timeoutMs = 20000, hedgeMs = 4000, servers = OVERPASS_SERVERS } = {}) {
   const cache = new Map();
   const cached = (k) => { const v = cache.get(k); if (v && v.until > Date.now()) return v.value; cache.delete(k); return undefined; };
   const keep = (k, value, ttl = DAY) => { if (cache.size > 5000) cache.clear(); cache.set(k, { value, until: Date.now() + ttl }); return value; };
   let nominatimChain = Promise.resolve(), lastNominatim = 0;
 
   const err = (code, msg) => Object.assign(new Error(msg), { mapCode: code });
-  async function get(url, init = {}) {
+  async function get(url, init = {}, stop) {
     const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), timeoutMs);
+    if (stop) { if (stop.aborted) ctrl.abort(); else stop.addEventListener('abort', () => ctrl.abort(), { once: true }); }
     let r;
     try { r = await fetch(url, { ...init, signal: ctrl.signal, headers: { 'User-Agent': userAgent, ...(init.headers || {}) } }); }
     catch (e) { throw err(e?.name === 'AbortError' ? 'map_busy' : 'map_failed', `${new URL(url).host}: ${e?.name === 'AbortError' ? 'no answer in time' : e?.message || e}`); }
@@ -50,14 +52,28 @@ export function createOsm({ fetch = globalThis.fetch, userAgent = 'DawaGuard/1.0
     if (!r.ok) throw err('map_failed', `${new URL(url).host}: error ${r.status}`);
     try { return await r.json(); } catch { throw err('map_busy', `${new URL(url).host}: incomplete answer`); }
   }
-  /* try each Overpass server in turn; the first good answer wins */
-  async function overpass(query) {
-    const tried = [];
-    for (const url of servers) {
-      try { return await get(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(query) }); }
-      catch (e) { tried.push(e.message); if (e.mapCode !== 'map_busy' && e.mapCode !== 'map_failed') throw e; }
-    }
-    throw err('map_busy', 'all map data servers busy: ' + tried.join('; '));
+  /* ask the Overpass servers one after another, but don't wait long: if a server fails, or has not
+     answered after hedgeMs, the next one is asked too. The first good answer wins; the rest are cancelled. */
+  function overpass(query) {
+    const init = { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: 'data=' + encodeURIComponent(query) };
+    const stop = new AbortController(), tried = [];
+    return new Promise((resolve, reject) => {
+      let next = 0, running = 0, done = false, timer;
+      const finish = () => { done = true; clearTimeout(timer); stop.abort(); };
+      const launch = () => {
+        clearTimeout(timer);
+        if (done || next >= servers.length) return;
+        const url = servers[next++]; running++;
+        get(url, init, stop.signal).then((j) => { if (!done) { finish(); resolve(j); } }, (e) => {
+          running--; if (done) return;
+          tried.push(e.message);
+          if (next < servers.length) launch();
+          else if (running === 0) { finish(); reject(err('map_busy', 'all map data servers busy: ' + tried.join('; '))); }
+        });
+        if (next < servers.length) timer = setTimeout(launch, hedgeMs);
+      };
+      launch();
+    });
   }
 
   /* pharmacies within radius (m) of a point, nearest first */
