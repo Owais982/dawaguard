@@ -37,6 +37,10 @@ export function Avatar({ user, className = 'size-8 text-sm' }) {
   return <span className={`grid place-items-center rounded-full bg-sun font-extrabold text-plum-dark ${className}`} aria-hidden="true">{ch}</span>;
 }
 
+// each section's picture, shown behind the whole page (files in client/public/bg)
+const PAGE_BG = { '': 'home.png', medicine: 'home.png', reference: 'home.png', scan: 'scan.png', prices: 'prices.png', ask: 'ask.png',
+  pharmacies: 'pharmacies.png', alerts: 'alerts.png', guides: 'guides.png', account: 'account.png', profile: 'account.png' };
+
 export default function Layout() {
   const { t, lang, setLang, user, config, configLoaded } = useApp();
   const gated = config.requireLogin && user === null;          // signed out: only the sign-up / sign-in page
@@ -48,6 +52,7 @@ export default function Layout() {
   const link = ({ isActive }) => `flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold ${isActive ? 'bg-white/15 text-sun' : 'text-white/85 hover:text-white'}`;
   return (
     <div className="min-h-dvh flex flex-col">
+      <div className="page-bg" aria-hidden="true" style={{ backgroundImage: `url(/bg/${gated ? 'account.png' : PAGE_BG[loc.pathname.split('/')[1]] || 'home.png'})` }} />
       <header className="sticky top-0 z-30 bg-plum text-white shadow">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5">
           <Link to="/" className="flex shrink-0 items-center gap-2 font-extrabold text-lg" aria-label="DawaGuard home">

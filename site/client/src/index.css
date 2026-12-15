@@ -54,5 +54,11 @@ body { @apply bg-plum-50 text-ink font-sans antialiased; }
   .h1 { @apply text-3xl sm:text-4xl font-extrabold tracking-tight text-plum-dark; }
   .h2 { @apply text-lg font-bold text-plum-dark mb-3; }
   .muted { @apply text-muted; }
+  /* page picture: fills the whole screen behind everything, with a light veil so cards and text stay readable */
+  .page-bg { @apply fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat; }
+  .page-bg::after { content: ""; @apply absolute inset-0; background: linear-gradient(180deg, rgb(248 238 245 / .35) 0%, rgb(248 238 245 / .6) 45%, rgb(248 238 245 / .8) 100%); }
+  /* page title panel: see-through plum over the picture */
+  .banner { @apply relative overflow-hidden rounded-3xl px-6 py-8 sm:px-10 sm:py-10 text-white shadow-lg; background: linear-gradient(90deg, rgb(94 38 80 / .92), rgb(134 57 110 / .72)); backdrop-filter: blur(6px); }
+  [dir="rtl"] .banner { background: linear-gradient(270deg, rgb(94 38 80 / .92), rgb(134 57 110 / .72)); }
   .tbl { @apply w-full text-sm; } .tbl th { @apply text-start font-semibold text-muted py-2 pe-3 border-b border-line; } .tbl td { @apply py-2.5 pe-3 border-b border-line align-top; }
 }

@@ -4,7 +4,12 @@ import { useApp } from '../lib/app-state.jsx';
 import { rs } from '../lib/api.js';
 import { IconExt } from './icons.jsx';
 
-export const PageHead = ({ title, sub, children }) => (
+// the page picture is behind the whole page (Layout); the header is a see-through plum panel over it
+export const PageHead = ({ title, sub, bg, children }) => bg ? (
+  <section className="banner mb-6">
+    <div className="relative max-w-2xl"><h1 className="h1 text-white">{title}</h1>{sub && <p className="mt-2 text-lg text-white/85">{sub}</p>}{children}</div>
+  </section>
+) : (
   <div className="mb-6"><h1 className="h1">{title}</h1>{sub && <p className="mt-2 max-w-2xl text-muted text-lg">{sub}</p>}{children}</div>
 );
 export const Spinner = ({ label }) => (

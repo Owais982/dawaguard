@@ -31,8 +31,6 @@ export default function Home() {
   return (
     <>
       <section className="banner sm:py-12">
-        <img src="/bg/home.jpeg" alt="" className="banner-img" decoding="async" fetchPriority="high" />
-        <div className="banner-shade" aria-hidden="true" />
         <div className="relative max-w-2xl">
           <span className="chip chip-sun"><IconShield className="size-3.5" /> DRAP data · {meta ? meta.drap.products.toLocaleString() : '…'}</span>
           <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight">{t('heroTitle')}</h1>
