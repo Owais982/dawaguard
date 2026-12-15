@@ -39,7 +39,7 @@ await page.selectOption('#lang', 'en');
 
 // --- live scanner: fake camera shows a still pack -> auto-capture -> result
 nextRead = { brand: 'Ponstan', strength: '250mg', dosage_form: 'Capsule', expiry: '06/2028', retail_price_printed: true };
-await page.goto(BASE + '/scan');
+await page.goto(BASE + '/scan'); await page.waitForSelector('text=Test mode');
 ok('scan page shows test-mode note', (await page.textContent('main')).includes('Test mode'));
 await page.click('text=Start camera');
 await page.waitForSelector('video', { state: 'visible' });
@@ -96,16 +96,34 @@ await page.waitForSelector('dialog[open]');
 ok('emergency question opens the Rescue 1122 / Edhi 115 dialog', (await page.textContent('dialog[open]')).includes('1122'));
 await page.click('dialog[open] >> text=Close');
 
-// --- pharmacies (Google Maps embed)
+// --- pharmacies: OpenStreetMap map inside the page (no Google key). The map data is faked here (no internet in tests).
+const PH = (lat, lng) => ({ center: { lat, lng }, radius: 3000, source: '© OpenStreetMap contributors', pharmacies: [
+  { id: 'node/2', name: 'Near Medical Store', lat: lat + 0.0003, lng: lng + 0.0002, distance_m: 40, address: 'Mall Road, Lahore', phone: '+92 42 1234567', hours: '24/7', open24: true },
+  { id: 'node/1', name: 'Far Pharmacy', lat: lat + 0.009, lng: lng + 0.002, distance_m: 1050, address: '', phone: '', hours: 'Mo-Su 09:00-23:00', open24: false },
+  { id: 'way/3', name: '', lat: lat - 0.004, lng: lng - 0.008, distance_m: 900, address: '', phone: '', hours: '', open24: false }] });
+let mapCalls = [];
+await page.route('**/api/map/**', async (route) => { const u = new URL(route.request().url()); mapCalls.push(u.pathname + u.search);
+  if (u.pathname.endsWith('/near')) return route.fulfill({ json: PH(+u.searchParams.get('lat'), +u.searchParams.get('lng')) });
+  if (/nowhere/i.test(u.searchParams.get('q'))) return route.fulfill({ status: 404, json: { error: 'area_not_found' } });
+  return route.fulfill({ json: { place: { lat: 31.51, lng: 74.34, label: u.searchParams.get('q') + ', Pakistan' }, ...PH(31.51, 74.34) } }); });
 await page.goto(BASE + '/pharmacies');
-await page.waitForSelector('iframe', { timeout: 8000 }).catch(async () => console.log('NO IFRAME. config:', await page.evaluate(() => fetch('/api/config').then((r) => r.text())), 'main:', (await page.textContent('main')).slice(0, 200)));
-let src = await page.$eval('iframe', (f) => f.getAttribute('src'));
-ok('map: Google Maps embed with key from the server', src.startsWith('https://www.google.com/maps/embed/v1/search?key=test-maps-key') && src.includes('Lahore'));
-await page.click('text=Use my location'); await page.waitForTimeout(500);
-src = await page.$eval('iframe', (f) => f.getAttribute('src'));
-ok('near me uses the location (centre + zoom)', src.includes('center=31.5204%2C74.3587') && src.includes('zoom=15'), src);
-await page.fill('#area', 'Gulberg Lahore'); await page.click('form:has(#area) button'); await page.waitForTimeout(200);
-ok('area search updates the map and the Google Maps link', (await page.$eval('iframe', (f) => f.getAttribute('src'))).includes('Gulberg') && (await page.getAttribute('a:has-text("Open in Google Maps")', 'href')).includes('Gulberg'));
+await page.waitForSelector('.leaflet-container');
+await page.waitForSelector('.leaflet-interactive');
+ok('map inside the page (OpenStreetMap), Lahore by default, no Google iframe', !(await page.$('iframe')) && mapCalls[0].includes('/area?q=Lahore'));
+ok('3 pharmacy pins + list sorted by distance with 24-hour chip and phone', (await page.$$('path.leaflet-interactive')).length === 3 && (await page.textContent('ul[aria-label="Nearest pharmacies"]')).startsWith('Near Medical Store'));
+ok('OpenStreetMap credit shown on the map', (await page.textContent('.leaflet-control-attribution')).includes('OpenStreetMap'));
+ok('unnamed pharmacy shown as "Pharmacy (name not listed)"', (await page.textContent('main')).includes('Pharmacy (name not listed)'));
+await page.click('button[aria-label="Show on map: Far Pharmacy"]'); await page.waitForSelector('.leaflet-popup-content');
+ok('choosing a pharmacy in the list opens its popup with Directions', (await page.textContent('.leaflet-popup-content')).includes('Far Pharmacy') && (await page.$eval('.leaflet-popup-content a', (a) => a.href)).includes('destination='));
+await page.click('text=Use my location'); await page.waitForFunction(() => document.querySelector('ul[aria-label="Nearest pharmacies"]'));
+await page.waitForTimeout(400);
+ok('near me asks the server for pharmacies around my location', mapCalls.some((c) => c.includes('/near?lat=31.5204&lng=74.3587')));
+await page.fill('#area', 'Gulberg Lahore'); await page.click('form:has(#area) button'); await page.waitForTimeout(400);
+ok('area search loads that area + Google Maps link follows it', mapCalls.at(-1).includes('Gulberg') && (await page.$eval('a:has-text("Open in Google Maps")', (a) => a.href)).includes('Gulberg'));
+await page.fill('#area', 'nowhere place'); await page.click('form:has(#area) button'); await page.waitForSelector('text=That area wasn\'t found');
+ok('unknown area -> clear message', true);
+ok('map stays under the sticky header (no overlap)', await page.evaluate(() => { const m = document.querySelector('.leaflet-container'); return getComputedStyle(m).zIndex === '0'; }));
+await page.screenshot({ path: '/tmp/e2e-map.png' });
 
 // --- prices
 await page.goto(BASE + '/prices?reg=19364'); await page.waitForSelector('#pack');
@@ -113,29 +131,57 @@ await page.fill('input[aria-label="Shop"]', 'Shop A'); await page.fill('input[ar
 await page.fill('input[aria-label="Shop"]', 'Shop B'); await page.fill('input[aria-label="Price per pack (Rs)"]', '950'); await page.click('form >> text=Add');
 ok('price compare: above MRP flagged, best shop marked', (await page.textContent('main')).includes('Above MRP') && (await page.textContent('tr.bg-ok-50')).includes('Shop B'));
 
-// --- accounts + profile + history
-await page.goto(BASE + '/account'); await page.click('text=Create account');
-await page.fill('#name', 'Nabia'); await page.fill('#email', 'e2e@example.com'); await page.fill('#password', 'correct horse');
-await page.click('form button:has-text("Create account")'); await page.waitForURL('**/profile'); await page.waitForSelector('#pn');
-ok('register -> profile page', (await page.textContent('main')).includes('e2e@example.com'));
-await page.fill('#pc', 'Lahore'); await page.fill('#ha', 'penicillin, sulfa'); await page.click('button:text-is("Save")'); await page.waitForSelector('text=✓ Saved');
-await page.fill('input[name="name"][aria-label="Medicine name"]', 'Risek 40'); await page.click('button:has-text("Add")'); await page.waitForSelector('text=DRAP alert:');
+// --- accounts: sign up (Gmail + password + emailed code), profile, history
+const { readFileSync } = await import('node:fs');
+const codeFor = (email) => { const m = [...readFileSync('/tmp/e2e-srv.log', 'utf8').matchAll(new RegExp(`Sign-up code for ${email.replace('.', '\\.')}: (\\d{6})`, 'g'))]; return m.at(-1)?.[1]; };
+await page.goto(BASE + '/account'); await page.waitForSelector('#email');
+ok('account page opens on Sign up with Google note + Gmail form', (await page.textContent('main')).includes('Sign up with Google') && (await page.textContent('main')).includes('Available once Google sign-in is set up'));
+await page.click('role=tab[name="Sign in"]'); await page.fill('#email', 'e2e@gmail.com'); await page.fill('#password', 'correct horse 1'); await page.click('form button.btn');
+await page.waitForSelector('text=New here? Sign up first.');
+ok('sign in before sign up -> "New here? Sign up first."', true);
+await page.click('role=tab[name="Sign up"]');
+await page.fill('#name', 'Nabia'); await page.fill('#email', 'e2e@gmail.com'); await page.fill('#password', 'correcthorse'); await page.fill('#confirm', 'correcthorse');
+await page.click('form button.btn'); await page.waitForSelector('text=Use at least 8 characters, with a letter and a number.');
+ok('password without a number refused before sending', (await page.textContent('#pw-rules')).includes('A number'));
+await page.fill('#password', 'correct horse 1'); await page.fill('#confirm', 'correct horse 2'); await page.click('form button.btn');
+await page.waitForSelector("text=The passwords don't match.");
+ok('confirm password must match', true);
+ok('password hidden by default', (await page.getAttribute('#password', 'type')) === 'password');
+await page.click('button[aria-label="Show password"][aria-controls="password"]');
+ok('eye button shows the password', (await page.getAttribute('#password', 'type')) === 'text');
+await page.click('button[aria-label="Hide password"][aria-controls="password"]');
+await page.fill('#confirm', 'correct horse 1');
+ok('all four rules ticked, old error cleared', (await page.$$('#pw-rules li.text-ok')).length === 4 && !(await page.$('.alert-bad')));
+await page.screenshot({ path: '/tmp/e2e-signup-form.png' });
+await page.fill('#email', 'e2e@yahoo.com'); await page.click('form button.btn');
+await page.waitForSelector('text=Please use a Gmail address');
+ok('non-Gmail address refused', true);
+await page.fill('#email', 'e2e@gmail.com'); await page.click('form button.btn');
+await page.waitForSelector('#code');
+ok('code screen: "Check your Gmail" + where the code is on this computer', (await page.textContent('main')).includes('e2e@gmail.com') && (await page.textContent('main')).includes('PowerShell'));
+await page.fill('#code', '000000'); await page.click('form button.btn'); await page.waitForSelector('text=tries left');
+ok('wrong code -> tries left', true);
+await page.fill('#code', codeFor('e2e@gmail.com')); await page.click('form button.btn'); await page.waitForURL('**/profile'); await page.click('button[aria-label="Edit profile"]'); await page.waitForSelector('#pn');
+ok('right code -> account created and signed in', (await page.textContent('main')).includes('e2e@gmail.com') && (await page.inputValue('#pn')) === 'Nabia');
+await page.fill('#pc', 'Lahore'); await page.click('button:has-text("Health info")'); await page.fill('#ha', 'penicillin, sulfa'); await page.click('button:text-is("Save")'); await page.waitForSelector('text=✓ Saved');
+ok('profile header shows name, city and member since', (await page.textContent('main')).includes('Lahore') && (await page.textContent('main')).includes('Member since'));
+await page.click('button:has-text("Saved medicines")'); await page.fill('input[name="name"][aria-label="Medicine name"]', 'Risek 40'); await page.click('button:has-text("Add")'); await page.waitForSelector('text=DRAP alert:');
 ok('my medicine Risek 40 shows Verified + DRAP alert batch', (await page.textContent('main')).includes('059PA5'));
 nextRead = { brand: 'Bepsar', strength: '50mg', dosage_form: 'Tablet', expiry: '06/2028' };
 await page.goto(BASE + '/scan'); await page.click('text=Upload a photo'); await page.setInputFiles('input[type=file]', '/tmp/pack.png'); await page.waitForSelector('.verdict-word');
 await page.click('text=+ My medicines'); await page.waitForSelector('text=✓ Saved');
-await page.goto(BASE + '/profile'); await page.waitForSelector('text=Scan history');
+await page.goto(BASE + '/profile'); await page.waitForSelector('text=Recent scans'); await page.click('text=See all'); await page.waitForSelector('text=Scan history');
 ok('scan saved to history; scanned medicine added to my medicines', (await page.textContent('main')).includes('Bepsar') && (await page.$$('ul >> text=Verified medicine')).length >= 1);
 await page.screenshot({ path: '/tmp/e2e-profile.png', fullPage: true });
-await page.reload(); await page.waitForSelector('#ha');
+await page.reload(); await page.click('button:has-text("Health info")'); await page.waitForSelector('#ha');
 ok('health details saved (decrypted for the owner)', (await page.inputValue('#ha')) === 'penicillin, sulfa');
 await page.click('text=Log out'); await page.waitForURL(BASE + '/');
 await page.goto(BASE + '/profile'); await page.waitForURL('**/account');
 ok('logged out -> profile needs login', true);
-await page.fill('#email', 'e2e@example.com'); await page.fill('#password', 'wrong password'); await page.click('form button:has-text("Log in")');
-await page.waitForSelector('text=Wrong email or password.');
-await page.fill('#password', 'correct horse'); await page.click('form button:has-text("Log in")'); await page.waitForURL('**/profile');
-await page.click('text=Delete my account'); await page.fill('input[aria-label="Password"]', 'correct horse'); await page.click('text=Delete everything'); await page.waitForURL(BASE + '/');
+await page.click('role=tab[name="Sign in"]'); await page.fill('#email', 'e2e@gmail.com'); await page.fill('#password', 'wrong password'); await page.click('form button.btn');
+await page.waitForSelector('text=Wrong Gmail or password.');
+await page.fill('#password', 'correct horse 1'); await page.click('form button.btn'); await page.waitForURL('**/profile');
+await page.click('button:has-text("Privacy and data")'); await page.click('text=Delete my account'); await page.fill('input[aria-label="Password"]', 'correct horse 1'); await page.click('text=Delete everything'); await page.waitForURL(BASE + '/');
 ok('wrong password refused, then account deleted', true);
 
 // --- guides + alerts + mobile layout

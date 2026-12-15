@@ -39,7 +39,7 @@ export function Avatar({ user, className = 'size-8 text-sm' }) {
 
 // each section's picture, shown behind the whole page (files in client/public/bg)
 const PAGE_BG = { '': 'home.png', medicine: 'home.png', reference: 'home.png', scan: 'scan.png', prices: 'prices.png', ask: 'ask.png',
-  pharmacies: 'pharmacies.png', alerts: 'alerts.png', guides: 'guides.png', account: 'account.png', profile: 'account.png' };
+  pharmacies: 'pharmacies.png', alerts: 'alerts.png', guides: 'guides.png', account: 'account.png', profile: 'profile.png' };
 
 export default function Layout() {
   const { t, lang, setLang, user, config, configLoaded } = useApp();

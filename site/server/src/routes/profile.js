@@ -31,8 +31,8 @@ export function profileRoutes(db, config, med) {
   }
 
   r.get('/profile', async (req, res) => {
-    const u = (await db.query('SELECT password_hash IS NOT NULL AS has_password, google_sub IS NOT NULL AS google FROM users WHERE id = $1', [req.user.id])).rows[0];
-    res.json({ email: req.user.email, hasPassword: !!u?.has_password, google: !!u?.google, profile: await getProfile(req.user.id) });
+    const u = (await db.query('SELECT password_hash IS NOT NULL AS has_password, google_sub IS NOT NULL AS google, created_at FROM users WHERE id = $1', [req.user.id])).rows[0];
+    res.json({ email: req.user.email, hasPassword: !!u?.has_password, google: !!u?.google, memberSince: u?.created_at || null, profile: await getProfile(req.user.id) });
   });
 
   r.put('/profile', async (req, res) => {
