@@ -50,7 +50,7 @@ export default function Pharmacies() {
   const list = data?.pharmacies || [];
   return (
     <>
-      <PageHead title={t('mapsTitle')} sub={t(google ? 'mapsSub' : 'mapsSubOsm')} />
+      <PageHead bg="/bg/pharmacies.jpeg" title={t('mapsTitle')} sub={t(google ? 'mapsSub' : 'mapsSubOsm')} />
       <div className="card">
         <div className="flex flex-wrap gap-2">
           <button className="btn" onClick={nearMe} disabled={locating}><IconPin className="size-5" />{locating ? t('loading') : t('mapsNear')}</button>

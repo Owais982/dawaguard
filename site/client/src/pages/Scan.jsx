@@ -55,7 +55,7 @@ export default function Scan() {
 
   return (
     <>
-      <PageHead title={t('scanHero')} sub={t('scanHeroSub')} />
+      <PageHead bg="/bg/scan.jpeg" title={t('scanHero')} sub={t('scanHeroSub')} />
       {config.ai === 'mock' && <p className="alert alert-info mb-4">{t('testMode')}</p>}
       <div className="mb-4 inline-flex rounded-xl border border-line bg-white p-1" role="tablist">
         {[['live', 'liveTitle', IconCamera], ['upload', 'uploadInstead', IconUpload]].map(([m, k, Ic]) => (

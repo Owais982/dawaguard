@@ -50,7 +50,7 @@ export function AccountPage({ gate = false }) {
   return (
     <div className="mx-auto max-w-md">
       {gate && <div className="mb-6 flex items-center gap-3"><img src="/favicon.svg" alt="" className="size-12" /><div><div className="text-2xl font-extrabold text-plum-dark">DawaGuard</div><div className="text-sm muted">{t('heroSub')}</div></div></div>}
-      <PageHead title={mode === 'signup' ? t('signupTab') : t('signinTab')} sub={t('signupWhy')} />
+      <PageHead bg="/bg/account.jpg" title={mode === 'signup' ? t('signupTab') : t('signinTab')} sub={t('signupWhy')} />
       {!config.accounts && <p className="alert alert-warn mb-4">{t('accountsOff')}</p>}
       <div className="card grid gap-4">
         {step === 'form' && (
@@ -59,7 +59,7 @@ export function AccountPage({ gate = false }) {
               {['signup', 'signin'].map((m) => <button key={m} role="tab" aria-selected={mode === m} onClick={() => switchMode(m)}
                 className={`rounded-lg py-2 text-sm font-bold ${mode === m ? 'bg-white text-rose shadow-sm' : 'text-plum'}`}>{t(m === 'signup' ? 'signupTab' : 'signinTab')}</button>)}
             </div>
-            {config.googleClientId ? <GoogleButton clientId={config.googleClientId} mode={mode} t={t} onCredential={google} onError={() => setErr(t('googleFailed'))} />
+            {config.googleClientId ? <GoogleButton clientId={config.googleClientId} mode={mode} t={t} onCredential={google} onError={(k) => setErr(t(k || 'googleFailed'))} />
               : <GoogleButtonOff mode={mode} t={t} />}
             <div className="flex items-center gap-3 text-xs muted"><span className="h-px flex-1 bg-line" />{t('orGmail')}<span className="h-px flex-1 bg-line" /></div>
             <form className="grid gap-4" onSubmit={submit}>
@@ -140,7 +140,7 @@ export function ProfilePage() {
   }
   return (
     <>
-      <PageHead title={t('profileTitle')} sub={user.email}><button className="btn-ghost mt-3" onClick={logout}>{t('logout')}</button></PageHead>
+      <PageHead bg="/bg/account.jpg" title={t('profileTitle')} sub={user.email}><button className="btn-ghost mt-3" onClick={logout}>{t('logout')}</button></PageHead>
       <div className="grid gap-5 lg:grid-cols-2">
         <form className="card grid gap-4 content-start" onSubmit={saveProfile}>
           <div className="grid gap-4 sm:grid-cols-2">

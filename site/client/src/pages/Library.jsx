@@ -12,7 +12,7 @@ export function AlertsPage() {
   const items = useMemo(() => { const s = f.trim().toLowerCase(); return (d?.items || []).filter((a) => !s || `${a.brand} ${a.product} ${a.batch} ${a.maker}`.toLowerCase().includes(s)); }, [d, f]);
   return (
     <>
-      <PageHead title={t('allAlerts')} sub={t('alertsNote')} />
+      <PageHead bg="/bg/alerts.jpg" title={t('allAlerts')} sub={t('alertsNote')} />
       <label htmlFor="af" className="sr-only">{t('searchPh')}</label>
       <input id="af" className="input mb-4 max-w-md" value={f} onChange={(e) => setF(e.target.value)} placeholder={t('searchPh')} />
       {!d ? <Spinner label={t('loading')} /> : <AlertsCard items={items} />}
@@ -27,7 +27,7 @@ export function GuidesPage() {
   useEffect(() => { api('/guides').then(setG).catch(() => setG([])); api('/verified').then(setV).catch(() => {}); }, []);
   return (
     <>
-      <PageHead title={t('allGuides')} sub={t('guidesSub')} />
+      <PageHead bg="/bg/guides.jpeg" title={t('allGuides')} sub={t('guidesSub')} />
       {!g ? <Spinner label={t('loading')} /> : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{g.map((x) => (
           <Link key={x.id} to={`/guides/${x.id}`} className="card hover:border-rose"><span className="text-2xl" aria-hidden="true">📘</span>

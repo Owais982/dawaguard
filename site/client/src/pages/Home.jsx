@@ -30,9 +30,9 @@ export default function Home() {
   const quick = [['/scan', 'qScan', 'qScanSub', IconScan], ['/prices', 'qPrice', 'qPriceSub', IconTag], ['/ask', 'qAsk', 'qAskSub', IconChat], ['/pharmacies', 'tabPharm', 'mapsSub', IconPin]];
   return (
     <>
-      <section className="relative overflow-hidden rounded-3xl bg-plum px-6 py-8 sm:px-10 sm:py-12 text-white">
-        <div className="absolute -end-16 -top-16 size-64 rounded-full bg-rose/50" aria-hidden="true" />
-        <div className="absolute end-10 bottom-[-60px] size-40 rounded-full bg-sun/25" aria-hidden="true" />
+      <section className="banner sm:py-12">
+        <img src="/bg/home.jpeg" alt="" className="banner-img" decoding="async" fetchPriority="high" />
+        <div className="banner-shade" aria-hidden="true" />
         <div className="relative max-w-2xl">
           <span className="chip chip-sun"><IconShield className="size-3.5" /> DRAP data · {meta ? meta.drap.products.toLocaleString() : '…'}</span>
           <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight">{t('heroTitle')}</h1>

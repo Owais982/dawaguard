@@ -39,7 +39,7 @@ export default function Ask() {
 
   return (
     <>
-      <PageHead title={t('askHero')} sub={t('askHeroSub')} />
+      <PageHead bg="/bg/ask.avif" title={t('askHero')} sub={t('askHeroSub')} />
       <div className="card flex min-h-[60vh] flex-col p-0">
         <div className="flex-1 space-y-4 p-4 sm:p-6" aria-live="polite">
           {!msgs.length && (
