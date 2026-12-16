@@ -58,7 +58,14 @@ body { @apply bg-plum-50 text-ink font-sans antialiased; }
   .page-bg { @apply fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat; }
   .page-bg::after { content: ""; @apply absolute inset-0; background: linear-gradient(180deg, rgb(248 238 245 / .35) 0%, rgb(248 238 245 / .6) 45%, rgb(248 238 245 / .8) 100%); }
   /* page title panel: see-through plum over the picture */
-  .banner { @apply relative overflow-hidden rounded-3xl px-6 py-8 sm:px-10 sm:py-10 text-white shadow-lg; background: linear-gradient(90deg, rgb(94 38 80 / .92), rgb(134 57 110 / .72)); backdrop-filter: blur(6px); }
+  .banner { container-type: inline-size; @apply relative overflow-hidden rounded-3xl px-6 py-8 sm:px-10 sm:py-10 text-white shadow-lg; background: linear-gradient(90deg, rgb(94 38 80 / .92), rgb(134 57 110 / .72)); backdrop-filter: blur(6px); }
   [dir="rtl"] .banner { background: linear-gradient(270deg, rgb(94 38 80 / .92), rgb(134 57 110 / .72)); }
+  /* a banner with its own picture (home title): picture behind, plum shade under the text so it stays readable */
+  .banner-photo { isolation: isolate; background: rgb(94 38 80); }
+  .banner-img { @apply absolute inset-0 -z-10 size-full object-cover; }
+  .banner-shade { @apply absolute inset-0 -z-10; background: linear-gradient(90deg, rgb(94 38 80 / .95) 0%, rgb(94 38 80 / .82) 45%, rgb(134 57 110 / .35) 100%); }
+  [dir="rtl"] .banner-img { transform: scaleX(-1); }
+  [dir="rtl"] .banner-shade { background: linear-gradient(270deg, rgb(94 38 80 / .95) 0%, rgb(94 38 80 / .82) 45%, rgb(134 57 110 / .35) 100%); }
+  @container (max-width: 680px) { .banner-shade, [dir="rtl"] .banner-shade { background: rgb(94 38 80 / .8); } }
   .tbl { @apply w-full text-sm; } .tbl th { @apply text-start font-semibold text-muted py-2 pe-3 border-b border-line; } .tbl td { @apply py-2.5 pe-3 border-b border-line align-top; }
 }

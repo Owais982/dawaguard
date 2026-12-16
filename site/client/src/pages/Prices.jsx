@@ -32,7 +32,7 @@ export default function Prices() {
 
   return (
     <>
-      <PageHead bg="/bg/prices.avif" title={t('priceHero')} sub={t('priceHeroSub')} />
+      <PageHead photo="/bg/prices-title.png" title={t('priceHero')} sub={t('priceHeroSub')} />
       <div className="grid gap-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
         <div className="card h-fit">
           <label htmlFor="pq" className="label">{t('pickMed')}</label>

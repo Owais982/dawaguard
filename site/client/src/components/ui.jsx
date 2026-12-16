@@ -5,8 +5,10 @@ import { rs } from '../lib/api.js';
 import { IconExt } from './icons.jsx';
 
 // the page picture is behind the whole page (Layout); the header is a see-through plum panel over it
-export const PageHead = ({ title, sub, bg, children }) => bg ? (
-  <section className="banner mb-6">
+// photo: optional title picture (client/public/bg/*-title.png) shown behind the title with a plum shade
+export const PageHead = ({ title, sub, bg, photo, children }) => bg || photo ? (
+  <section className={`banner mb-6 ${photo ? 'banner-photo' : ''}`}>
+    {photo && <><img src={photo} alt="" className="banner-img" decoding="async" /><div className="banner-shade" aria-hidden="true" /></>}
     <div className="relative max-w-2xl"><h1 className="h1 text-white">{title}</h1>{sub && <p className="mt-2 text-lg text-white/85">{sub}</p>}{children}</div>
   </section>
 ) : (

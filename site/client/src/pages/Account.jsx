@@ -6,6 +6,7 @@ import { api, errKey } from '../lib/api.js';
 import { PageHead, Spinner } from '../components/ui.jsx';
 import GoogleButton, { GoogleButtonOff } from '../components/GoogleButton.jsx';
 import PasswordInput from '../components/PasswordInput.jsx';
+import ResetPassword from '../components/ResetPassword.jsx';
 import { IconScan, IconChat, IconPin, IconTag, IconAlert, IconX, IconEdit, IconHeart, IconBookmark, IconFlag, IconLock, IconLogout, IconGlobe, IconChevron, IconHistory } from '../components/icons.jsx';
 
 /* same rules as the server: 8+ characters, a letter and a number */
@@ -15,7 +16,7 @@ export function AccountPage({ gate = false }) {
   const { t, lang, user, setUser, config } = useApp();
   const nav = useNavigate();
   const [mode, setMode] = useState('signup');          // signup | signin
-  const [step, setStep] = useState('form');            // form | code
+  const [step, setStep] = useState('form');            // form | code | forgot
   const [email, setEmail] = useState('');
   const [err, setErr] = useState(''); const [info, setInfo] = useState(''); const [busy, setBusy] = useState(false);
   const [wait, setWait] = useState(0);                 // seconds until "send a new code" is allowed
@@ -51,7 +52,7 @@ export function AccountPage({ gate = false }) {
   return (
     <div className="mx-auto max-w-md">
       {gate && <div className="mb-6 flex items-center gap-3"><img src="/favicon.svg" alt="" className="size-12" /><div><div className="text-2xl font-extrabold text-plum-dark">DawaGuard</div><div className="text-sm muted">{t('heroSub')}</div></div></div>}
-      <PageHead bg="/bg/account.jpg" title={mode === 'signup' ? t('signupTab') : t('signinTab')} sub={t('signupWhy')} />
+      <PageHead bg="/bg/account.jpg" title={step === 'forgot' ? t('resetTitle') : mode === 'signup' ? t('signupTab') : t('signinTab')} sub={t('signupWhy')} />
       {!config.accounts && <p className="alert alert-warn mb-4">{t('accountsOff')}</p>}
       <div className="card grid gap-4">
         {step === 'form' && (
@@ -68,7 +69,8 @@ export function AccountPage({ gate = false }) {
               <div><label htmlFor="email" className="label">{t('gmailLbl')}</label><input id="email" name="email" type="email" required className="input" autoComplete="email" dir="ltr" placeholder={t('gmailPh')} defaultValue={email} /></div>
               <div><label htmlFor="password" className="label">{t('password')}</label>
                 <PasswordInput id="password" name="password" value={pw} onChange={(e) => { setPw(e.target.value); setErr(''); }} t={t} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                  invalid={mode === 'signup' && tried && !pwValid} describedBy={mode === 'signup' ? 'pw-rules' : undefined} /></div>
+                  invalid={mode === 'signup' && tried && !pwValid} describedBy={mode === 'signup' ? 'pw-rules' : undefined} />
+                {mode === 'signin' && <button type="button" className="mt-2 text-sm font-semibold text-rose hover:underline" onClick={() => { setEmail(document.getElementById('email')?.value || email); setErr(''); setStep('forgot'); }}>{t('forgotPw')}</button>}</div>
               {mode === 'signup' && (
                 <>
                   <div><label htmlFor="confirm" className="label">{t('confirmPassword')}</label>
@@ -85,6 +87,10 @@ export function AccountPage({ gate = false }) {
             <p className="text-sm text-center">{mode === 'signin' ? t('noAcc') : t('haveAcc')}{' '}
               <button type="button" className="font-semibold text-rose underline" onClick={() => switchMode(mode === 'signin' ? 'signup' : 'signin')}>{mode === 'signin' ? t('signupTab') : t('signinTab')}</button></p>
           </>
+        )}
+        {step === 'forgot' && (
+          <><h2 className="h2 mb-0">🔑 {t('resetTitle')}</h2>
+            <ResetPassword email={email} onDone={done} onCancel={() => { setStep('form'); setErr(''); }} cancelLabel={t('backToSignin')} /></>
         )}
         {step === 'code' && (
           <form className="grid gap-4" onSubmit={verify}>
@@ -147,7 +153,7 @@ export function ProfilePage() {
   const [info, setInfo] = useState({ hasPw: true, since: null });
   const [meds, setMeds] = useState([]); const [scans, setScans] = useState([]);
   const [panel, setPanel] = useState(null);   // which section is open: edit | health | meds | scans | privacy
-  const [msg, setMsg] = useState(''); const [delErr, setDelErr] = useState('');
+  const [msg, setMsg] = useState(''); const [delErr, setDelErr] = useState(''); const [resetOpen, setResetOpen] = useState(false); const [pwDone, setPwDone] = useState(false);
   const panelRef = useRef(null);
   useEffect(() => { if (!user) return;
     api('/me/profile').then((x) => { setP(x.profile); setD(x.profile); setInfo({ hasPw: x.hasPassword, since: x.memberSince }); }).catch(() => {});
@@ -197,7 +203,9 @@ export function ProfilePage() {
     <div className="grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
       {/* left: who I am, my numbers, warnings, quick actions */}
       <div className="grid content-start gap-5">
-        <section className="banner !px-5 !py-6 sm:!px-6">
+        <section className="banner banner-photo !px-5 !py-6 sm:!px-6">
+          <img src="/bg/profile-title.png" alt="" className="banner-img" decoding="async" />
+          <div className="banner-shade" aria-hidden="true" />
           <div className="flex items-start gap-4">
             <span className="grid size-16 shrink-0 place-items-center rounded-full bg-sun text-2xl font-extrabold text-plum-dark" aria-hidden="true">{initials(name)}</span>
             <div className="min-w-0 flex-1">
@@ -299,6 +307,14 @@ export function ProfilePage() {
           {panel === 'privacy' && (
             <div className="card grid gap-4">{head(t('privacyData'))}
               <label className="flex items-center gap-2"><input type="checkbox" checked={d.saveScans} onChange={(e) => { const next = { ...d, saveScans: e.target.checked }; setD(next); save(next); }} className="size-5 accent-rose" />{t('saveScans')}</label>
+              <div className="rounded-xl border border-line p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2"><span className="flex items-center gap-2 font-semibold"><IconLock className="size-5 text-plum" />{t('resetTitle')}</span>
+                  {!resetOpen && <button className="btn-ghost min-h-9 text-sm" onClick={() => { setResetOpen(true); setPwDone(false); }}>{info.hasPw ? t('resetTitle') : t('setPassword')}</button>}</div>
+                {!info.hasPw && !resetOpen && <p className="mt-2 text-sm muted">{t('googlePwHint')}</p>}
+                {pwDone && <p className="alert alert-ok mt-3" role="status">✓ {t('pwChanged')}</p>}
+                {resetOpen && <div className="mt-3"><ResetPassword email={user.email} fixedEmail onCancel={() => setResetOpen(false)}
+                  onDone={(out) => { setUser(out.user); setResetOpen(false); setPwDone(true); setInfo({ ...info, hasPw: true }); }} /></div>}
+              </div>
               <a className="btn-ghost w-fit" href="/api/me/export">{t('exportData')}</a>
               <details><summary className="cursor-pointer font-semibold text-bad">{t('deleteAcc')}</summary>
                 <form className="mt-3 grid gap-2" onSubmit={del}><p className="text-sm">{t('deleteText')}</p>

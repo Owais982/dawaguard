@@ -2,6 +2,8 @@
 //  - Google: POST /google {credential, mode: 'signup'|'signin'}  (Google has already verified the Gmail)
 //  - Gmail + password: POST /register -> 6-digit code emailed -> POST /verify {email, code} creates the account
 //    POST /resend sends a new code; POST /login signs in.
+//  - Forgot password: POST /forgot {email} emails a 6-digit code -> POST /reset {email, code, password} sets the new
+//    password, signs out every other device and signs in here.
 // Passwords: bcrypt. Codes: only their sha256 is stored, 15 minutes, 5 tries. Sessions: random token in an
 // httpOnly cookie, only its sha256 is stored.
 import { Router } from 'express';
@@ -79,7 +81,7 @@ export function authRoutes(db, config, { strict = (req, res, next) => next(), ma
     let g;
     // our own button sends an access token; Google's ready-made button / One Tap send an ID token (credential)
     try { g = req.body?.accessToken ? await verifyGoogleAccess(String(req.body.accessToken)) : await verifyGoogle(String(req.body?.credential || '')); }
-    catch (e) { return fail(res, e.authCode === 'google_off' ? 503 : 401, e.authCode || 'google_failed'); }
+    catch (e) { console.error('[google]', req.body?.accessToken ? '(button)' : '(id token)', e.message); return fail(res, e.authCode === 'google_off' ? 503 : 401, e.authCode || 'google_failed'); }
     const bySub = (await db.query('SELECT id FROM users WHERE google_sub = $1', [g.sub])).rows[0];
     const byEmail = bySub ? null : await findByEmail(g.email);
     if (mode === 'signup') {
@@ -156,6 +158,45 @@ export function authRoutes(db, config, { strict = (req, res, next) => next(), ma
       return fail(res, pending ? 403 : 401, pending ? 'not_verified' : 'bad_login');
     }
     if (!ok) return fail(res, 401, 'bad_login');
+    await startSession(res, u.id);
+    res.json({ user: { id: Number(u.id), email: u.email } });
+  });
+
+  /* --- forgot password: step 1, email a code. Same answer whether or not the Gmail has an account,
+         so this can't be used to find out who has one. --- */
+  r.post('/forgot', strict, async (req, res) => {
+    const email = String(req.body?.email || '').trim().toLowerCase(), lang = LANGS.includes(req.body?.language) ? req.body.language : 'en';
+    if (!isGmail(email)) return fail(res, 400, 'not_gmail');
+    const answer = () => res.status(202).json({ status: 'code_sent', email, minutes: CODE_MINUTES });
+    const u = await findByEmail(email);
+    if (!u) return answer();
+    const prev = (await db.query('SELECT sent_at FROM password_resets WHERE user_id = $1', [u.id])).rows[0];
+    if (prev && Date.now() - new Date(prev.sent_at).getTime() < RESEND_SECONDS * 1000) return fail(res, 429, 'wait_resend');
+    const code = String(randomInt(0, 1_000_000)).padStart(6, '0');
+    await db.query(`INSERT INTO password_resets (user_id, code_hash, attempts, sent_at, expires_at) VALUES ($1, $2, 0, now(), now() + interval '${CODE_MINUTES} minutes')
+      ON CONFLICT (user_id) DO UPDATE SET code_hash = $2, attempts = 0, sent_at = now(), expires_at = now() + interval '${CODE_MINUTES} minutes'`, [u.id, codeHash('reset:' + email, code)]);
+    try { await (mailer.sendResetCode || mailer.sendCode)(email, code, lang); }
+    catch (e) { console.error('[mail]', e.message); await db.query('DELETE FROM password_resets WHERE user_id = $1', [u.id]); return fail(res, 503, e.authCode || 'email_failed'); }
+    answer();
+  });
+
+  /* --- forgot password: step 2, the code sets a new password --- */
+  r.post('/reset', strict, async (req, res) => {
+    const email = String(req.body?.email || '').trim().toLowerCase(), code = String(req.body?.code || '').replace(/\D/g, ''), password = String(req.body?.password || '');
+    if (!passwordOk(password)) return fail(res, 400, 'weak_password');
+    if (req.body?.confirm !== undefined && String(req.body.confirm) !== password) return fail(res, 400, 'password_mismatch');
+    const u = await findByEmail(email);
+    const p = u && (await db.query('SELECT *, expires_at < now() AS expired FROM password_resets WHERE user_id = $1', [u.id])).rows[0];
+    if (!p) return fail(res, 404, 'no_pending');
+    if (p.expired) return fail(res, 410, 'code_expired');
+    if (p.attempts >= MAX_TRIES) return fail(res, 429, 'too_many_tries');
+    if (code.length !== 6 || codeHash('reset:' + email, code) !== p.code_hash) {
+      await db.query('UPDATE password_resets SET attempts = attempts + 1 WHERE user_id = $1', [u.id]);
+      return res.status(400).json({ error: 'bad_code', triesLeft: Math.max(0, MAX_TRIES - p.attempts - 1) });
+    }
+    await db.query('UPDATE users SET password_hash = $1, email_verified = true WHERE id = $2', [await bcrypt.hash(password, 12), u.id]);
+    await db.query('DELETE FROM password_resets WHERE user_id = $1', [u.id]);
+    await db.query('DELETE FROM sessions WHERE user_id = $1', [u.id]);   // anyone signed in with the old password is signed out
     await startSession(res, u.id);
     res.json({ user: { id: Number(u.id), email: u.email } });
   });
