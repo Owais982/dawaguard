@@ -23,7 +23,7 @@ await page.route('**/api/ai/scan', async (route) => {
 
 // --- home + search + medicine page
 await page.goto(BASE + '/'); await page.waitForFunction(() => /16,8\d\d/.test(document.querySelector('main')?.textContent || ''));
-ok('home loads with hero and DRAP count', (await page.textContent('h1')).includes('Is your medicine safe?') && /16,8\d\d/.test(await page.textContent('header + main')));
+ok('home loads with hero and DRAP count', (await page.textContent('h1')).includes('Check any medicine') && /16,8\d\d/.test(await page.textContent('header + main')));
 await page.fill('#q', 'risek'); await page.waitForSelector('text=Products in DawaGuard DRAP data');
 ok('search shows DRAP products, DRAP alert and guide', (await page.textContent('main')).includes('Getz Pharma') && (await page.textContent('main')).includes('059PA5') && (await page.textContent('main')).includes('Risek 40'));
 await page.click('a[href="/medicine/19364"]'); await page.waitForURL('**/medicine/19364'); await page.waitForSelector('table >> text=Rs 991.14');
@@ -136,14 +136,14 @@ const { readFileSync } = await import('node:fs');
 const codeFor = (email) => { const m = [...readFileSync('/tmp/e2e-srv.log', 'utf8').matchAll(new RegExp(`Sign-up code for ${email.replace('.', '\\.')}: (\\d{6})`, 'g'))]; return m.at(-1)?.[1]; };
 await page.goto(BASE + '/account'); await page.waitForSelector('#email');
 ok('account page opens on Sign up with Google note + Gmail form', (await page.textContent('main')).includes('Sign up with Google') && (await page.textContent('main')).includes('Available once Google sign-in is set up'));
-await page.click('role=tab[name="Sign in"]'); await page.fill('#email', 'e2e@gmail.com'); await page.fill('#password', 'correct horse 1'); await page.click('form button.btn');
+await page.click('role=tab[name="Sign in"]'); await page.fill('#email', 'e2e@gmail.com'); await page.fill('#password', 'correct horse 1'); await page.click('main form button.btn');
 await page.waitForSelector('text=New here? Sign up first.');
 ok('sign in before sign up -> "New here? Sign up first."', true);
 await page.click('role=tab[name="Sign up"]');
 await page.fill('#name', 'Nabia'); await page.fill('#email', 'e2e@gmail.com'); await page.fill('#password', 'correcthorse'); await page.fill('#confirm', 'correcthorse');
-await page.click('form button.btn'); await page.waitForSelector('text=Use at least 8 characters, with a letter and a number.');
+await page.click('main form button.btn'); await page.waitForSelector('text=Use at least 8 characters, with a letter and a number.');
 ok('password without a number refused before sending', (await page.textContent('#pw-rules')).includes('A number'));
-await page.fill('#password', 'correct horse 1'); await page.fill('#confirm', 'correct horse 2'); await page.click('form button.btn');
+await page.fill('#password', 'correct horse 1'); await page.fill('#confirm', 'correct horse 2'); await page.click('main form button.btn');
 await page.waitForSelector("text=The passwords don't match.");
 ok('confirm password must match', true);
 ok('password hidden by default', (await page.getAttribute('#password', 'type')) === 'password');
@@ -153,15 +153,15 @@ await page.click('button[aria-label="Hide password"][aria-controls="password"]')
 await page.fill('#confirm', 'correct horse 1');
 ok('all four rules ticked, old error cleared', (await page.$$('#pw-rules li.text-ok')).length === 4 && !(await page.$('.alert-bad')));
 await page.screenshot({ path: '/tmp/e2e-signup-form.png' });
-await page.fill('#email', 'e2e@yahoo.com'); await page.click('form button.btn');
+await page.fill('#email', 'e2e@yahoo.com'); await page.click('main form button.btn');
 await page.waitForSelector('text=Please use a Gmail address');
 ok('non-Gmail address refused', true);
-await page.fill('#email', 'e2e@gmail.com'); await page.click('form button.btn');
+await page.fill('#email', 'e2e@gmail.com'); await page.click('main form button.btn');
 await page.waitForSelector('#code');
 ok('code screen: "Check your Gmail" + where the code is on this computer', (await page.textContent('main')).includes('e2e@gmail.com') && (await page.textContent('main')).includes('PowerShell'));
-await page.fill('#code', '000000'); await page.click('form button.btn'); await page.waitForSelector('text=tries left');
+await page.fill('#code', '000000'); await page.click('main form button.btn'); await page.waitForSelector('text=tries left');
 ok('wrong code -> tries left', true);
-await page.fill('#code', codeFor('e2e@gmail.com')); await page.click('form button.btn'); await page.waitForURL('**/profile'); await page.click('button[aria-label="Edit profile"]'); await page.waitForSelector('#pn');
+await page.fill('#code', codeFor('e2e@gmail.com')); await page.click('main form button.btn'); await page.waitForURL('**/profile'); await page.click('button[aria-label="Edit profile"]'); await page.waitForSelector('#pn');
 ok('right code -> account created and signed in', (await page.textContent('main')).includes('e2e@gmail.com') && (await page.inputValue('#pn')) === 'Nabia');
 await page.fill('#pc', 'Lahore'); await page.click('button:has-text("Health info")'); await page.fill('#ha', 'penicillin, sulfa'); await page.click('button:text-is("Save")'); await page.waitForSelector('text=✓ Saved');
 ok('profile header shows name, city and member since', (await page.textContent('main')).includes('Lahore') && (await page.textContent('main')).includes('Member since'));
@@ -178,10 +178,19 @@ ok('health details saved (decrypted for the owner)', (await page.inputValue('#ha
 await page.click('text=Log out'); await page.waitForURL(BASE + '/');
 await page.goto(BASE + '/profile'); await page.waitForURL('**/account');
 ok('logged out -> profile needs login', true);
-await page.click('role=tab[name="Sign in"]'); await page.fill('#email', 'e2e@gmail.com'); await page.fill('#password', 'wrong password'); await page.click('form button.btn');
+await page.click('role=tab[name="Sign in"]'); await page.fill('#email', 'e2e@gmail.com'); await page.fill('#password', 'wrong password'); await page.click('main form button.btn');
 await page.waitForSelector('text=Wrong Gmail or password.');
-await page.fill('#password', 'correct horse 1'); await page.click('form button.btn'); await page.waitForURL('**/profile');
-await page.click('button:has-text("Privacy and data")'); await page.click('text=Delete my account'); await page.fill('input[aria-label="Password"]', 'correct horse 1'); await page.click('text=Delete everything'); await page.waitForURL(BASE + '/');
+const resetFor = (email) => [...readFileSync('/tmp/e2e-srv.log', 'utf8').matchAll(new RegExp(`Password reset code for ${email.replace('.', '\\.')}: (\\d{6})`, 'g'))].at(-1)?.[1];
+await page.click('text=Forgot password?'); await page.waitForSelector('#remail');
+ok('forgot password: the Gmail typed on sign-in is carried over', (await page.inputValue('#remail')) === 'e2e@gmail.com');
+await page.click('button:has-text("Send code")'); await page.waitForSelector('#rcode'); await page.waitForTimeout(300);
+await page.fill('#rcode', resetFor('e2e@gmail.com')); await page.fill('#rpw', 'new horse 22'); await page.fill('#rpw2', 'new horse 22');
+await page.click('button:has-text("Set new password")'); await page.waitForURL(BASE + '/');
+await page.goto(BASE + '/profile'); await page.waitForSelector('text=Recent scans');
+ok('forgot password: code + new password signs in', true);
+await page.click('button:has-text("Privacy and data")'); await page.click('text=Delete my account'); await page.fill('input[aria-label="Password"]', 'correct horse 1'); await page.click('text=Delete everything');
+await page.waitForSelector('text=Wrong password.'); ok('old password no longer works after reset', true);
+await page.fill('input[aria-label="Password"]', 'new horse 22'); await page.click('text=Delete everything'); await page.waitForURL(BASE + '/');
 ok('wrong password refused, then account deleted', true);
 
 // --- guides + alerts + mobile layout

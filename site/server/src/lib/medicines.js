@@ -22,15 +22,17 @@ export function createMed(D) {
   const brief = (m) => ({ reg_no: m.reg_no, brand: m.brand, generic_salt: m.generic_salt, strength: m.strength, dosage_form: m.dosage_form, manufacturer: m.manufacturer });
 
   /* ---- DRAP list */
-  function search(q, n = 25) {
+  /* by: all | name (brand) | generic | maker (manufacturer) | reg (DRAP registration number) */
+  function search(q, n = 25, by = 'all') {
     q = String(q || ''); const s = lc(q).trim(), sq = squash(q);
     if (!sq) return [];
-    const out = [];
+    const out = [], on = (k) => by === 'all' || by === k;
     for (const m of D.medicines) {
       let sc = 0; const b = lc(m.brand), g = lc(m.generic_salt);
-      if (m.reg_no === q.trim()) sc = 100; else if (squash(m.reg_no).includes(sq) && /^\d/.test(sq)) sc = 70;
-      if (b.startsWith(s)) sc = Math.max(sc, 90); else if (squash(b).includes(sq)) sc = Math.max(sc, 70);
-      if (g.startsWith(s)) sc = Math.max(sc, 65); else if (squash(g).includes(sq)) sc = Math.max(sc, 55);
+      if (on('reg')) { if (m.reg_no === q.trim()) sc = 100; else if (squash(m.reg_no).includes(sq) && /^\d/.test(sq)) sc = 70; }
+      if (on('name')) { if (b.startsWith(s)) sc = Math.max(sc, 90); else if (squash(b).includes(sq)) sc = Math.max(sc, 70); }
+      if (on('generic')) { if (g.startsWith(s)) sc = Math.max(sc, 65); else if (squash(g).includes(sq)) sc = Math.max(sc, 55); }
+      if (by === 'maker') { const mk = lc(m.manufacturer); if (mk.startsWith(s)) sc = 80; else if (squash(mk).includes(sq)) sc = 60; }
       if (sc) out.push([sc, m]);
     }
     return out.sort((a, b) => b[0] - a[0] || lc(a[1].brand).localeCompare(lc(b[1].brand))).slice(0, n).map((x) => x[1]);
@@ -51,6 +53,12 @@ export function createMed(D) {
     return D.byReg.get(r) || (/^\d+$/.test(r) ? D.medicines.find((x) => /^\d+$/.test(x.reg_no) && x.reg_no.replace(/^0+/, '') === r.replace(/^0+/, '')) : null) || null; };
 
   /* ---- DRAP alerts */
+  /* DRAP alerts for a batch number (exact, or part of it from 3 characters) or a manufacturer name */
+  function alertsByBatch(q) {
+    const s = squash(q); if (s.length < 2) return [];
+    return D.alerts.filter((a) => String(a.batch || '').split(/[,;/]+/).map(squash).some((b) => b && (b === s || (s.length >= 3 && b.includes(s)))));
+  }
+  function alertsByMaker(q) { const s = squash(q); return s.length < 3 ? [] : D.alerts.filter((a) => squash(a.maker).includes(s)); }
   function alertsFor(name) {
     const s = squash(name); if (s.length < 4) return [];
     return D.alerts.filter((a) => a.k.length >= 4 && (s.startsWith(a.k) || a.k.startsWith(s)));
@@ -252,6 +260,6 @@ export function createMed(D) {
       guide: vg ? { id: vg.id, title: vg.title } : null };
   }
 
-  return { search, pricesFor, latestByPack, substitutes, findReg, alertsFor, guidesFor, verifiedGuide, packSameProduct, knownBatch, packsForProduct,
+  return { search, pricesFor, latestByPack, substitutes, findReg, alertsFor, alertsByBatch, alertsByMaker, guidesFor, verifiedGuide, packSameProduct, knownBatch, packsForProduct,
     verifiedMedicine, refSearch, refForGeneric, refPublic, shopFind, shopFor, medsForCondition, identified, isStrong, runChecks, brief, nameStr };
 }

@@ -12,13 +12,18 @@ export function medicineRoutes(D, med) {
     alerts: { count: D.alerts.length, url: D.alertsMeta.url }, reference: { count: D.ref.length, note: D.refNote }, guides: D.guides.length, recordedPacks: D.packs.length,
     shop: { count: D.shop.length, ...D.shopMeta }, cities: Object.keys(D.maps) }));
 
+  // by: all (default) | name | generic | maker | batch | reg; batch looks only at DRAP alert batch numbers
   r.get('/search', (req, res) => {
     const q = String(req.query.q || '').slice(0, 80);
-    if (squash(q).length < 2) return res.json({ q, drap: [], reference: [], guides: [], verified: null, alerts: [], shop: [] });
+    const by = ['name', 'generic', 'maker', 'batch', 'reg'].includes(req.query.by) ? req.query.by : 'all';
+    const none = { q, by, drap: [], reference: [], guides: [], verified: null, alerts: [], shop: [] };
+    if (squash(q).length < 2) return res.json(none);
+    if (by === 'batch') return res.json({ ...none, alerts: med.alertsByBatch(q).map(({ k, ...a }) => a) });
+    if (by === 'maker' || by === 'reg') return res.json({ ...none, drap: med.search(q, 25, by).map(priceSummary), alerts: by === 'maker' ? med.alertsByMaker(q).map(({ k, ...a }) => a) : [] });
     const ref = med.refSearch(q, 6);
     const verified = med.verifiedMedicine(q);
-    res.json({ q,
-      drap: med.search(q, 25).map(priceSummary),
+    res.json({ q, by,
+      drap: med.search(q, 25, by).map(priceSummary),
       reference: ref.map(({ x, via }) => ({ id: x.id, name: x.n, category: x.c, matched_brand: via || null, brands: x.b.slice(0, 6), prescription: x.rx, hospital_only: !!x.hosp })),
       guides: med.guidesFor(q).map(guideBrief),
       verified: verified.on_verified_list ? { guides: verified.guides, recorded_packs: verified.recorded_packs.map(({ bought, ...p }) => p) } : null,

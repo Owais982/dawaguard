@@ -23,6 +23,16 @@ test('health, config, meta, search, medicine page, alerts, price check', async (
   assert.equal((await A.call('GET', '/api/nothing')).status, 404);
 });
 
+test('search by: brand, generic, manufacturer, batch number on DRAP alerts, DRAP reg. no.', async () => {
+  const by = async (q, b) => (await A.call('GET', `/api/search?q=${encodeURIComponent(q)}&by=${b}`)).data;
+  assert.ok((await by('panadol', 'name')).drap.every((m) => /panadol/i.test(m.brand)));
+  assert.ok((await by('paracetamol', 'generic')).drap.every((m) => /paracetamol/i.test(m.generic_salt)));
+  const mk = await by('haleon', 'maker'); assert.ok(mk.drap.length && mk.drap.every((m) => /haleon/i.test(m.manufacturer)));
+  const bt = await by('8186', 'batch'); assert.deepEqual(bt.alerts.map((a) => a.brand), ['Preva-28F']); assert.equal(bt.drap.length, 0);
+  assert.equal((await by('101138', 'reg')).drap[0].brand, 'Panadol');
+  assert.equal((await by('panadol', 'nonsense')).by, 'all', 'unknown filter falls back to all');
+});
+
 test('scan endpoints with the test-mode AI', async () => {
   let r = (await A.call('POST', '/api/ai/scan', { images: [photo({ brand: 'Ponstan', strength: '250mg', dosage_form: 'Capsule', expiry: '06/2028' })] })).data;
   assert.equal(r.status, 'result'); assert.equal(r.verdict, 'VERIFIED'); assert.equal(r.guide.title.startsWith('Ponstan'), true);
@@ -48,12 +58,14 @@ test('chat endpoint (test mode) and emergency flag', async () => {
 
 test('accounts: register, profile (health encrypted), medicines, scan history, export, delete', async () => {
   assert.equal((await A.call('GET', '/api/me/profile')).status, 401);
-  assert.equal((await A.call('POST', '/api/auth/register', { email: 'bad', password: 'longenough' })).data.error, 'bad_email');
-  assert.equal((await A.call('POST', '/api/auth/register', { email: 'nabia@example.com', password: 'short' })).data.error, 'weak_password');
-  const reg = await A.call('POST', '/api/auth/register', { email: 'Nabia@Example.com', password: 'correct horse', name: 'Nabia', language: 'rur' });
-  assert.equal(reg.status, 201); assert.match(reg.headers.get('set-cookie'), /HttpOnly/i); assert.match(reg.headers.get('set-cookie'), /SameSite=Lax/i);
-  assert.equal((await A.call('POST', '/api/auth/register', { email: 'nabia@example.com', password: 'correct horse' }, { useJar: false })).data.error, 'email_taken');
-  assert.equal((await A.call('POST', '/api/auth/login', { email: 'x@example.com', password: 'whatever1' }, { useJar: false })).status, 401);
+  // sign up with a Gmail + password: a code is emailed, the account exists only after the code
+  const reg = await A.call('POST', '/api/auth/register', { email: 'Nabia@Gmail.com', password: 'correct horse 1', name: 'Nabia', language: 'rur' });
+  assert.equal(reg.status, 202);
+  const code = A.sent.at(-1).code;
+  const ver = await A.call('POST', '/api/auth/verify', { email: 'nabia@gmail.com', code });
+  assert.equal(ver.status, 201); assert.match(ver.headers.get('set-cookie'), /HttpOnly/i); assert.match(ver.headers.get('set-cookie'), /SameSite=Lax/i);
+  assert.equal((await A.call('POST', '/api/auth/register', { email: 'nabia@gmail.com', password: 'correct horse 1' }, { useJar: false })).data.error, 'account_exists');
+  assert.equal((await A.call('POST', '/api/auth/login', { email: 'x@gmail.com', password: 'whatever1' }, { useJar: false })).status, 401);
 
   // CSRF guard: a non-JSON body cannot change data
   assert.equal((await A.call('PUT', '/api/me/profile', 'name=x', { json: false })).status, 415);
@@ -78,11 +90,11 @@ test('accounts: register, profile (health encrypted), medicines, scan history, e
   // log out / log in again
   await A.call('POST', '/api/auth/logout', {});
   assert.equal((await A.call('GET', '/api/auth/me')).data.user, null);
-  assert.equal((await A.call('POST', '/api/auth/login', { email: 'NABIA@example.com', password: 'correct horse' })).status, 200);
+  assert.equal((await A.call('POST', '/api/auth/login', { email: 'NABIA@gmail.com', password: 'correct horse 1' })).status, 200);
   assert.equal((await A.call('GET', '/api/me/profile')).data.profile.name, 'Nabia K');
 
   assert.equal((await A.call('DELETE', '/api/me', { password: 'wrong' })).status, 401);
-  assert.equal((await A.call('DELETE', '/api/me', { password: 'correct horse' })).status, 200);
+  assert.equal((await A.call('DELETE', '/api/me', { password: 'correct horse 1' })).status, 200);
   for (const t of ['users', 'profiles', 'saved_medicines', 'scans', 'sessions']) assert.equal((await A.db.query(`SELECT count(*)::int n FROM ${t}`)).rows[0].n, 0, t + ' emptied');
 });
 

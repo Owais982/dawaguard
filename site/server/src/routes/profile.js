@@ -67,7 +67,10 @@ export function profileRoutes(db, config, med) {
 
   /* scan history */
   r.get('/scans', async (req, res) => res.json((await db.query('SELECT id, verdict, brand, strength, batch_no, expiry, summary, created_at FROM scans WHERE user_id = $1 ORDER BY created_at DESC LIMIT 100', [req.user.id])).rows
-    .map((x) => ({ id: Number(x.id), verdict: x.verdict, brand: x.brand, strength: x.strength, batch: x.batch_no, expiry: x.expiry, checks: x.summary.checks, createdAt: x.created_at }))));
+    .map((x) => { const R = x.summary?.read || {};
+      return { id: Number(x.id), verdict: x.verdict, brand: x.brand, strength: x.strength, batch: x.batch_no, expiry: x.expiry, checks: x.summary?.checks || [], createdAt: x.created_at,
+        details: { manufacturer: R.manufacturer || null, mfgDate: R.mfg_date || null, generic: R.generic || R.generic_salt || null, dosageForm: R.dosage_form || null,
+          regNo: x.summary?.medicine?.reg_no || R.reg_no || null } }; })));
   r.delete('/scans/:id', async (req, res) => { const x = await db.query('DELETE FROM scans WHERE id = $1 AND user_id = $2', [Number(req.params.id) || 0, req.user.id]); res.status(x.rowCount ? 200 : 404).json({ ok: !!x.rowCount }); });
   r.delete('/scans', async (req, res) => { await db.query('DELETE FROM scans WHERE user_id = $1', [req.user.id]); res.json({ ok: true }); });
 
