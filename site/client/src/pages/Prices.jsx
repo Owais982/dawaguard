@@ -62,11 +62,11 @@ export default function Prices() {
               </form>
               <p className="mt-2 text-xs muted">{t('shopsHint')} {SHOPS.map(([n, u], i) => <span key={n}>{i ? ' · ' : ''}<a className="underline text-rose" href={u} target="_blank" rel="noopener noreferrer">{n}</a></span>)}</p>
               {rows.length > 0 ? (
-                <div className="mt-4 overflow-x-auto"><table className="tbl"><thead><tr><th>{t('shopName')}</th><th className="text-end">{t('price')}</th><th className="text-end">{t('total')}</th><th>{t('status')}</th><th /></tr></thead>
+                <div className="mt-4 overflow-x-auto"><table className="tbl tbl-stack"><thead><tr><th>{t('shopName')}</th><th className="text-end">{t('price')}</th><th className="text-end">{t('total')}</th><th>{t('status')}</th><th /></tr></thead>
                   <tbody>{rows.map((r) => (
                     <tr key={r.id} className={best?.id === r.id ? 'bg-ok-50' : ''}><td><b>{r.name}</b>{best?.id === r.id && <span className="chip chip-ok ms-2">{t('best')}</span>}</td>
-                      <td className="text-end num">{rs(r.price)}</td><td className="text-end num">{rs(r.total)}</td>
-                      <td><span className={`chip ${look[r.status]}`}>{t('p' + r.status)}</span>{r.status !== 'WITHIN_MRP' && <div className="text-xs muted mt-1">{t('s' + r.status)}</div>}</td>
+                      <td data-label={t('price')} className="text-end num">{rs(r.price)}</td><td data-label={t('total')} className="text-end num">{rs(r.total)}</td>
+                      <td data-label={t('status')}><span className={`chip ${look[r.status]}`}>{t('p' + r.status)}</span>{r.status !== 'WITHIN_MRP' && <div className="text-xs muted mt-1">{t('s' + r.status)}</div>}</td>
                       <td><button className="text-sm text-rose underline" onClick={() => setShops(shops.filter((x) => x.id !== r.id))}>{t('remove')}</button></td></tr>))}</tbody></table></div>
               ) : <p className="mt-4 muted">{t('cmpEmpty')}</p>}
             </div>

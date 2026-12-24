@@ -26,11 +26,11 @@ export function AlertsCard({ items }) {
     <div className="card border-bad/30 bg-bad-50">
       <h2 className="h2 text-bad">⚠ {t('alertsTitle')}</h2>
       <p className="text-sm mb-3">{t('alertsNote')}</p>
-      <div className="overflow-x-auto"><table className="tbl"><thead><tr><th>{t('medicine')}</th><th>{t('batchWord')}</th><th>{t('status')}</th><th>{t('effective')}</th></tr></thead>
+      <div className="overflow-x-auto"><table className="tbl tbl-stack"><thead><tr><th>{t('medicine')}</th><th>{t('batchWord')}</th><th>{t('status')}</th><th>{t('effective')}</th></tr></thead>
         <tbody>{items.map((a, i) => (
           <tr key={i}><td><b>{a.brand}</b><div className="text-xs muted">{a.product}{a.maker ? ' · ' + a.maker : ''}</div></td>
-            <td><b className="num">{a.batch || t('notStated')}</b></td><td><span className="chip chip-bad">{a.type}</span></td>
-            <td><span className="num">{a.date}</span>{a.alert && <div className="text-xs muted">{a.alert}</div>}</td></tr>))}</tbody></table></div>
+            <td data-label={t('batchWord')}><b className="num">{a.batch || t('notStated')}</b></td><td data-label={t('status')}><span className="chip chip-bad">{a.type}</span></td>
+            <td data-label={t('effective')}><span className="num whitespace-nowrap">{a.date}</span>{a.alert && <div className="text-xs muted">{a.alert}</div>}</td></tr>))}</tbody></table></div>
     </div>
   );
 }
@@ -52,10 +52,10 @@ export function ShopTable({ items, checked }) {
     <div className="card">
       <h2 className="h2">{t('shopPricesTitle')}</h2>
       <p className="text-sm muted mb-3">{checked ? `${t('checkedOn')} ${checked} · ` : ''}{t('shopNote')}</p>
-      <div className="overflow-x-auto"><table className="tbl"><thead><tr><th>{t('shopName')}</th><th>{t('medicine')}</th><th className="text-end">{t('price')}</th><th /></tr></thead>
+      <div className="overflow-x-auto"><table className="tbl tbl-stack"><thead><tr><th>{t('shopName')}</th><th>{t('medicine')}</th><th className="text-end">{t('price')}</th><th /></tr></thead>
         <tbody>{items.map((x) => (
-          <tr key={x.id}><td><b>{x.shop}</b>{x.undated && <div className="text-xs muted">{t('dateUnknown')}</div>}</td><td>{x.name}{x.stock === false && <span className="chip chip-bad ms-2">{t('soldOut')}</span>}</td>
-            <td className="text-end"><b className="num">{rs(x.price)}</b>{x.regular > x.price && <div className="text-xs muted"><s className="num">{rs(x.regular)}</s></div>}</td>
+          <tr key={x.id}><td><b>{x.shop}</b>{x.undated && <div className="text-xs muted">{t('dateUnknown')}</div>}</td><td data-label={t('medicine')}>{x.name}{x.stock === false && <span className="chip chip-bad ms-2">{t('soldOut')}</span>}</td>
+            <td data-label={t('price')} className="text-end"><b className="num">{rs(x.price)}</b>{x.regular > x.price && <div className="text-xs muted"><s className="num">{rs(x.regular)}</s></div>}</td>
             <td>{/^https:\/\//.test(x.url) && <a className="chip" href={x.url} target="_blank" rel="noopener noreferrer">{t('view')} <IconExt className="size-3" /></a>}</td></tr>))}</tbody></table></div>
       <p className="mt-3 text-xs muted">{t('shopOrigNote')}</p>
     </div>

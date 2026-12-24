@@ -7,6 +7,7 @@ import { PageHead, Spinner } from '../components/ui.jsx';
 import GoogleButton, { GoogleButtonOff } from '../components/GoogleButton.jsx';
 import PasswordInput from '../components/PasswordInput.jsx';
 import ResetPassword from '../components/ResetPassword.jsx';
+import { Logo } from '../components/art.jsx';
 import { IconScan, IconChat, IconPin, IconTag, IconAlert, IconX, IconEdit, IconHeart, IconBookmark, IconFlag, IconLock, IconLogout, IconGlobe, IconChevron, IconHistory } from '../components/icons.jsx';
 
 /* same rules as the server: 8+ characters, a letter and a number */
@@ -51,7 +52,7 @@ export function AccountPage({ gate = false }) {
 
   return (
     <div className="mx-auto max-w-md">
-      {gate && <div className="mb-6 flex items-center gap-3"><img src="/favicon.svg" alt="" className="size-12" /><div><div className="text-2xl font-extrabold text-plum-dark">DawaGuard</div><div className="text-sm muted">{t('heroSub')}</div></div></div>}
+      {gate && <div className="mb-6 flex items-center gap-3"><Logo className="h-14 w-auto shrink-0" /><div className="min-w-0"><div className="text-2xl font-extrabold text-ink">DawaGuard</div><div className="text-sm text-slate-600">{t('heroSub')}</div></div></div>}
       <PageHead bg="/bg/account.jpg" title={step === 'forgot' ? t('resetTitle') : mode === 'signup' ? t('signupTab') : t('signinTab')} sub={t('signupWhy')} />
       {!config.accounts && <p className="alert alert-warn mb-4">{t('accountsOff')}</p>}
       <div className="card grid gap-4">

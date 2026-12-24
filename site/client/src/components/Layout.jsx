@@ -181,23 +181,23 @@ export default function Layout() {
       )}
 
       <div className={open ? 'lg:ps-60' : ''}>
-        <header className="sticky top-0 z-20 flex items-center gap-2.5 px-4 py-3 sm:px-6 lg:px-8 lg:py-4">
+        <header className="sticky top-0 z-20 flex items-center gap-1.5 px-3 py-3 min-[400px]:gap-2.5 sm:px-6 lg:px-8 lg:py-4">
           {open && <button className="glass-strong grid size-11 shrink-0 place-items-center !rounded-2xl text-emerald-800 lg:hidden" aria-label={t('menu')} aria-expanded={menu} onClick={() => setMenu(true)}><IconMenu /></button>}
-          <Link to="/" className={`flex items-center gap-2 text-lg font-extrabold text-ink ${open ? 'lg:hidden' : ''}`} aria-label="DawaGuard home"><Logo className="h-9 w-auto" /><span className="hidden min-[400px]:inline">DawaGuard</span></Link>
+          <Link to="/" className={`flex items-center gap-2 text-lg font-extrabold text-ink ${open ? 'lg:hidden' : ''}`} aria-label="DawaGuard home"><Logo className="h-9 w-auto" /><span className="hidden min-[400px]:inline md:hidden lg:inline">DawaGuard</span></Link>
           {open && (
-            <form role="search" onSubmit={search} className="glass-strong hidden h-14 max-w-3xl flex-1 items-center gap-3 !rounded-full ps-5 pe-1.5 md:flex">
+            <form role="search" onSubmit={search} className="glass-strong hidden h-14 min-w-0 max-w-3xl flex-1 items-center gap-3 !rounded-full ps-5 pe-1.5 md:flex">
               <IconSearch className="size-6 shrink-0 text-slate-500" />
               <label htmlFor="top-q" className="sr-only">{t('topSearchPh')}</label>
               <input id="top-q" value={q} onChange={(e) => setQ(e.target.value)} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-slate-500" placeholder={t('topSearchPh')} autoComplete="off" />
-              <button className="btn !rounded-full !px-7">{t('tabSearch')}</button>
+              <button className="btn !rounded-full !px-5 lg:!px-7">{t('tabSearch')}</button>
             </form>
           )}
-          <div className="ms-auto flex items-center gap-2">
+          <div className="ms-auto flex shrink-0 items-center gap-1.5 min-[400px]:gap-2">
             <LangSelect />
-            <button onClick={() => setEm(true)} aria-label={t('emergency')} className="flex h-11 items-center gap-1.5 rounded-full bg-gradient-to-b from-rose-500 to-rose-600 px-4 text-sm font-bold text-white shadow-[0_6px_16px_-4px_rgba(225,29,72,.6)]"><IconPhone className="size-4" />1122</button>
+            <button onClick={() => setEm(true)} aria-label={t('emergency')} className="flex h-11 items-center gap-1.5 rounded-full bg-gradient-to-b from-rose-500 to-rose-600 px-3 text-sm font-bold min-[400px]:px-4 text-white shadow-[0_6px_16px_-4px_rgba(225,29,72,.6)]"><IconPhone className="size-4" />1122</button>
             {open && <NavLink to="/alerts" className="glass-strong relative grid size-11 place-items-center !rounded-full text-slate-800" aria-label={newAlerts ? t('alertsBadge', { n: newAlerts }) : t('tabAlerts')}>
               <IconBell className="size-6" />{newAlerts > 0 && <span className="absolute -end-1 -top-1 grid size-5 place-items-center rounded-full bg-rose-500 text-[11px] font-bold text-white ring-2 ring-white">{newAlerts}</span>}</NavLink>}
-            {open && user && <ProfileMenu user={user} />}
+            {open && user && <div className="hidden sm:block"><ProfileMenu user={user} /></div>}
           </div>
         </header>
 
@@ -207,7 +207,7 @@ export default function Layout() {
         </main>
       </div>
 
-      {open && <nav className="glass-strong fixed inset-x-3 bottom-3 z-30 grid grid-cols-5 px-2 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden" aria-label="Main">
+      {open && <nav className="glass-strong fixed inset-x-3 bottom-3 z-30 mx-auto grid max-w-md grid-cols-5 px-2 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden" aria-label="Main">
         {NAV.filter((n) => n[3]).map(([to, k, Ic]) => <NavLink key={to} to={to} end={to === '/'} className={tab}><Ic className="size-6" /><span className="truncate">{t(k === 'qPrice' ? 'tabPrice' : k)}</span></NavLink>)}
         <NavLink to="/profile" className={tab}>{user ? <Avatar user={user} className="size-6 text-xs !ring-0" /> : <IconUser className="size-6" />}{t('tabProfile')}</NavLink>
       </nav>}
