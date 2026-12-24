@@ -68,7 +68,7 @@ export default function LiveCamera({ onCapture, busy, autoPaused, label }) {
   const msg = { denied: 'liveDenied', nocam: 'liveNoCam', insecure: 'liveInsecure' }[state];
   return (
     <div className="card p-3 sm:p-4">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-plum-dark">
+      <div className="relative aspect-[4/3] max-h-[max(13rem,calc(100dvh-28rem))] w-full overflow-hidden rounded-xl bg-plum-dark">
         <video ref={video} playsInline muted className={`absolute inset-0 size-full object-cover ${state === 'on' ? '' : 'hidden'}`} aria-label={t('liveTitle')} />
         <canvas ref={small} width={W} height={H} className="hidden" />
         {state === 'on' && (
