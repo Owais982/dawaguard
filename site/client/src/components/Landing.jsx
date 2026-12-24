@@ -6,10 +6,16 @@ import { useApp } from '../lib/app-state.jsx';
 import { IconBarcode, IconSearch, IconShield, IconSpark, IconHeart, IconFlag, IconX } from './icons.jsx';
 
 // The photo, darkened on the left (computers) or top (phones) so the white text stays readable.
+// Wide screens: signup.png; phones and upright tablets: signup-mobile.png.
 export function LandingBg() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0B1120]" aria-hidden="true">
-      <img src="/images/signup.png" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover object-[72%_50%]" />
+      {/* phones and upright tablets: the tall picture (signup-mobile.png); if it's missing, the wide one */}
+      <picture>
+        <source media="(max-width: 1023px) and (orientation: portrait)" srcSet="/images/signup-mobile.png" />
+        <img src="/images/signup.png" alt="" fetchPriority="high" decoding="async" onError={(e) => e.currentTarget.parentElement?.querySelectorAll('source').forEach((x) => x.remove())}
+          className="absolute inset-0 size-full object-cover object-[72%_50%] [@media(max-width:1023px)_and_(orientation:portrait)]:object-center" />
+      </picture>
       <div className="absolute inset-0 bg-gradient-to-b from-[#0B1120]/85 via-[#0B1120]/60 to-[#0B1120]/80 md:bg-gradient-to-r md:from-[#0B1120]/90 md:via-[#0B1120]/55 md:to-[#0B1120]/5" />
       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0B1120]/80 to-transparent" />
     </div>

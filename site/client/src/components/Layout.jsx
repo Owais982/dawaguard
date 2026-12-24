@@ -1,12 +1,12 @@
-// Page frame (glass design): graphite sidebar on computers, a slide-in menu on phones, a glass top bar
-// (search, language, emergency, alerts, profile) and a glass bottom bar on phones.
+// Page frame: one sticky see-through ("mirror glass") navbar on top: logo, page links, search, language,
+// emergency, alerts, profile. Phones and small tablets: the links open from the menu button as a glass panel.
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Landing, LandingBg, AuthDialog } from './Landing.jsx';
 import { Spinner } from './ui.jsx';
 import { useApp } from '../lib/app-state.jsx';
 import { api } from '../lib/api.js';
-import { Logo, PillSpill } from './art.jsx';
+import { Logo } from './art.jsx';
 import { IconSearch, IconScan, IconTag, IconUser, IconBook, IconPhone, IconHome, IconStore, IconScale, IconSpark, IconBell, IconMenu, IconDown, IconGlobe, IconPulse, IconX, IconLogout } from './icons.jsx';
 
 // [path, label, icon, also in the phone bottom bar]
@@ -78,9 +78,9 @@ function ProfileMenu({ user }) {
   const item = 'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start text-[15px] font-semibold transition';
   return (
     <div ref={box} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-      <button type="button" className="flex items-center gap-2 rounded-full" aria-haspopup="menu" aria-expanded={open} aria-label={`${t('tabProfile')}: ${name}`} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="flex items-center gap-2 rounded-full xl:bg-white/80 xl:pe-3" aria-haspopup="menu" aria-expanded={open} aria-label={`${t('tabProfile')}: ${name}`} onClick={() => setOpen((o) => !o)}>
         <Avatar user={user} className="size-11 text-lg" />
-        <span className="hidden max-w-32 truncate text-base font-bold text-ink xl:inline">{name}</span>
+        <span className="hidden max-w-28 truncate text-base font-bold text-ink xl:inline">{name}</span>
         <IconDown className={`hidden size-4 text-ink transition-transform xl:block ${open ? 'rotate-180' : ''}`} />
       </button>
       {/* pt-2 bridges the gap so the menu stays open while the mouse moves down to it */}
@@ -100,37 +100,46 @@ function ProfileMenu({ user }) {
   );
 }
 
-/* the graphite sidebar; also used inside the phone menu */
-function SideNav({ newAlerts, onNavigate }) {
+/* page links in the navbar (computers) */
+const TOP = NAV.filter(([to]) => to !== '/alerts' && to !== '/profile').map(([to, k, Ic]) => [to, to === '/prices' ? 'tabPrice' : k, Ic]);
+function NavLinks() {
   const { t } = useApp();
-  const item = ({ isActive }) => `flex items-center gap-3.5 rounded-2xl px-4 py-3 transition ${isActive
-    ? 'bg-gradient-to-r from-emerald-500/80 to-teal-400/40 text-white shadow-[0_6px_20px_-6px_rgba(16,185,129,.8),inset_0_1px_0_rgba(255,255,255,.35)] ring-1 ring-white/25'
-    : 'text-slate-200/90 hover:bg-white/10 hover:text-white'}`;
+  // every link sits on the same white chip, so it reads the same on light pages and on the home picture
+  const item = ({ isActive }) => `relative flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-2.5 text-[15px] font-semibold transition xl:px-3.5 ${isActive
+    ? 'bg-slate-900 text-white shadow-[0_6px_16px_-6px_rgba(15,23,42,.7)]'
+    : 'bg-white/80 text-slate-800 hover:bg-white hover:text-ink'}`;
   return (
-    <div className="side relative flex h-full flex-col overflow-y-auto overflow-x-hidden text-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      <div className="grain pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white/10 to-transparent" />
-      <div className="pointer-events-none absolute -start-20 -top-24 size-72 rounded-full bg-emerald-400/20 blur-3xl" />
-      <div className="pointer-events-none absolute -end-28 top-1/2 size-72 rounded-full bg-teal-500/15 blur-3xl" />
-      <div className="pointer-events-none absolute inset-y-0 end-0 w-px bg-gradient-to-b from-white/0 via-white/40 to-white/0" />
-      <Link to="/" onClick={onNavigate} className="relative block px-5 pt-6 text-center" aria-label="DawaGuard home">
-        <Logo className="mx-auto h-20 w-auto drop-shadow-[0_6px_14px_rgba(0,0,0,.35)]" />
-        <span className="mt-2 block text-[26px] font-extrabold leading-none tracking-tight">DawaGuard</span>
-        <span className="mt-1.5 block text-xs text-emerald-100/80">{t('tagline')}</span>
-      </Link>
-      <nav className="relative mt-7 grid gap-1 px-3 text-base font-medium" aria-label="Main">
-        {NAV.map(([to, k, Ic]) => (
-          <NavLink key={to} to={to} end={to === '/'} className={item} onClick={onNavigate}>
-            <Ic className="size-6" /><span className="flex-1">{t(k)}</span>
-            {to === '/alerts' && newAlerts > 0 && <span className="grid size-6 place-items-center rounded-full bg-rose-500 text-xs font-bold text-white shadow" aria-label={t('alertsBadge', { n: newAlerts })}>{newAlerts}</span>}
-          </NavLink>
-        ))}
-      </nav>
-      <div className="relative mx-4 mt-6 flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,.2)] backdrop-blur-md">
-        <IconPulse className="size-10 shrink-0 text-emerald-400 drop-shadow-[0_0_10px_rgba(52,211,153,.6)]" />
-        <p className="text-[15px] font-semibold leading-tight">{t('healthPriority')}</p>
+    <nav className="hidden min-w-0 items-center gap-1 lg:flex" aria-label="Main">
+      {TOP.map(([to, k, Ic]) => (
+        <NavLink key={to} to={to} end={to === '/'} className={item}><Ic className="hidden size-[18px] min-[1440px]:block" />{t(k)}</NavLink>
+      ))}
+    </nav>
+  );
+}
+
+/* phones and small tablets: every page in a glass panel under the navbar */
+function MobileMenu({ newAlerts, user, onClose }) {
+  const { t, setUser } = useApp(); const nav = useNavigate();
+  const item = ({ isActive }) => `flex items-center gap-3 rounded-2xl px-3.5 py-3 text-[15px] font-semibold transition ${isActive ? 'bg-slate-900 text-white' : 'text-ink hover:bg-white/80'}`;
+  const signOut = async () => { onClose(); await api('/auth/logout', { method: 'POST', body: {} }).catch(() => {}); setUser(null); nav('/'); };
+  return (
+    <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label={t('menu')}>
+      <button className="absolute inset-0 bg-slate-950/40 backdrop-blur-[2px]" aria-label={t('close')} onClick={onClose} />
+      <div className="glass-strong absolute inset-x-3 top-[4.75rem] max-h-[calc(100dvh-6rem)] overflow-y-auto !rounded-3xl p-3 shadow-2xl">
+        <nav className="grid grid-cols-2 gap-1" aria-label="Main">
+          {NAV.map(([to, k, Ic]) => (
+            <NavLink key={to} to={to} end={to === '/'} className={item} onClick={onClose}>
+              <Ic className="size-5 shrink-0" /><span className="min-w-0 flex-1 truncate">{t(k)}</span>
+              {to === '/alerts' && newAlerts > 0 && <span className="grid size-6 place-items-center rounded-full bg-rose-500 text-xs font-bold text-white">{newAlerts}</span>}
+            </NavLink>
+          ))}
+        </nav>
+        {user && <div className="mt-2 flex items-center gap-3 border-t border-slate-200/80 px-2 pt-3">
+          <Avatar user={user} className="size-10 text-base" />
+          <div className="min-w-0 flex-1"><p className="truncate font-bold text-ink">{user.name || user.email.split('@')[0]}</p><p className="truncate text-sm text-slate-600" dir="ltr">{user.email}</p></div>
+          <button type="button" onClick={signOut} className="flex h-10 items-center gap-2 rounded-full px-3 text-sm font-bold text-rose-700 hover:bg-rose-50"><IconLogout className="size-5" />{t('logout')}</button>
+        </div>}
       </div>
-      <div className="relative mt-auto -mb-2 -ms-6 w-[115%] pt-4 [@media(max-height:960px)]:hidden"><PillSpill /></div>
     </div>
   );
 }
@@ -144,10 +153,12 @@ export default function Layout() {
   const [menu, setMenu] = useState(false);
   const [newAlerts, setNewAlerts] = useState(0);
   const [q, setQ] = useState('');
+  const [find, setFind] = useState(false); const findRef = useRef(null);         // search box, opens from the search button
+  useEffect(() => { if (find) findRef.current?.focus(); }, [find]);
   const loc = useLocation(); const nav = useNavigate();
   const [auth, setAuth] = useState(null);                        // signed out: 'signup' | 'signin' box open
   useEffect(() => { if (gated && loc.pathname === '/account') setAuth((a) => a || 'signup'); if (!gated) setAuth(null); }, [gated, loc.pathname]);
-  useEffect(() => { window.scrollTo(0, 0); setMenu(false); }, [loc.pathname]);
+  useEffect(() => { window.scrollTo(0, 0); setMenu(false); setFind(false); }, [loc.pathname]);
   useEffect(() => { if (!menu) return; const k = (e) => e.key === 'Escape' && setMenu(false); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [menu]);
   useEffect(() => {
     if (!open) return;
@@ -156,21 +167,21 @@ export default function Layout() {
   const bg = gated ? 'account.png' : PAGE_BG[loc.pathname.split('/')[1]] || 'home.png';
   // Home (not searching): the hero picture fills the screen behind the top bar
   const hero = open && loc.pathname === '/' && !new URLSearchParams(loc.search).get('q');
-  const search = (e) => { e.preventDefault(); if (q.trim()) { nav('/?q=' + encodeURIComponent(q.trim())); setQ(''); } };
+  const search = (e) => { e.preventDefault(); if (q.trim()) { nav('/?q=' + encodeURIComponent(q.trim())); setQ(''); setFind(false); } };
 
   return (
     <div className={`min-h-dvh overflow-x-clip ${gated ? 'flex flex-col' : ''}`}>
       {hero ? (
-        // Phones and upright tablets: the mobile picture (DawaGuard-mobile.jpg, 1:2 portrait) fills the screen, centred,
+        // Phones and upright tablets: the mobile picture (DawaGuard-mobile.png, 1:2 portrait) fills the screen, centred,
         // kept to its top so the logo sits under the menu bar. Phones lose only a few % at each side.
-        // Everything else: the wide picture (DawaGuard-BG2.jpg) whole, as large as the screen allows, with a blurred copy
-        // filling the rest (computers: the area right of the sidebar). The frame is exactly the screen, so nothing sticks out.
+        // Wide screens (3:2 or wider, most computers): the wide picture (DawaGuard-BG2.jpg) fills the whole screen, edge to edge.
+        // In-between shapes (square-ish windows): the wide picture whole, with a blurred copy filling the rest. The frame is exactly the screen, so nothing sticks out.
         <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0b3d2e]" aria-hidden="true">
-          <div className="absolute inset-y-0 end-0 w-full overflow-hidden lg:w-[calc(100%-15rem)]">
-            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile.jpg" />
+          <div className="absolute inset-0 overflow-hidden">
+            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile.png" />
               <img src="/images/DawaGuard-BG2.jpg" alt="" decoding="async" onError={useWide} className="absolute inset-0 size-full scale-125 object-cover blur-2xl brightness-90 saturate-125" /></picture>
-            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile.jpg" />
-              <img src="/images/DawaGuard-BG2.jpg" alt="" fetchPriority="high" decoding="async" onError={useWide} className="absolute inset-0 size-full object-contain [@media(max-width:1023px)_and_(orientation:portrait)]:object-cover [@media(max-width:1023px)_and_(orientation:portrait)]:object-[50%_0%]" /></picture>
+            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile.png" />
+              <img src="/images/DawaGuard-BG2.jpg" alt="" fetchPriority="high" decoding="async" onError={useWide} className="absolute inset-0 size-full object-contain [@media(min-aspect-ratio:3/2)]:object-cover [@media(max-width:1023px)_and_(orientation:portrait)]:object-cover [@media(max-width:1023px)_and_(orientation:portrait)]:object-[50%_0%]" /></picture>
           </div>
         </div>
       ) : gated ? <LandingBg /> : <>
@@ -178,47 +189,41 @@ export default function Layout() {
         <div className="page-veil" aria-hidden="true" />
       </>}
 
-      {open && <aside className="fixed inset-y-0 start-0 z-30 hidden w-60 overflow-hidden rounded-e-[2.5rem] shadow-[8px_0_40px_-10px_rgba(2,6,23,.6)] lg:block"><SideNav newAlerts={newAlerts} /></aside>}
+      {open && menu && <MobileMenu newAlerts={newAlerts} user={user} onClose={() => setMenu(false)} />}
 
-      {/* phone menu */}
-      {open && menu && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t('menu')}>
-          <button className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm" aria-label={t('close')} onClick={() => setMenu(false)} />
-          <div className="absolute inset-y-0 start-0 w-72 max-w-[85vw] overflow-hidden rounded-e-[2rem] shadow-2xl">
-            <SideNav newAlerts={newAlerts} onNavigate={() => setMenu(false)} />
-            <button className="absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-white/10 text-white" aria-label={t('close')} onClick={() => setMenu(false)}><IconX className="size-5" /></button>
-          </div>
-        </div>
-      )}
-
-      <div className={open ? 'lg:ps-60' : gated ? 'flex flex-1 flex-col' : ''}>
-        <header className="sticky top-0 z-20 flex shrink-0 items-center gap-1.5 px-3 py-3 min-[400px]:gap-2.5 sm:px-6 lg:px-8 lg:py-4">
-          {open && <button className="glass-strong grid size-11 shrink-0 place-items-center !rounded-2xl text-emerald-800 lg:hidden" aria-label={t('menu')} aria-expanded={menu} onClick={() => setMenu(true)}><IconMenu /></button>}
-          <Link to="/" className={`flex min-w-0 shrink-0 items-center gap-2 text-lg font-extrabold ${gated ? 'text-white' : 'text-ink'} ${open ? 'lg:hidden' : ''}`} aria-label="DawaGuard home"><Logo className="h-9 w-auto" /><span className={gated ? 'hidden sm:inline' : 'hidden sm:inline md:hidden lg:inline'}>DawaGuard</span></Link>
-          {open && (
-            <form role="search" onSubmit={search} className="glass-strong hidden h-14 min-w-0 max-w-3xl flex-1 items-center gap-3 !rounded-full ps-5 pe-1.5 md:flex">
-              <IconSearch className="size-6 shrink-0 text-slate-500" />
-              <label htmlFor="top-q" className="sr-only">{t('topSearchPh')}</label>
-              <input id="top-q" value={q} onChange={(e) => setQ(e.target.value)} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-slate-500" placeholder={t('topSearchPh')} autoComplete="off" />
-              <button className="btn !rounded-full !px-5 lg:!px-7">{t('tabSearch')}</button>
-            </form>
-          )}
-          <div className="ms-auto flex shrink-0 items-center gap-1.5 min-[400px]:gap-2">
-            <LangSelect />
-            <button onClick={() => setEm(true)} aria-label={t('emergency')} className="flex h-11 items-center gap-1.5 rounded-full bg-gradient-to-b from-rose-500 to-rose-600 px-3 text-sm font-bold min-[400px]:px-4 text-white shadow-[0_6px_16px_-4px_rgba(225,29,72,.6)]"><IconPhone className="size-4" />1122</button>
-            {open && <NavLink to="/alerts" className="glass-strong relative grid size-11 place-items-center !rounded-full text-slate-800" aria-label={newAlerts ? t('alertsBadge', { n: newAlerts }) : t('tabAlerts')}>
-              <IconBell className="size-6" />{newAlerts > 0 && <span className="absolute -end-1 -top-1 grid size-5 place-items-center rounded-full bg-rose-500 text-[11px] font-bold text-white ring-2 ring-white">{newAlerts}</span>}</NavLink>}
-            {open && user && <div className="hidden sm:block"><ProfileMenu user={user} /></div>}
-            {gated && <>
-              <button type="button" onClick={() => setAuth('signin')} className="h-11 rounded-full border border-white/40 bg-white/10 px-3 text-sm font-bold text-white backdrop-blur hover:bg-white/20 min-[400px]:px-4">{t('signinTab')}</button>
-              <button type="button" onClick={() => setAuth('signup')} className="btn hidden h-11 !rounded-full !px-5 sm:inline-flex">{t('signupTab')}</button>
-            </>}
+      <div className={gated ? 'flex flex-1 flex-col' : ''}>
+        {/* sticky mirror-glass navbar: no colour of its own, the page shows through it (blurred) */}
+        <header className="sticky top-0 z-50 shrink-0 px-2 pt-2 sm:px-4 sm:pt-3 lg:px-6">
+          <div className="relative mx-auto flex h-16 max-w-[1600px] items-center gap-1.5 rounded-[1.4rem] border border-white/40 bg-transparent px-2 shadow-[0_10px_30px_-14px_rgba(15,23,42,.3),inset_0_1px_0_rgba(255,255,255,.45)] backdrop-blur-md min-[400px]:gap-2 sm:px-3 lg:gap-3">
+            {open && <button className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/70 text-emerald-800 lg:hidden" aria-label={t('menu')} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>{menu ? <IconX /> : <IconMenu />}</button>}
+            <Link to="/" className={`flex h-11 min-w-0 shrink-0 items-center gap-2 rounded-full ps-1 text-lg font-extrabold ${gated ? 'text-white' : 'text-ink sm:bg-white/80 sm:pe-4 lg:bg-transparent lg:pe-0 xl:bg-white/80 xl:pe-4'}`} aria-label="DawaGuard home"><Logo className="h-9 w-auto" /><span className={open ? 'hidden sm:inline lg:hidden xl:inline' : 'hidden sm:inline'}>Dawa<span className="text-emerald-600">Guard</span></span></Link>
+            {open && <NavLinks />}
+            <div className="ms-auto flex shrink-0 items-center gap-1.5 min-[400px]:gap-2">
+              {open && <>
+                <form role="search" onSubmit={search} className={`focus-within:ring-2 focus-within:ring-emerald-500/40 ${find ? 'flex' : 'hidden'} absolute inset-x-2 top-[calc(100%+.5rem)] h-14 items-center gap-3 rounded-full border border-white/60 bg-white/90 ps-5 pe-1.5 shadow-xl backdrop-blur-xl lg:start-auto lg:w-[34rem]`}>
+                  <IconSearch className="size-5 shrink-0 text-slate-500" />
+                  <label htmlFor="top-q" className="sr-only">{t('topSearchPh')}</label>
+                  <input id="top-q" ref={findRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && setFind(false)} className="min-w-0 flex-1 bg-transparent text-[15px] !outline-none !shadow-none !ring-0 !border-0 placeholder:text-slate-500" placeholder={t('topSearchPh')} autoComplete="off" />
+                  <button className="btn !h-11 !rounded-full !px-5">{t('tabSearch')}</button>
+                </form>
+                <button type="button" className="grid size-11 place-items-center rounded-full bg-white/70 text-slate-800" aria-label={t('tabSearch')} aria-expanded={find} onClick={() => setFind((f) => !f)}><IconSearch className="size-5" /></button>
+              </>}
+              <LangSelect />
+              <button onClick={() => setEm(true)} aria-label={t('emergency')} className="flex h-11 items-center gap-1.5 rounded-full bg-gradient-to-b from-rose-500 to-rose-600 px-3 text-sm font-bold text-white shadow-[0_6px_16px_-4px_rgba(225,29,72,.6)] min-[400px]:px-4"><IconPhone className="size-4" />1122</button>
+              {open && <NavLink to="/alerts" className="relative hidden size-11 place-items-center rounded-full bg-white/70 text-slate-800 min-[400px]:grid" aria-label={newAlerts ? t('alertsBadge', { n: newAlerts }) : t('tabAlerts')}>
+                <IconBell className="size-5" />{newAlerts > 0 && <span className="absolute -end-1 -top-1 grid size-5 place-items-center rounded-full bg-rose-500 text-[11px] font-bold text-white ring-2 ring-white">{newAlerts}</span>}</NavLink>}
+              {open && user && <div className="hidden sm:block"><ProfileMenu user={user} /></div>}
+              {gated && <>
+                <button type="button" onClick={() => setAuth('signin')} className="h-11 rounded-full bg-white/70 px-3 text-sm font-bold text-ink hover:bg-white min-[400px]:px-4">{t('signinTab')}</button>
+                <button type="button" onClick={() => setAuth('signup')} className="btn hidden h-11 !rounded-full !px-5 sm:inline-flex">{t('signupTab')}</button>
+              </>}
+            </div>
           </div>
         </header>
 
-        <main className={`mx-auto w-full px-4 pt-1 sm:px-6 lg:px-8 lg:pb-10 ${open ? 'max-w-[1600px] pb-12' : gated ? 'flex max-w-[1400px] flex-1 flex-col !pb-2' : 'max-w-xl pb-12'}`}>
+        <main className={`mx-auto w-full px-4 pt-4 sm:px-6 lg:px-8 lg:pb-10 ${open ? 'max-w-[1600px] pb-12' : gated ? 'flex max-w-[1400px] flex-1 flex-col !pb-2' : 'max-w-xl pb-12'}`}>
           {waiting ? <Spinner label={t('loading')} /> : gated ? <Landing onAuth={setAuth} /> : <Outlet />}
-          <p className={hero ? 'fixed inset-x-0 bottom-3 z-10 mx-auto w-fit max-w-[92%] rounded-2xl bg-slate-950/55 px-3 py-1.5 text-center text-xs font-medium text-white backdrop-blur-sm lg:start-60' : gated ? 'mt-2 text-center text-xs text-white/70' : 'mt-10 text-center text-xs text-slate-600'}>{t('disclaimer')}</p>
+          <p className={hero ? 'fixed inset-x-0 bottom-3 z-10 mx-auto w-fit max-w-[92%] rounded-2xl bg-slate-950/55 px-3 py-1.5 text-center text-xs font-medium text-white backdrop-blur-sm' : gated ? 'mt-2 text-center text-xs text-white/70' : 'mt-10 text-center text-xs text-slate-600'}>{t('disclaimer')}</p>
         </main>
       </div>
 

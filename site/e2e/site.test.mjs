@@ -24,7 +24,7 @@ await page.route('**/api/ai/scan', async (route) => {
 // --- home + search + medicine page
 await page.goto(BASE + '/'); await page.waitForSelector('img[src="/images/DawaGuard-BG2.jpg"]');
 ok('home shows only the hero picture between the top bar and the footer', (await page.$$('main section')).length === 1 && !(await page.$('main form')));
-await page.fill('#top-q', 'risek'); await page.press('#top-q', 'Enter'); await page.waitForSelector('text=Products in DawaGuard DRAP data');
+await page.click('header button[aria-label="Search"]'); await page.fill('#top-q', 'risek'); await page.press('#top-q', 'Enter'); await page.waitForSelector('text=Products in DawaGuard DRAP data');
 ok('search shows DRAP products, DRAP alert and guide', (await page.textContent('main')).includes('Getz Pharma') && (await page.textContent('main')).includes('059PA5') && (await page.textContent('main')).includes('Risek 40'));
 await page.click('a[href="/medicine/19364"]'); await page.waitForURL('**/medicine/19364'); await page.waitForSelector('table >> text=Rs 991.14');
 ok('medicine page: MRP, substitutes, reference info', (await page.textContent('main')).includes('2 x 7') && (await page.textContent('main')).includes('Omeprazole'));
