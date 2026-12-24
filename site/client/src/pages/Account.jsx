@@ -13,10 +13,10 @@ import { IconScan, IconChat, IconPin, IconTag, IconAlert, IconX, IconEdit, IconH
 /* same rules as the server: 8+ characters, a letter and a number */
 export const pwRules = (p) => ({ len: p.length >= 8, letter: /\p{L}/u.test(p), number: /\d/.test(p) });
 
-export function AccountPage({ gate = false }) {
+export function AccountPage({ gate = false, modal = false, start = 'signup', next = null }) {
   const { t, lang, user, setUser, config } = useApp();
   const nav = useNavigate();
-  const [mode, setMode] = useState('signup');          // signup | signin
+  const [mode, setMode] = useState(start);             // signup | signin
   const [step, setStep] = useState('form');            // form | code | forgot
   const [email, setEmail] = useState('');
   const [err, setErr] = useState(''); const [info, setInfo] = useState(''); const [busy, setBusy] = useState(false);
@@ -26,7 +26,7 @@ export function AccountPage({ gate = false }) {
   if (user) return <Navigate to="/profile" replace />;
 
   const show = (e) => setErr(e?.code === 'bad_code' ? t('badCode', { n: e.data?.triesLeft ?? 0 }) : t(errKey(e)));
-  const done = (out) => { setUser(out.user); nav(gate ? (window.location.pathname === '/account' ? '/' : window.location.pathname + window.location.search) : '/', { replace: true }); };
+  const done = (out) => { setUser(out.user); nav(next ? next : gate ? (window.location.pathname === '/account' ? '/' : window.location.pathname + window.location.search) : '/', { replace: true }); };
   const switchMode = (m) => { setMode(m); setStep('form'); setErr(''); setInfo(''); setPw(''); setPw2(''); setTried(false); };
   const rules = pwRules(pw), pwValid = rules.len && rules.letter && rules.number, same = pw2.length > 0 && pw === pw2;
   async function run(fn) { setBusy(true); setErr(''); setInfo(''); try { await fn(); } catch (e) { show(e); } finally { setBusy(false); } }
@@ -52,10 +52,11 @@ export function AccountPage({ gate = false }) {
 
   return (
     <div className="mx-auto max-w-md">
+      {modal ? <h2 id="auth-title" className="mb-4 flex items-center gap-2.5 text-2xl font-extrabold text-ink"><Logo className="h-9 w-auto shrink-0" />{step === 'forgot' ? t('resetTitle') : mode === 'signup' ? t('signupTab') : t('signinTab')}</h2> : <>
       {gate && <div className="mb-6 flex items-center gap-3"><Logo className="h-14 w-auto shrink-0" /><div className="min-w-0"><div className="text-2xl font-extrabold text-ink">DawaGuard</div><div className="text-sm text-slate-600">{t('heroSub')}</div></div></div>}
-      <PageHead bg="/bg/account.jpg" title={step === 'forgot' ? t('resetTitle') : mode === 'signup' ? t('signupTab') : t('signinTab')} sub={t('signupWhy')} />
+      <PageHead bg="/bg/account.jpg" title={step === 'forgot' ? t('resetTitle') : mode === 'signup' ? t('signupTab') : t('signinTab')} sub={t('signupWhy')} /></>}
       {!config.accounts && <p className="alert alert-warn mb-4">{t('accountsOff')}</p>}
-      <div className="card grid gap-4">
+      <div className={modal ? 'grid gap-4' : 'card grid gap-4'}>
         {step === 'form' && (
           <>
             <div className="grid grid-cols-2 rounded-xl border border-line bg-plum-50 p-1" role="tablist">

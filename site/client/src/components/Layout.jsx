@@ -2,7 +2,7 @@
 // (search, language, emergency, alerts, profile) and a glass bottom bar on phones.
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { AccountPage } from '../pages/Account.jsx';
+import { Landing, LandingBg, AuthDialog } from './Landing.jsx';
 import { Spinner } from './ui.jsx';
 import { useApp } from '../lib/app-state.jsx';
 import { api } from '../lib/api.js';
@@ -145,6 +145,8 @@ export default function Layout() {
   const [newAlerts, setNewAlerts] = useState(0);
   const [q, setQ] = useState('');
   const loc = useLocation(); const nav = useNavigate();
+  const [auth, setAuth] = useState(null);                        // signed out: 'signup' | 'signin' box open
+  useEffect(() => { if (gated && loc.pathname === '/account') setAuth((a) => a || 'signup'); if (!gated) setAuth(null); }, [gated, loc.pathname]);
   useEffect(() => { window.scrollTo(0, 0); setMenu(false); }, [loc.pathname]);
   useEffect(() => { if (!menu) return; const k = (e) => e.key === 'Escape' && setMenu(false); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [menu]);
   useEffect(() => {
@@ -157,7 +159,7 @@ export default function Layout() {
   const search = (e) => { e.preventDefault(); if (q.trim()) { nav('/?q=' + encodeURIComponent(q.trim())); setQ(''); } };
 
   return (
-    <div className="min-h-dvh overflow-x-clip">
+    <div className={`min-h-dvh overflow-x-clip ${gated ? 'flex flex-col' : ''}`}>
       {hero ? (
         // Phones and upright tablets: the mobile picture (DawaGuard-mobile.jpg, 1:2 portrait) fills the screen, centred,
         // kept to its top so the logo sits under the menu bar. Phones lose only a few % at each side.
@@ -165,13 +167,13 @@ export default function Layout() {
         // filling the rest (computers: the area right of the sidebar). The frame is exactly the screen, so nothing sticks out.
         <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0b3d2e]" aria-hidden="true">
           <div className="absolute inset-y-0 end-0 w-full overflow-hidden lg:w-[calc(100%-15rem)]">
-            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile.png" />
+            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile.jpg" />
               <img src="/images/DawaGuard-BG2.jpg" alt="" decoding="async" onError={useWide} className="absolute inset-0 size-full scale-125 object-cover blur-2xl brightness-90 saturate-125" /></picture>
-            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile.png" />
+            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile.jpg" />
               <img src="/images/DawaGuard-BG2.jpg" alt="" fetchPriority="high" decoding="async" onError={useWide} className="absolute inset-0 size-full object-contain [@media(max-width:1023px)_and_(orientation:portrait)]:object-cover [@media(max-width:1023px)_and_(orientation:portrait)]:object-[50%_0%]" /></picture>
           </div>
         </div>
-      ) : <>
+      ) : gated ? <LandingBg /> : <>
         <div className="page-bg-frame" aria-hidden="true"><div className="page-bg" style={{ backgroundImage: `url(/bg/${bg})` }} /></div>
         <div className="page-veil" aria-hidden="true" />
       </>}
@@ -189,10 +191,10 @@ export default function Layout() {
         </div>
       )}
 
-      <div className={open ? 'lg:ps-60' : ''}>
-        <header className="sticky top-0 z-20 flex items-center gap-1.5 px-3 py-3 min-[400px]:gap-2.5 sm:px-6 lg:px-8 lg:py-4">
+      <div className={open ? 'lg:ps-60' : gated ? 'flex flex-1 flex-col' : ''}>
+        <header className="sticky top-0 z-20 flex shrink-0 items-center gap-1.5 px-3 py-3 min-[400px]:gap-2.5 sm:px-6 lg:px-8 lg:py-4">
           {open && <button className="glass-strong grid size-11 shrink-0 place-items-center !rounded-2xl text-emerald-800 lg:hidden" aria-label={t('menu')} aria-expanded={menu} onClick={() => setMenu(true)}><IconMenu /></button>}
-          <Link to="/" className={`flex min-w-0 shrink-0 items-center gap-2 text-lg font-extrabold text-ink ${open ? 'lg:hidden' : ''}`} aria-label="DawaGuard home"><Logo className="h-9 w-auto" /><span className="hidden sm:inline md:hidden lg:inline">DawaGuard</span></Link>
+          <Link to="/" className={`flex min-w-0 shrink-0 items-center gap-2 text-lg font-extrabold ${gated ? 'text-white' : 'text-ink'} ${open ? 'lg:hidden' : ''}`} aria-label="DawaGuard home"><Logo className="h-9 w-auto" /><span className={gated ? 'hidden sm:inline' : 'hidden sm:inline md:hidden lg:inline'}>DawaGuard</span></Link>
           {open && (
             <form role="search" onSubmit={search} className="glass-strong hidden h-14 min-w-0 max-w-3xl flex-1 items-center gap-3 !rounded-full ps-5 pe-1.5 md:flex">
               <IconSearch className="size-6 shrink-0 text-slate-500" />
@@ -207,16 +209,21 @@ export default function Layout() {
             {open && <NavLink to="/alerts" className="glass-strong relative grid size-11 place-items-center !rounded-full text-slate-800" aria-label={newAlerts ? t('alertsBadge', { n: newAlerts }) : t('tabAlerts')}>
               <IconBell className="size-6" />{newAlerts > 0 && <span className="absolute -end-1 -top-1 grid size-5 place-items-center rounded-full bg-rose-500 text-[11px] font-bold text-white ring-2 ring-white">{newAlerts}</span>}</NavLink>}
             {open && user && <div className="hidden sm:block"><ProfileMenu user={user} /></div>}
+            {gated && <>
+              <button type="button" onClick={() => setAuth('signin')} className="h-11 rounded-full border border-white/40 bg-white/10 px-3 text-sm font-bold text-white backdrop-blur hover:bg-white/20 min-[400px]:px-4">{t('signinTab')}</button>
+              <button type="button" onClick={() => setAuth('signup')} className="btn hidden h-11 !rounded-full !px-5 sm:inline-flex">{t('signupTab')}</button>
+            </>}
           </div>
         </header>
 
-        <main className={`mx-auto w-full px-4 pt-1 sm:px-6 lg:px-8 lg:pb-10 ${open ? 'max-w-[1600px] pb-12' : 'max-w-xl pb-12'}`}>
-          {waiting ? <Spinner label={t('loading')} /> : gated ? <AccountPage gate /> : <Outlet />}
-          <p className={hero ? 'fixed inset-x-0 bottom-3 z-10 mx-auto w-fit max-w-[92%] rounded-2xl bg-slate-950/55 px-3 py-1.5 text-center text-xs font-medium text-white backdrop-blur-sm lg:start-60' : 'mt-10 text-center text-xs text-slate-600'}>{t('disclaimer')}</p>
+        <main className={`mx-auto w-full px-4 pt-1 sm:px-6 lg:px-8 lg:pb-10 ${open ? 'max-w-[1600px] pb-12' : gated ? 'flex max-w-[1400px] flex-1 flex-col !pb-2' : 'max-w-xl pb-12'}`}>
+          {waiting ? <Spinner label={t('loading')} /> : gated ? <Landing onAuth={setAuth} /> : <Outlet />}
+          <p className={hero ? 'fixed inset-x-0 bottom-3 z-10 mx-auto w-fit max-w-[92%] rounded-2xl bg-slate-950/55 px-3 py-1.5 text-center text-xs font-medium text-white backdrop-blur-sm lg:start-60' : gated ? 'mt-2 text-center text-xs text-white/70' : 'mt-10 text-center text-xs text-slate-600'}>{t('disclaimer')}</p>
         </main>
       </div>
 
       <EmergencyDialog open={em} onClose={() => setEm(false)} />
+      {gated && <AuthDialog mode={auth} onClose={() => { setAuth(null); if (loc.pathname === '/account') nav('/', { replace: true }); }} />}
     </div>
   );
 }
