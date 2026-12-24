@@ -22,9 +22,9 @@ await page.route('**/api/ai/scan', async (route) => {
 });
 
 // --- home + search + medicine page
-await page.goto(BASE + '/'); await page.waitForFunction(() => /16,8\d\d/.test(document.querySelector('main')?.textContent || ''));
-ok('home loads with hero and DRAP count', (await page.textContent('h1')).includes('Check any medicine') && /16,8\d\d/.test(await page.textContent('header + main')));
-await page.fill('#q', 'risek'); await page.waitForSelector('text=Products in DawaGuard DRAP data');
+await page.goto(BASE + '/'); await page.waitForSelector('img[src="/images/DawaGuard-BG2.jpg"]');
+ok('home shows only the hero picture between the top bar and the footer', (await page.$$('main section')).length === 1 && !(await page.$('main form')));
+await page.fill('#top-q', 'risek'); await page.press('#top-q', 'Enter'); await page.waitForSelector('text=Products in DawaGuard DRAP data');
 ok('search shows DRAP products, DRAP alert and guide', (await page.textContent('main')).includes('Getz Pharma') && (await page.textContent('main')).includes('059PA5') && (await page.textContent('main')).includes('Risek 40'));
 await page.click('a[href="/medicine/19364"]'); await page.waitForURL('**/medicine/19364'); await page.waitForSelector('table >> text=Rs 991.14');
 ok('medicine page: MRP, substitutes, reference info', (await page.textContent('main')).includes('2 x 7') && (await page.textContent('main')).includes('Omeprazole'));
@@ -163,6 +163,11 @@ await page.fill('#code', '000000'); await page.click('main form button.btn'); aw
 ok('wrong code -> tries left', true);
 await page.fill('#code', codeFor('e2e@gmail.com')); await page.click('main form button.btn'); await page.waitForURL('**/profile'); await page.click('button[aria-label="Edit profile"]'); await page.waitForSelector('#pn');
 ok('right code -> account created and signed in', (await page.textContent('main')).includes('e2e@gmail.com') && (await page.inputValue('#pn')) === 'Nabia');
+await page.hover('button[aria-haspopup="menu"]'); await page.waitForSelector('role=menuitem[name="Log out"]', { state: 'visible' });
+ok('profile menu opens on hover with the name, Profile and Log out', (await page.textContent('[role=menu]')).includes('e2e@gmail.com') && await page.isVisible('role=menuitem[name="Profile"]'));
+await page.waitForTimeout(300); await page.screenshot({ path: '/tmp/e2e-profile-menu.png', clip: { x: 740, y: 0, width: 540, height: 360 } });
+await page.mouse.move(300, 600); await page.waitForSelector('role=menuitem[name="Log out"]', { state: 'hidden' });
+ok('profile menu closes when the mouse leaves', true);
 await page.fill('#pc', 'Lahore'); await page.click('button:has-text("Health info")'); await page.fill('#ha', 'penicillin, sulfa'); await page.click('button:text-is("Save")'); await page.waitForSelector('text=✓ Saved');
 ok('profile header shows name, city and member since', (await page.textContent('main')).includes('Lahore') && (await page.textContent('main')).includes('Member since'));
 await page.click('button:has-text("Saved medicines")'); await page.fill('input[name="name"][aria-label="Medicine name"]', 'Risek 40'); await page.click('button:has-text("Add")'); await page.waitForSelector('text=DRAP alert:');
@@ -175,7 +180,7 @@ ok('scan saved to history; scanned medicine added to my medicines', (await page.
 await page.screenshot({ path: '/tmp/e2e-profile.png', fullPage: true });
 await page.reload(); await page.click('button:has-text("Health info")'); await page.waitForSelector('#ha');
 ok('health details saved (decrypted for the owner)', (await page.inputValue('#ha')) === 'penicillin, sulfa');
-await page.click('text=Log out'); await page.waitForURL(BASE + '/');
+await page.click('main >> text=Log out'); await page.waitForURL(BASE + '/');
 await page.goto(BASE + '/profile'); await page.waitForURL('**/account');
 ok('logged out -> profile needs login', true);
 await page.click('role=tab[name="Sign in"]'); await page.fill('#email', 'e2e@gmail.com'); await page.fill('#password', 'wrong password'); await page.click('main form button.btn');

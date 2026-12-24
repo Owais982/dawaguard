@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useApp } from '../lib/app-state.jsx';
-import { api, errKey } from '../lib/api.js';
+import { apiStream, errKey } from '../lib/api.js';
 import { PageHead } from '../components/ui.jsx';
 import { EmergencyDialog } from '../components/Layout.jsx';
 
@@ -29,11 +29,19 @@ export default function Ask() {
   async function send(text) {
     text = text.trim(); if (!text || busy) return;
     const next = [...msgs, { role: 'user', content: text }]; setMsgs(next); setInput(''); setBusy(true);
+    // the answer streams in: show each piece as it arrives
+    let shown = '', ended = false;
+    const show = (m) => setMsgs([...next, m]);
     try {
-      const out = await api('/ai/chat', { method: 'POST', body: { lang, messages: next.filter((m) => m.role !== 'error').map(({ role, content }) => ({ role, content })) } });
-      if (out.emergency) setEm(true);
-      setMsgs([...next, out.text ? { role: 'assistant', content: out.text, tools: out.toolsUsed } : { role: 'error', content: t(errKey({ code: out.error })) }]);
-    } catch (e) { setMsgs([...next, { role: 'error', content: t(errKey(e)) }]); }
+      await apiStream('/ai/chat', { stream: true, lang, messages: next.filter((m) => m.role !== 'error').map(({ role, content }) => ({ role, content })) }, (ev) => {
+        if (ev.t === 'delta') { shown += ev.text; show({ role: 'assistant', content: shown, live: true }); }
+        else if (ev.t === 'reset') { shown = ''; show({ role: 'assistant', content: '', live: true }); }
+        else if (ev.t === 'done') { ended = true; if (ev.emergency) setEm(true);
+          show(ev.text ? { role: 'assistant', content: ev.text, tools: ev.toolsUsed } : { role: 'error', content: t(errKey({ code: 'ai_failed' })) }); }
+        else if (ev.t === 'error') { ended = true; if (ev.emergency) setEm(true); show({ role: 'error', content: t(errKey({ code: ev.error })) }); }
+      });
+      if (!ended) show({ role: 'error', content: t(errKey({ code: 'network' })) });
+    } catch (e) { show({ role: 'error', content: t(errKey(e)) }); }
     finally { setBusy(false); }
   }
 
@@ -45,15 +53,17 @@ export default function Ask() {
           {!msgs.length && (
             <div className="grid gap-2 sm:grid-cols-2">{EXAMPLES.map((x) => <button key={x} className="rounded-xl border border-line bg-plum-50 p-3 text-start hover:border-rose" onClick={() => send(x)}>{x}</button>)}</div>
           )}
-          {msgs.map((m, i) => (
+          {msgs.filter((m) => !(m.live && !m.content)).map((m, i) => (
             <div key={i} className={m.role === 'user' ? 'flex justify-end' : 'flex'}>
               <div className={`max-w-[85%] rounded-2xl px-4 py-3 ${m.role === 'user' ? 'bg-rose text-white rounded-ee-md' : m.role === 'error' ? 'alert alert-bad' : 'bg-plum-50 rounded-es-md'}`}>
-                {m.role === 'assistant' ? <AiBody text={m.content} /> : m.content}
+                {m.role === 'assistant' ? (m.live ? <p className="whitespace-pre-line">{m.content}<span className="ms-0.5 inline-block h-4 w-1.5 animate-pulse bg-emerald-600 align-middle" aria-hidden="true" /></p> : <AiBody text={m.content} />) : m.content}
                 {m.tools?.length > 0 && <div className="mt-2 text-xs muted">{t('checked')}: {m.tools.join(', ')}</div>}
               </div>
             </div>
           ))}
-          {busy && <div className="flex"><div className="rounded-2xl bg-plum-50 px-4 py-3 muted">{t('thinking')}</div></div>}
+          {busy && !(msgs[msgs.length - 1]?.role === 'assistant' && msgs[msgs.length - 1]?.content) && msgs[msgs.length - 1]?.role !== 'error' && (
+            <div className="flex"><div className="flex items-center gap-2 rounded-2xl bg-plum-50 px-4 py-3 muted" role="status">
+              <span className="flex gap-1" aria-hidden="true">{[0, 1, 2].map((i) => <span key={i} className="size-2 animate-bounce rounded-full bg-emerald-500" style={{ animationDelay: `${i * 150}ms` }} />)}</span>{t('thinking')}</div></div>)}
           <div ref={end} />
         </div>
         <form className="sticky bottom-16 lg:bottom-0 flex gap-2 border-t border-line bg-white p-3 rounded-b-2xl" onSubmit={(e) => { e.preventDefault(); send(input); }}>

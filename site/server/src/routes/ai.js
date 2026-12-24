@@ -65,10 +65,23 @@ export function aiRoutes(D, med, ai, { onScanResult = async () => {} } = {}) {
     while (convo.length && convo[0].role !== 'user') convo.shift();
     if (!convo.length || convo[convo.length - 1].role !== 'user') return res.status(400).json({ error: 'no_question' });
     const last = convo[convo.length - 1].content;
+    const t0 = Date.now(), system = SYSTEM(new Date().toISOString().slice(0, 10));
+    const log = (out, err) => console.log(`[ai] chat ${((Date.now() - t0) / 1000).toFixed(1)}s, ${out?.steps ?? '?'} round(s)${out?.toolsUsed?.length ? ', looked up: ' + out.toolsUsed.join(', ') : ''}${err ? ', failed: ' + (err.code || err.message) : ''}`);
+    // stream: the answer arrives piece by piece as JSON lines {t:'delta'|'reset'|'done'|'error'}
+    if (req.body?.stream === true) {
+      res.status(200).set({ 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', 'X-Accel-Buffering': 'no' });
+      res.flushHeaders?.();
+      const send = (o) => res.write(JSON.stringify(o) + '\n');
+      try {
+        const out = await ai.chat({ system, messages: convo, tools, onText: (text) => send({ t: 'delta', text }), onReset: () => send({ t: 'reset' }) });
+        log(out); send({ t: 'done', text: out.text, toolsUsed: out.toolsUsed, emergency: isEmergency(last) });
+      } catch (e) { log(null, e); send({ t: 'error', error: e?.code || 'ai_failed', emergency: isEmergency(last) }); }
+      return res.end();
+    }
     try {
-      const out = await ai.chat({ system: SYSTEM(new Date().toISOString().slice(0, 10)), messages: convo, tools });
-      res.json({ text: out.text, toolsUsed: out.toolsUsed, emergency: isEmergency(last) });
-    } catch (e) { if (isEmergency(last)) return res.json({ text: '', emergency: true, error: e?.code || 'ai_failed' }); aiFail(res, e); }
+      const out = await ai.chat({ system, messages: convo, tools });
+      log(out); res.json({ text: out.text, toolsUsed: out.toolsUsed, emergency: isEmergency(last) });
+    } catch (e) { log(null, e); if (isEmergency(last)) return res.json({ text: '', emergency: true, error: e?.code || 'ai_failed' }); aiFail(res, e); }
   });
 
   /* general patient information for any medicine name (cached per language) */

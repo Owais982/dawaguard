@@ -16,6 +16,25 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
   return data;
 }
 
+/* POST and read a reply that arrives as JSON lines (the AI chat streams its answer this way) */
+export async function apiStream(path, body, onEvent, { signal } = {}) {
+  let r;
+  try { r = await fetch('/api' + path, { method: 'POST', signal, credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
+  catch (e) { if (e?.name === 'AbortError') throw e; throw new ApiError('network', 0); }
+  if (!r.ok || !r.body) {
+    let data = null; try { data = await r.json(); } catch { /* empty */ }
+    if (r.status === 401 && data?.error === 'login_required') window.dispatchEvent(new Event('dg:signed-out'));
+    throw new ApiError(data?.error || 'server_error', r.status, data);
+  }
+  const reader = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+  const line = (l) => { if (l.trim()) { try { onEvent(JSON.parse(l)); } catch { /* ignore a broken line */ } } };
+  try {
+    for (;;) { const { done, value } = await reader.read(); if (done) break; buf += dec.decode(value, { stream: true });
+      let i; while ((i = buf.indexOf('\n')) >= 0) { line(buf.slice(0, i)); buf = buf.slice(i + 1); } }
+  } catch (e) { if (e?.name === 'AbortError') throw e; throw new ApiError('network', 0); }
+  line(buf);
+}
+
 /* error code -> interface text key */
 export const errKey = (e) => ({ network: 'errNetwork', rate_limited: 'aiBusy', test_mode: 'testMode', accounts_off: 'accountsOff', bad_login: 'badLogin', email_taken: 'emailTaken',
   weak_password: 'weakPassword', bad_email: 'badEmail', bad_password: 'badPassword', timeout: 'aiFail', unavailable: 'aiFail', auth: 'aiFail', bad_output: 'aiFail',

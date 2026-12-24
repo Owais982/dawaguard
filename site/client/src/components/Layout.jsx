@@ -7,7 +7,7 @@ import { Spinner } from './ui.jsx';
 import { useApp } from '../lib/app-state.jsx';
 import { api } from '../lib/api.js';
 import { Logo, PillSpill } from './art.jsx';
-import { IconSearch, IconScan, IconTag, IconUser, IconBook, IconPhone, IconHome, IconStore, IconScale, IconSpark, IconBell, IconMenu, IconDown, IconGlobe, IconPulse, IconX } from './icons.jsx';
+import { IconSearch, IconScan, IconTag, IconUser, IconBook, IconPhone, IconHome, IconStore, IconScale, IconSpark, IconBell, IconMenu, IconDown, IconGlobe, IconPulse, IconX, IconLogout } from './icons.jsx';
 
 // [path, label, icon, also in the phone bottom bar]
 const NAV = [
@@ -46,15 +46,53 @@ export function Avatar({ user, className = 'size-8 text-sm' }) {
 const PAGE_BG = { '': 'home.png', medicine: 'home.png', reference: 'home.png', scan: 'scan.png', prices: 'prices.png', ask: 'ask.png',
   pharmacies: 'pharmacies.png', alerts: 'alerts.png', guides: 'guides.png', account: 'account.png', profile: 'profile.png' };
 
-function LangSelect({ className = '' }) {
+function LangSelect({ className = '', id = 'lang' }) {
   const { t, lang, setLang } = useApp();
   return (
-    <label className={`glass-strong flex h-11 items-center gap-1.5 !rounded-full ps-3 pe-2 text-sm font-semibold text-ink ${className}`}>
-      <IconGlobe className="size-4 text-emerald-700" /><span className="sr-only">{t('language')}</span>
-      <select value={lang} onChange={(e) => setLang(e.target.value)} className="cursor-pointer bg-transparent outline-none">
+    <label className={`glass-strong flex h-11 items-center gap-1.5 !rounded-full ps-2.5 pe-1.5 text-sm sm:ps-3 font-semibold text-ink ${className}`}>
+      <IconGlobe className="hidden size-4 text-emerald-700 sm:block" /><span className="sr-only">{t('language')}</span>
+      <select id={id} value={lang} onChange={(e) => setLang(e.target.value)} className="cursor-pointer bg-transparent outline-none">
         <option value="en">EN</option><option value="ur">اردو</option><option value="rur">Roman</option>
       </select>
     </label>
+  );
+}
+
+/* name + avatar in the top bar: opens a small menu on hover (mouse) or on click / Enter (touch, keyboard) */
+function ProfileMenu({ user }) {
+  const { t, setUser } = useApp(); const nav = useNavigate();
+  const [open, setOpen] = useState(false); const box = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e) => { if (!box.current?.contains(e.target)) setOpen(false); };
+    const esc = (e) => { if (e.key === 'Escape') { setOpen(false); box.current?.querySelector('button')?.focus(); } };
+    document.addEventListener('pointerdown', away); document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  const signOut = async () => { setOpen(false); await api('/auth/logout', { method: 'POST', body: {} }).catch(() => {}); setUser(null); nav('/'); };
+  const name = user.name || user.email.split('@')[0];
+  const item = 'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start text-[15px] font-semibold transition';
+  return (
+    <div ref={box} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button type="button" className="flex items-center gap-2 rounded-full" aria-haspopup="menu" aria-expanded={open} aria-label={`${t('tabProfile')}: ${name}`} onClick={() => setOpen((o) => !o)}>
+        <Avatar user={user} className="size-11 text-lg" />
+        <span className="hidden max-w-32 truncate text-base font-bold text-ink xl:inline">{name}</span>
+        <IconDown className={`hidden size-4 text-ink transition-transform xl:block ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {/* pt-2 bridges the gap so the menu stays open while the mouse moves down to it */}
+      <div className={`absolute end-0 top-full z-40 pt-2 transition duration-150 ${open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'}`}>
+        <div role="menu" aria-label={t('tabProfile')} className="glass-strong w-64 !rounded-2xl p-2">
+          <div className="flex items-center gap-3 border-b border-slate-200/80 px-3 pb-3 pt-2">
+            <Avatar user={user} className="size-10 text-base" />
+            <div className="min-w-0"><p className="truncate font-bold text-ink">{name}</p><p className="truncate text-sm text-slate-600" dir="ltr">{user.email}</p></div>
+          </div>
+          <div className="pt-2">
+            <Link role="menuitem" to="/profile" onClick={() => setOpen(false)} className={`${item} text-ink hover:bg-emerald-50 focus-visible:bg-emerald-50`}><IconUser className="size-5 text-emerald-700" />{t('tabProfile')}</Link>
+            <button role="menuitem" type="button" onClick={signOut} className={`${item} text-rose-700 hover:bg-rose-50 focus-visible:bg-rose-50`}><IconLogout className="size-5" />{t('logout')}</button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -65,7 +103,7 @@ function SideNav({ newAlerts, onNavigate }) {
     ? 'bg-gradient-to-r from-emerald-500/80 to-teal-400/40 text-white shadow-[0_6px_20px_-6px_rgba(16,185,129,.8),inset_0_1px_0_rgba(255,255,255,.35)] ring-1 ring-white/25'
     : 'text-slate-200/90 hover:bg-white/10 hover:text-white'}`;
   return (
-    <div className="side relative flex h-full flex-col overflow-y-auto overflow-x-hidden text-white">
+    <div className="side relative flex h-full flex-col overflow-y-auto overflow-x-hidden text-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <div className="grain pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white/10 to-transparent" />
       <div className="pointer-events-none absolute -start-20 -top-24 size-72 rounded-full bg-emerald-400/20 blur-3xl" />
@@ -88,7 +126,7 @@ function SideNav({ newAlerts, onNavigate }) {
         <IconPulse className="size-10 shrink-0 text-emerald-400 drop-shadow-[0_0_10px_rgba(52,211,153,.6)]" />
         <p className="text-[15px] font-semibold leading-tight">{t('healthPriority')}</p>
       </div>
-      <div className="relative mt-auto -mb-2 -ms-6 w-[115%] pt-4"><PillSpill /></div>
+      <div className="relative mt-auto -mb-2 -ms-6 w-[115%] pt-4 [@media(max-height:960px)]:hidden"><PillSpill /></div>
     </div>
   );
 }
@@ -110,13 +148,24 @@ export default function Layout() {
     api('/alerts').then((a) => { const since = Date.now() - NEW_DAYS * 864e5; setNewAlerts(a.items.filter((x) => Date.parse(x.date) >= since).length); }).catch(() => {});
   }, [open]);
   const bg = gated ? 'account.png' : PAGE_BG[loc.pathname.split('/')[1]] || 'home.png';
+  // Home (not searching): the hero picture fills the screen behind the top bar
+  const hero = open && loc.pathname === '/' && !new URLSearchParams(loc.search).get('q');
   const search = (e) => { e.preventDefault(); if (q.trim()) { nav('/?q=' + encodeURIComponent(q.trim())); setQ(''); } };
   const tab = ({ isActive }) => `flex flex-col items-center gap-0.5 py-1 text-[11px] font-semibold ${isActive ? 'text-emerald-700' : 'text-slate-500'}`;
 
   return (
     <div className="min-h-dvh">
-      <div className="page-bg" aria-hidden="true" style={{ backgroundImage: `url(/bg/${bg})` }} />
-      <div className="page-veil" aria-hidden="true" />
+      {hero ? (
+        // computers: fills the area right of the sidebar, cropped from the right so the picture's text stays whole;
+        // phones: the whole (wide) picture across the screen. Dark green (the picture's own edge colour) fills the rest.
+        <div className="fixed inset-0 -z-10 bg-[#0b3d2e]" aria-hidden="true">
+          <img src="/images/DawaGuard-BG2.jpg" alt="" fetchPriority="high" decoding="async"
+            className="absolute inset-y-0 end-0 h-full w-full object-contain object-center lg:w-[calc(100%-15rem)] lg:object-cover lg:object-left" />
+        </div>
+      ) : <>
+        <div className="page-bg" aria-hidden="true" style={{ backgroundImage: `url(/bg/${bg})` }} />
+        <div className="page-veil" aria-hidden="true" />
+      </>}
 
       {open && <aside className="fixed inset-y-0 start-0 z-30 hidden w-60 overflow-hidden rounded-e-[2.5rem] shadow-[8px_0_40px_-10px_rgba(2,6,23,.6)] lg:block"><SideNav newAlerts={newAlerts} /></aside>}
 
@@ -144,18 +193,17 @@ export default function Layout() {
             </form>
           )}
           <div className="ms-auto flex items-center gap-2">
-            <LangSelect className="hidden sm:flex" />
+            <LangSelect />
             <button onClick={() => setEm(true)} aria-label={t('emergency')} className="flex h-11 items-center gap-1.5 rounded-full bg-gradient-to-b from-rose-500 to-rose-600 px-4 text-sm font-bold text-white shadow-[0_6px_16px_-4px_rgba(225,29,72,.6)]"><IconPhone className="size-4" />1122</button>
-            {open && <NavLink to="/alerts" className="relative grid size-11 place-items-center text-slate-800" aria-label={newAlerts ? t('alertsBadge', { n: newAlerts }) : t('tabAlerts')}>
-              <IconBell className="size-7" />{newAlerts > 0 && <span className="absolute end-0.5 top-0.5 grid size-5 place-items-center rounded-full bg-rose-500 text-[11px] font-bold text-white ring-2 ring-white">{newAlerts}</span>}</NavLink>}
-            {open && user && <NavLink to="/profile" className="flex items-center gap-2" aria-label={t('tabProfile')}><Avatar user={user} className="size-11 text-lg" />
-              <span className="hidden max-w-32 truncate text-base font-bold text-ink xl:inline">{user.name || user.email.split('@')[0]}</span><IconDown className="hidden size-4 text-ink xl:block" /></NavLink>}
+            {open && <NavLink to="/alerts" className="glass-strong relative grid size-11 place-items-center !rounded-full text-slate-800" aria-label={newAlerts ? t('alertsBadge', { n: newAlerts }) : t('tabAlerts')}>
+              <IconBell className="size-6" />{newAlerts > 0 && <span className="absolute -end-1 -top-1 grid size-5 place-items-center rounded-full bg-rose-500 text-[11px] font-bold text-white ring-2 ring-white">{newAlerts}</span>}</NavLink>}
+            {open && user && <ProfileMenu user={user} />}
           </div>
         </header>
 
         <main className={`mx-auto w-full px-4 pt-1 sm:px-6 lg:px-8 lg:pb-10 ${open ? 'max-w-[1600px] pb-28' : 'max-w-xl pb-12'}`}>
-          {waiting ? <Spinner label={t('loading')} /> : gated ? <><LangSelect className="mb-4 w-fit sm:hidden" /><AccountPage gate /></> : <Outlet />}
-          <p className="mt-10 text-center text-xs text-slate-600">{t('disclaimer')}</p>
+          {waiting ? <Spinner label={t('loading')} /> : gated ? <AccountPage gate /> : <Outlet />}
+          <p className={hero ? 'fixed inset-x-0 bottom-24 z-10 px-4 text-center text-xs font-medium text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.8)] lg:bottom-3 lg:start-60' : 'mt-10 text-center text-xs text-slate-600'}>{t('disclaimer')}</p>
         </main>
       </div>
 

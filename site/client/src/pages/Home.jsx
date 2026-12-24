@@ -1,5 +1,6 @@
-// Home (glass dashboard): hero search with "search by" filters, latest DRAP alerts, shortcuts, your last inspection and
-// recent scans. While searching, the hero stays on the left and the results show beside it.
+// Home: the hero picture (client/public/images/DawaGuard-BG2.jpg) fills the screen behind the top bar (drawn in Layout).
+// A search from the top bar (/?q=...) shows its results here.
+// The dashboard below (Hero, Dashboard) is kept, unused, so it can be brought back by rendering <Dashboard /> again.
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useApp } from '../lib/app-state.jsx';
@@ -9,7 +10,7 @@ import { HeroShield, Capsules, Skyline } from '../components/art.jsx';
 import { IconSearch, IconScan, IconTag, IconChat, IconStore, IconScale, IconChevron, IconArrow, IconBell, IconAlert, IconBan, IconCheck,
   IconBarcode, IconCal, IconHourglass, IconBuilding, IconFlask, IconShield, IconClock, IconInfo, IconBookmark } from '../components/icons.jsx';
 
-const BY = [['all', 'byName', 'searchPh'], ['generic', 'byGeneric', 'phGeneric'], ['maker', 'byMaker', 'phMaker'], ['batch', 'byBatch', 'phBatch'], ['reg', 'byReg', 'phReg']];
+const BY = [['all', 'byName', 'phAll'], ['generic', 'byGeneric', 'phGeneric'], ['maker', 'byMaker', 'phMaker'], ['batch', 'byBatch', 'phBatch'], ['reg', 'byReg', 'phReg']];
 // scan verdict -> look and words (same words as the scan page)
 const LOOK = { VERIFIED: 'ok', NO_WARNINGS: 'ok', REGISTERED: 'ok', CAUTION: 'warn', EXPIRED: 'bad', DO_NOT_USE: 'bad' };
 const WORD = { VERIFIED: 'vVERIFIED', NO_WARNINGS: 'vREGISTERED', REGISTERED: 'vREGISTERED', CAUTION: 'vCAUTION', EXPIRED: 'vEXPIRED', DO_NOT_USE: 'vDO_NOT_USE' };
@@ -51,13 +52,14 @@ function CardHead({ title, to, icon: Ic }) {
   );
 }
 
-function Hero({ input, setInput, by, setBy, onSubmit }) {
+function Hero({ input, setInput, by, setBy, onSubmit, meta }) {
   const { t } = useApp();
   const ph = (BY.find((b) => b[0] === by) || BY[0])[2];
   return (
     <section className="px-1">
       <div className="flex justify-center"><HeroShield className="h-44 w-auto sm:h-52" /></div>
-      <h1 className="-mt-2 text-[2.1rem] font-extrabold leading-[1.12] tracking-tight text-ink">{t('heroA')}<br /><span className="text-emerald-700">{t('heroB')}</span></h1>
+      <span className="chip chip-sun -mt-1 mb-3"><IconShield className="size-3.5" /> DRAP data · <span className="num">{meta ? meta.drap.products.toLocaleString() : '…'}</span></span>
+      <h1 className="text-[2.1rem] font-extrabold leading-[1.12] tracking-tight text-ink">{t('heroA')}<br /><span className="text-emerald-700">{t('heroB')}</span></h1>
       <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{t('heroSub2')}</p>
       <form role="search" onSubmit={onSubmit} className="glass-strong mt-5 flex items-center gap-2 !rounded-full p-1.5 ps-4 focus-within:ring-4 focus-within:ring-emerald-100">
         <IconSearch className="size-6 shrink-0 text-slate-600" />
@@ -105,13 +107,13 @@ function LastInspection({ s }) {
     <section className="glass overflow-hidden">
       <div className={`relative overflow-hidden bg-gradient-to-br px-5 pb-6 pt-5 ${BANNER[look]}`}>
         <div className="pointer-events-none absolute -end-10 -top-16 size-48 rounded-full bg-white/10 blur-2xl" />
-        <div className="relative flex items-start gap-3">
+        <div className="relative z-10 flex items-start gap-3 pe-6">
           <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/20 ring-1 ring-white/40">{look === 'bad' ? <IconBan className="size-8" /> : look === 'warn' ? <IconAlert className="size-8" /> : <IconShield className="size-8" />}</span>
           <div className="min-w-0 flex-1"><p className="text-xs font-bold uppercase tracking-wide opacity-90">{t('lastInspection')}</p><p className="text-[22px] font-extrabold leading-tight">{t(WORD[s.verdict] || 'vCAUTION')}</p>
             <p className="flex items-center gap-1 text-sm opacity-90"><IconClock className="size-3.5" />{when}</p></div>
           {s.verdict === 'VERIFIED' && <span className="chip border-white/70 bg-white text-emerald-700 shadow"><IconCheck className="size-3.5" /> {t('authentic')}</span>}
         </div>
-        <Capsules className="pointer-events-none absolute -bottom-3 end-0 h-20 w-auto opacity-90" />
+        <Capsules className="pointer-events-none absolute -bottom-4 end-0 h-16 w-auto opacity-60" />
       </div>
       <div className="p-5">
         <h3 className="text-[26px] font-extrabold tracking-tight text-ink">{s.brand || '—'} {s.strength && <span className="font-bold">{s.strength}</span>}</h3>
@@ -169,7 +171,7 @@ function Dashboard({ hero }) {
   useEffect(() => { api('/alerts').then((a) => setAlerts([...a.items].sort((x, y) => String(y.date).localeCompare(String(x.date))))).catch(() => setAlerts([])); }, []);
   useEffect(() => { if (user) api('/me/scans').then(setScans).catch(() => setScans([])); else setScans([]); }, [user]);
   const quick = [['/scan', 'qScan', 'qScanSub', IconScan, 'from-emerald-300 to-emerald-600'], ['/prices', 'qPrice', 'qPriceSub', IconTag, 'from-teal-300 to-teal-600'],
-    ['/ask', 'qAsk', 'qAskSub', IconChat, 'from-sky-400 to-sky-700'], ['/pharmacies', 'tabPharm', 'mapsSub', IconStore, 'from-emerald-300 to-emerald-600']];
+    ['/ask', 'qAsk', 'qAskSub', IconChat, 'from-sky-400 to-sky-700'], ['/pharmacies', 'tabPharm', 'qPharmSub', IconStore, 'from-emerald-300 to-emerald-600']];
   const skel = <div className="glass space-y-3 p-5" aria-busy="true"><div className="skel h-5 w-40" /><div className="skel h-14" /><div className="skel h-14" /></div>;
   const last = scans?.[0];
   return (
@@ -221,6 +223,8 @@ export default function Home() {
   const [input, setInput] = useState(q);
   const [res, setRes] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [meta, setMeta] = useState(null);
+  useEffect(() => { api('/meta').then(setMeta).catch(() => {}); }, []);
   useEffect(() => { setInput(q); }, [q]);
   useEffect(() => {
     if (q.trim().length < 2) { setRes(null); return; }
@@ -231,12 +235,17 @@ export default function Home() {
   const go = (text, b = by) => setSp(text.trim() ? { q: text.trim(), ...(b !== 'all' ? { by: b } : {}) } : (b !== 'all' ? { by: b } : {}), { replace: true });
   // search as you type, after a short pause
   useEffect(() => { const id = setTimeout(() => { if (input !== q) go(input); }, 300); return () => clearTimeout(id); }, [input]); // eslint-disable-line react-hooks/exhaustive-deps
-  const hero = <Hero input={input} setInput={setInput} by={by} setBy={(b) => go(input, b)} onSubmit={(e) => { e.preventDefault(); go(input); }} />;
+  const hero = <Hero input={input} setInput={setInput} by={by} setBy={(b) => go(input, b)} onSubmit={(e) => { e.preventDefault(); go(input); }} meta={meta} />;
 
-  if (!q) return <Dashboard hero={hero} />;
+  void hero; void Dashboard;   // kept for later (see top of file)
+  if (!q) return (
+    <section aria-label="DawaGuard">
+      <h1 className="sr-only">DawaGuard: {t('heroA')} {t('heroB')}</h1>
+    </section>
+  );
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
-      <div>{hero}</div>
+    <div className="mx-auto grid max-w-5xl content-start gap-5">
+      <h1 className="text-2xl font-extrabold text-ink">{t('tabSearch')}: <span className="text-emerald-700">{q}</span></h1>
       <div className="grid content-start gap-5" aria-live="polite" aria-busy={busy}>
         {busy && !res && <div className="glass space-y-3 p-6"><div className="skel h-5 w-48" /><div className="skel h-16" /><div className="skel h-16" /><div className="skel h-16" /></div>}
         {res && <Results res={res} />}

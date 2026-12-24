@@ -56,3 +56,28 @@ test('HTTP errors become clear codes', async () => {
     await assert.rejects(ai.json({ prompt: 'x' }), (e) => e.code === code);
   }
 });
+
+test('Gemini streaming: lookups requested together run at once, signatures go back unchanged, answer arrives in pieces', async () => {
+  const sse = (events) => { const text = events.map((e) => `data: ${JSON.stringify(e)}\r\n\r\n`).join('');
+    // split mid-line to prove partial chunks are joined correctly
+    const bytes = new TextEncoder().encode(text); const cut = Math.floor(bytes.length / 2);
+    return new ReadableStream({ start(c) { c.enqueue(bytes.slice(0, cut)); c.enqueue(bytes.slice(cut)); c.close(); } }); };
+  const steps = [
+    [{ candidates: [{ content: { parts: [{ functionCall: { name: 'check_recall', args: { query: 'Risek' } }, thoughtSignature: 'SIG-A' }, { functionCall: { name: 'get_prices', args: { query: 'Risek' } } }] } }] }],
+    [{ candidates: [{ content: { parts: [{ text: 'Risek is ' }] } }] }, { candidates: [{ content: { parts: [{ text: 'a real medicine.' }] } }] }],
+  ];
+  const calls = [];
+  const f = async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return { ok: true, status: 200, body: sse(steps.shift()) }; };
+  const ai = createAi({ AI_PROVIDER: 'gemini', GEMINI_API_KEY: 'g-test' }, f);
+  const pieces = []; let resets = 0;
+  const out = await ai.chat({ system: 'S', messages: [{ role: 'user', content: 'Risek?' }], tools, onText: (x) => pieces.push(x), onReset: () => resets++ });
+  assert.equal(out.text, 'Risek is a real medicine.'); assert.deepEqual(pieces, ['Risek is ', 'a real medicine.']); assert.equal(resets, 0);
+  assert.equal(out.steps, 2); assert.deepEqual(out.toolsUsed.sort(), ['check_recall', 'get_prices']);
+  assert.match(calls[0].url, /:streamGenerateContent\?alt=sse$/);
+  const back = calls[1].body.contents;
+  assert.equal(back[1].parts[0].thoughtSignature, 'SIG-A', 'signature returned exactly where it came');
+  assert.equal(back[2].parts.length, 2, 'both lookups answered in one turn');
+  // HTTP errors map the same way as without streaming
+  const busy = createAi({ AI_PROVIDER: 'gemini', GEMINI_API_KEY: 'g-test' }, async () => ({ ok: false, status: 429, text: async () => '' }));
+  await assert.rejects(busy.chat({ system: 'S', messages: [{ role: 'user', content: 'x' }], tools, onText: () => {} }), (e) => e.code === 'rate_limited');
+});

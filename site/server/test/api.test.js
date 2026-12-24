@@ -33,6 +33,14 @@ test('search by: brand, generic, manufacturer, batch number on DRAP alerts, DRAP
   assert.equal((await by('panadol', 'nonsense')).by, 'all', 'unknown filter falls back to all');
 });
 
+test('chat can stream its answer as JSON lines', async () => {
+  const r = await fetch(A.base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ stream: true, messages: [{ role: 'user', content: 'Panadol fever' }] }) });
+  assert.match(r.headers.get('content-type'), /ndjson/);
+  const lines = (await r.text()).trim().split('\n').map((l) => JSON.parse(l));
+  const done = lines.find((l) => l.t === 'done'); assert.ok(done && done.text.includes('Test mode'));
+  assert.equal((await A.call('POST', '/api/ai/chat', { messages: [{ role: 'user', content: 'Panadol' }] })).status, 200, 'plain JSON still works');
+});
+
 test('scan endpoints with the test-mode AI', async () => {
   let r = (await A.call('POST', '/api/ai/scan', { images: [photo({ brand: 'Ponstan', strength: '250mg', dosage_form: 'Capsule', expiry: '06/2028' })] })).data;
   assert.equal(r.status, 'result'); assert.equal(r.verdict, 'VERIFIED'); assert.equal(r.guide.title.startsWith('Ponstan'), true);
