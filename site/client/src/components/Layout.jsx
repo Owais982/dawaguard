@@ -165,9 +165,9 @@ export default function Layout() {
         // filling the rest (computers: the area right of the sidebar). The frame is exactly the screen, so nothing sticks out.
         <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0b3d2e]" aria-hidden="true">
           <div className="absolute inset-y-0 end-0 w-full overflow-hidden lg:w-[calc(100%-15rem)]">
-            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile-hero.jpg" />
+            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile.png" />
               <img src="/images/DawaGuard-BG2.jpg" alt="" decoding="async" onError={useWide} className="absolute inset-0 size-full scale-125 object-cover blur-2xl brightness-90 saturate-125" /></picture>
-            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile-hero.jpg" />
+            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile.png" />
               <img src="/images/DawaGuard-BG2.jpg" alt="" fetchPriority="high" decoding="async" onError={useWide} className="absolute inset-0 size-full object-contain [@media(max-width:1023px)_and_(orientation:portrait)]:object-cover [@media(max-width:1023px)_and_(orientation:portrait)]:object-[50%_0%]" /></picture>
           </div>
         </div>
