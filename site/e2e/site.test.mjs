@@ -206,7 +206,10 @@ await page.goto(BASE + '/alerts'); await page.fill('#af', 'augmentin'); ok('aler
 const m = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 const mp = await m.newPage(); mp.on('pageerror', (e) => errors.push(e.message));
 await mp.goto(BASE + '/'); await mp.waitForTimeout(400);
-ok('phone: bottom navigation, no sideways scroll', await mp.isVisible('nav[aria-label="Main"] >> nth=1') && await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+ok('phone: no sideways scroll, no bottom bar', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && !(await mp.isVisible('nav[aria-label="Main"]')));
+await mp.click('button[aria-label="Menu"]'); await mp.waitForSelector('[role=dialog] nav[aria-label="Main"] >> text=Scan');
+ok('phone: the menu button opens the side menu with every page', (await mp.textContent('[role=dialog] nav')).includes('Profile'));
+await mp.keyboard.press('Escape'); await mp.waitForTimeout(200);
 await mp.screenshot({ path: '/tmp/e2e-phone.png' });
 await mp.selectOption('#lang', 'ur'); await mp.waitForTimeout(300); await mp.screenshot({ path: '/tmp/e2e-phone-ur.png' });
 

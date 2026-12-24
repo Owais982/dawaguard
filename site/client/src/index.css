@@ -37,6 +37,8 @@
 
 html { -webkit-text-size-adjust: 100%; }
 body { @apply bg-slate-100 text-ink font-sans antialiased; }
+/* phones: the page never moves sideways */
+html, body { overflow-x: clip; }
 [dir="rtl"] body, [lang="ur"] body { font-family: var(--font-urdu); line-height: 2.1; }
 [lang="ur"] input, [lang="ur"] textarea, [lang="ur"] select { font-family: var(--font-urdu); }
 /* Nastaliq needs tall lines: never squeeze Urdu headings */
@@ -68,7 +70,9 @@ body { @apply bg-slate-100 text-ink font-sans antialiased; }
   .muted { @apply text-muted; }
   .skel { @apply animate-pulse rounded-lg bg-slate-200/80; }
   /* page picture: blurred behind everything with a light veil, so the glass cards have something to frost */
-  .page-bg { @apply fixed -inset-8 -z-10 bg-cover bg-center bg-no-repeat; filter: blur(16px) saturate(1.1); }
+  /* the blurred layer reaches 2rem past each edge (soft edges); its frame (.page-bg-frame) is exactly the screen, so nothing sticks out */
+  .page-bg-frame { @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden; }
+  .page-bg { @apply absolute -inset-8 bg-cover bg-center bg-no-repeat; filter: blur(16px) saturate(1.1); }
   .page-veil { @apply fixed inset-0 -z-10; background: linear-gradient(120deg, rgb(248 250 252 / .88), rgb(236 253 245 / .72) 45%, rgb(241 245 249 / .86)); }
   /* graphite sidebar with a fine grain */
   .side { background: linear-gradient(165deg, var(--color-side-1) 0%, var(--color-side-2) 45%, var(--color-side-3) 100%); }

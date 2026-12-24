@@ -14,7 +14,10 @@ const NAV = [
   ['/', 'tabHome', IconHome, true], ['/scan', 'tabScan', IconScan, true], ['/pharmacies', 'tabPharm', IconStore, false], ['/guides', 'tabGuides', IconBook, false],
   ['/prices', 'qPrice', IconScale, true], ['/ask', 'tabAsk', IconSpark, true], ['/alerts', 'tabAlerts', IconBell, false], ['/profile', 'tabProfile', IconUser, false],
 ];
-const NEW_DAYS = 14;   // alerts this recent count as new (red badge)
+const NEW_DAYS = 14;
+const TALL = '(max-width: 1023px) and (orientation: portrait)';   // screens that get the tall home picture
+// if the tall picture is missing, drop it so the browser falls back to the wide one (never a broken-picture icon)
+const useWide = (e) => { const pic = e.currentTarget.parentElement; if (pic?.querySelector('source')) pic.querySelectorAll('source').forEach((x) => x.remove()); };   // alerts this recent count as new (red badge)
 
 export function EmergencyDialog({ open, onClose }) {
   const { t } = useApp(); const ref = useRef(null);
@@ -49,11 +52,12 @@ const PAGE_BG = { '': 'home.png', medicine: 'home.png', reference: 'home.png', s
 function LangSelect({ className = '', id = 'lang' }) {
   const { t, lang, setLang } = useApp();
   return (
-    <label className={`glass-strong flex h-11 items-center gap-1.5 !rounded-full ps-2.5 pe-1.5 text-sm sm:ps-3 font-semibold text-ink ${className}`}>
+    <label className={`glass-strong relative flex h-11 shrink-0 items-center gap-1.5 !rounded-full ps-3 pe-2 text-sm font-semibold text-ink ${className}`}>
       <IconGlobe className="hidden size-4 text-emerald-700 sm:block" /><span className="sr-only">{t('language')}</span>
-      <select id={id} value={lang} onChange={(e) => setLang(e.target.value)} className="cursor-pointer bg-transparent outline-none">
+      <select id={id} value={lang} onChange={(e) => setLang(e.target.value)} className="w-14 cursor-pointer appearance-none bg-transparent pe-4 outline-none">
         <option value="en">EN</option><option value="ur">اردو</option><option value="rur">Roman</option>
       </select>
+      <IconDown className="pointer-events-none absolute end-2.5 size-4 text-slate-500" />
     </label>
   );
 }
@@ -151,19 +155,24 @@ export default function Layout() {
   // Home (not searching): the hero picture fills the screen behind the top bar
   const hero = open && loc.pathname === '/' && !new URLSearchParams(loc.search).get('q');
   const search = (e) => { e.preventDefault(); if (q.trim()) { nav('/?q=' + encodeURIComponent(q.trim())); setQ(''); } };
-  const tab = ({ isActive }) => `flex flex-col items-center gap-0.5 py-1 text-[11px] font-semibold ${isActive ? 'text-emerald-700' : 'text-slate-500'}`;
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh overflow-x-clip">
       {hero ? (
-        // computers: fills the area right of the sidebar, cropped from the right so the picture's text stays whole;
-        // phones: the whole (wide) picture across the screen. Dark green (the picture's own edge colour) fills the rest.
-        <div className="fixed inset-0 -z-10 bg-[#0b3d2e]" aria-hidden="true">
-          <img src="/images/DawaGuard-BG2.jpg" alt="" fetchPriority="high" decoding="async"
-            className="absolute inset-y-0 end-0 h-full w-full object-contain object-center lg:w-[calc(100%-15rem)] lg:object-cover lg:object-left" />
+        // Phones and upright tablets: the mobile picture (DawaGuard-mobile.jpg, 1:2 portrait) fills the screen, centred,
+        // kept to its top so the logo sits under the menu bar. Phones lose only a few % at each side.
+        // Everything else: the wide picture (DawaGuard-BG2.jpg) whole, as large as the screen allows, with a blurred copy
+        // filling the rest (computers: the area right of the sidebar). The frame is exactly the screen, so nothing sticks out.
+        <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0b3d2e]" aria-hidden="true">
+          <div className="absolute inset-y-0 end-0 w-full overflow-hidden lg:w-[calc(100%-15rem)]">
+            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile-hero.jpg" />
+              <img src="/images/DawaGuard-BG2.jpg" alt="" decoding="async" onError={useWide} className="absolute inset-0 size-full scale-125 object-cover blur-2xl brightness-90 saturate-125" /></picture>
+            <picture><source media={TALL} srcSet="/images/DawaGuard-mobile-hero.jpg" />
+              <img src="/images/DawaGuard-BG2.jpg" alt="" fetchPriority="high" decoding="async" onError={useWide} className="absolute inset-0 size-full object-contain [@media(max-width:1023px)_and_(orientation:portrait)]:object-cover [@media(max-width:1023px)_and_(orientation:portrait)]:object-[50%_0%]" /></picture>
+          </div>
         </div>
       ) : <>
-        <div className="page-bg" aria-hidden="true" style={{ backgroundImage: `url(/bg/${bg})` }} />
+        <div className="page-bg-frame" aria-hidden="true"><div className="page-bg" style={{ backgroundImage: `url(/bg/${bg})` }} /></div>
         <div className="page-veil" aria-hidden="true" />
       </>}
 
@@ -183,7 +192,7 @@ export default function Layout() {
       <div className={open ? 'lg:ps-60' : ''}>
         <header className="sticky top-0 z-20 flex items-center gap-1.5 px-3 py-3 min-[400px]:gap-2.5 sm:px-6 lg:px-8 lg:py-4">
           {open && <button className="glass-strong grid size-11 shrink-0 place-items-center !rounded-2xl text-emerald-800 lg:hidden" aria-label={t('menu')} aria-expanded={menu} onClick={() => setMenu(true)}><IconMenu /></button>}
-          <Link to="/" className={`flex items-center gap-2 text-lg font-extrabold text-ink ${open ? 'lg:hidden' : ''}`} aria-label="DawaGuard home"><Logo className="h-9 w-auto" /><span className="hidden min-[400px]:inline md:hidden lg:inline">DawaGuard</span></Link>
+          <Link to="/" className={`flex min-w-0 shrink-0 items-center gap-2 text-lg font-extrabold text-ink ${open ? 'lg:hidden' : ''}`} aria-label="DawaGuard home"><Logo className="h-9 w-auto" /><span className="hidden sm:inline md:hidden lg:inline">DawaGuard</span></Link>
           {open && (
             <form role="search" onSubmit={search} className="glass-strong hidden h-14 min-w-0 max-w-3xl flex-1 items-center gap-3 !rounded-full ps-5 pe-1.5 md:flex">
               <IconSearch className="size-6 shrink-0 text-slate-500" />
@@ -201,16 +210,12 @@ export default function Layout() {
           </div>
         </header>
 
-        <main className={`mx-auto w-full px-4 pt-1 sm:px-6 lg:px-8 lg:pb-10 ${open ? 'max-w-[1600px] pb-28' : 'max-w-xl pb-12'}`}>
+        <main className={`mx-auto w-full px-4 pt-1 sm:px-6 lg:px-8 lg:pb-10 ${open ? 'max-w-[1600px] pb-12' : 'max-w-xl pb-12'}`}>
           {waiting ? <Spinner label={t('loading')} /> : gated ? <AccountPage gate /> : <Outlet />}
-          <p className={hero ? 'fixed inset-x-0 bottom-24 z-10 px-4 text-center text-xs font-medium text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.8)] lg:bottom-3 lg:start-60' : 'mt-10 text-center text-xs text-slate-600'}>{t('disclaimer')}</p>
+          <p className={hero ? 'fixed inset-x-0 bottom-3 z-10 mx-auto w-fit max-w-[92%] rounded-2xl bg-slate-950/55 px-3 py-1.5 text-center text-xs font-medium text-white backdrop-blur-sm lg:start-60' : 'mt-10 text-center text-xs text-slate-600'}>{t('disclaimer')}</p>
         </main>
       </div>
 
-      {open && <nav className="glass-strong fixed inset-x-3 bottom-3 z-30 mx-auto grid max-w-md grid-cols-5 px-2 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden" aria-label="Main">
-        {NAV.filter((n) => n[3]).map(([to, k, Ic]) => <NavLink key={to} to={to} end={to === '/'} className={tab}><Ic className="size-6" /><span className="truncate">{t(k === 'qPrice' ? 'tabPrice' : k)}</span></NavLink>)}
-        <NavLink to="/profile" className={tab}>{user ? <Avatar user={user} className="size-6 text-xs !ring-0" /> : <IconUser className="size-6" />}{t('tabProfile')}</NavLink>
-      </nav>}
       <EmergencyDialog open={em} onClose={() => setEm(false)} />
     </div>
   );
