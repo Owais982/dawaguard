@@ -36,8 +36,8 @@ export function GuidesPage() {
       {v?.recorded_packs?.length > 0 && (
         <div className="card mt-6"><h2 className="h2">{t('recordedPacks')}</h2>
           <ul className="divide-y divide-line">{v.recorded_packs.map((p) => (
-            <li key={p.batch} className="flex flex-wrap items-center gap-x-4 py-2"><b className="flex-1">{p.name}</b>
-              {p.price_on_pack_pkr && p.price_on_pack_pkr !== 'not known' && <span className="num">Rs {p.price_on_pack_pkr}</span>}<span className="text-sm muted">{t('batch')} <b className="num">{p.batch}</b></span></li>))}</ul></div>
+            <li key={p.name + '|' + p.batch} className="flex flex-wrap items-center gap-x-4 py-2"><b className="flex-1">{p.name}</b>
+              {p.price_on_pack_pkr && p.price_on_pack_pkr !== 'not known' && <span className="num">Rs {p.price_on_pack_pkr}</span>}{p.batch && <span className="text-sm muted">{t('batch')} <b className="num">{p.batch}</b></span>}</li>))}</ul></div>
       )}
     </>
   );

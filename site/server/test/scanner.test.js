@@ -140,3 +140,13 @@ test('genuine Brexin with the batch not in the photo: check the batch, not "do n
   // a medicine nobody can identify still gets the warnings
   assert.equal(scan({ brand: 'Zyxorin', strength: '5mg', dosage_form: 'Tablets', retail_price_printed: true }).verdict, 'CAUTION');
 });
+
+test('packs bought from a verified pharmacy (2026-12-26) show as verified', () => {
+  for (const r of [{ brand: 'Ebak', strength: '10mg', dosage_form: 'Tablets' }, { brand: 'Kestine', strength: '10mg', dosage_form: 'Film-coated tablets' },
+    { brand: 'Nogerd', strength: '50mg', batch_no: '4498', mfg_date: '08/2025', expiry: '07/2030' }, { brand: 'Myteka', strength: '10mg', batch_no: '160872', expiry: '10/2028' },
+    { brand: 'Cosome', dosage_form: 'Syrup', batch_no: '44940', expiry: '10/2028' }, { brand: 'Surbex Z', batch_no: '872470XV', expiry: '06/2027' },
+    { brand: 'D-Save', generic_salt: 'Cholecalciferol', strength: '5mg/ml', dosage_form: 'Injection' }]) {
+    const o = scan({ retail_price_printed: true, ...r }); assert.equal(o.verdict, 'VERIFIED', r.brand + ': ' + texts(o));
+  }
+  assert.notEqual(scan({ brand: 'Ebak', strength: '20mg', dosage_form: 'Tablets' }).verdict, 'VERIFIED', 'another strength is not the recorded pack');
+});

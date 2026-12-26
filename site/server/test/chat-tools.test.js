@@ -16,7 +16,7 @@ test('verified_medicine', async () => {
   assert.ok(!(await T('verified_medicine', { query: 'Panadol' })).on_verified_list);
   r = await T('verified_medicine', { query: 'Risek 40' }); assert.ok(r.on_verified_list && r.drap_alerts.some((a) => a.batch === '059PA5'));
   r = await T('verified_medicine', { query: 'Augmentin 625' }); assert.ok(r.recorded_packs.some((k) => k.batch === '792P') && r.drap_alerts.some((a) => a.batch === 'YT9D'));
-  r = await T('verified_medicine', {}); assert.equal(r.guides.length, 16); assert.equal(r.recorded_packs.length, 12);
+  r = await T('verified_medicine', {}); assert.equal(r.guides.length, 16); assert.equal(r.recorded_packs.length, 19);
   r = await T('verified_medicine', { query: 'nuberol forte' }); assert.match(r.rule, /Mention batch numbers only if the user asked/);
 });
 

@@ -75,7 +75,7 @@ export default function ScanResult({ r, onUpdate, onAgain }) {
         <h2 className="h2">{!R.batch_no && r.verified ? t('batchWord') : t('mdTitle')}</h2>
         {!R.batch_no && r.verified ? (
           <div className="alert alert-ok"><b>✓ {t('vfTitle')}</b><p>{t('vfText', { name: r.verified.name })}</p>
-            {r.verified.pack && <p className="mt-1">{t('kbRecorded')}: {r.verified.pack.name}{r.verified.pack.price && r.verified.pack.price !== 'not known' ? ` · Rs ${r.verified.pack.price}` : ''} · {t('batch')} <b className="num">{r.verified.pack.batch}</b></p>}</div>
+            {r.verified.pack && <p className="mt-1">{t('kbRecorded')}: {r.verified.pack.name}{r.verified.pack.price && r.verified.pack.price !== 'not known' ? ` · Rs ${r.verified.pack.price}` : ''}{r.verified.pack.batch && <> · {t('batch')} <b className="num">{r.verified.pack.batch}</b></>}</p>}</div>
         ) : R.batch_no ? (
           <>
             <p>{t('mdText')}</p>
