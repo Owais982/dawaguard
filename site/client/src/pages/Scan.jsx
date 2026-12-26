@@ -96,6 +96,7 @@ export default function Scan() {
                 {batchErr && <p className="mt-2 text-sm font-semibold text-bad" role="alert">⚠ {t(batchErr)}</p>}
               </form>
               <p className="mt-4 text-sm"><b>{t('addBack')}:</b> {t('addBackHint')}</p>
+              <p className="mt-1 text-sm">{t('scanMoreSides')}</p>
               {mode === 'upload' && <button className="btn-ghost mt-2" onClick={() => fileRef.current?.click()}><IconUpload className="size-4" />{t('addPhotos')}</button>}
             </div>
           )}
@@ -109,7 +110,7 @@ export default function Scan() {
           )}
           {stage === 'idle' && (
             <div className="card bg-sun-50 border-sun"><h2 className="h2">{t('liveTitle')}</h2>
-              <ol className="list-decimal ps-5 space-y-1 text-sm"><li>{t('liveStart')}</li><li>{t('liveHint')}</li><li>{t('addBackHint')}</li></ol></div>
+              <ol className="list-decimal ps-5 space-y-1 text-sm"><li>{t('liveStart')}</li><li>{t('liveHint')}</li><li>{t('addBackHint')}</li><li>{t('scanMoreSides')}</li></ol></div>
           )}
         </div>
       </div>

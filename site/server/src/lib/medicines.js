@@ -1,6 +1,6 @@
 // All medicine logic, ported from the DawaGuard artifact so the website behaves the same way.
 // createMed(D) binds the functions to the loaded data (see data.js).
-import { lc, squash, normSalt, arr, rs, fieldMatch, strengthMatch, nearName, sameCompany, formKind, parseExpiry, packUnits } from './text.js';
+import { lc, squash, normSalt, arr, rs, fieldMatch, strengthMatch, nearName, sameCompany, formKind, parseExpiry, packUnits, cleanBatch } from './text.js';
 
 const COND_WORDS = [
   [/low\s*(bp|blood\s*pressure)|\bhypotension|bp\s*low|kam\s*bp|لو\s*بلڈ/i, ['low blood pressure', 'hypotension']],
@@ -160,10 +160,23 @@ export function createMed(D) {
   }
 
   /* ---- scanner: does the photo name a medicine DawaGuard knows? enough detail to check? */
+  // the name as printed often carries the strength or form ("Panadol 500mg Tablets"): match without them too
+  const brandKeys = (b) => { const full = squash(b); const bare = squash(String(b || '').replace(/\b(film[- ]?coated|tablets?|caplets?|capsules?|tabs?|caps?)\b/gi, ' ').replace(/\s\d[\d.,/+\s]*(mg|mcg|g|ml|iu|%)?.*$/i, ''));
+    return [...new Set([full, bare].filter((k) => k.length >= 3))]; };
+  const sameName = (x, keys) => keys.includes(squash(x.brand)) || keys.includes(squash(x.base));
+  const refByBrand = (b) => { const keys = brandKeys(b); return keys.length ? D.ref.find((x) => x.b.some((n) => keys.includes(squash(n)))) || null : null; };
+  // the genuine reference pack for what the photo shows (same name; same strength and form when both are known)
+  function refPackFor(read) {
+    if (!read?.brand || !D.refPacks?.length) return null;
+    const keys = brandKeys(read.brand);
+    return D.refPacks.find((p) => keys.includes(squash(p.brand))
+      && (!read.strength || !p.strength || strengthMatch(read.strength, p.strength) !== false)
+      && (!read.dosage_form || !p.form || !formKind(read.dosage_form) || !formKind(p.form) || formKind(read.dosage_form) === formKind(p.form))) || null;
+  }
   function identified(read) {
     if (read.is_loose === true || !read.brand) return false;
-    const b = squash(read.brand);
-    return !!verifiedGuide(read) || packsForProduct(read).length > 0 || D.medicines.some((x) => squash(x.brand) === b || squash(x.base) === b);
+    const keys = brandKeys(read.brand);
+    return !!verifiedGuide(read) || packsForProduct(read).length > 0 || D.medicines.some((x) => sameName(x, keys)) || !!refByBrand(read.brand);
   }
   function isStrong(read) {
     const n = ['brand', 'generic_salt', 'strength', 'dosage_form', 'manufacturer', 'reg_no', 'expiry'].filter((k) => read[k]).length;
@@ -182,14 +195,25 @@ export function createMed(D) {
     } else {
       regStatus = 'no_number';
       add('warn', 'No registration number could be read on the pack. Every medicine registered in Pakistan must print one; check the box again.');
-      const rb = squash(read.brand), rs_ = squash(read.strength);
-      let byName = rb ? D.medicines.filter((x) => squash(x.brand) === rb || squash(x.base) === rb) : [];
-      if (!byName.length && rb.length >= 6) byName = D.medicines.filter((x) => nearName(x.brand, read.brand) && Math.abs(squash(x.brand).length - rb.length) <= 1);
-      const sameForm = (x) => !read.dosage_form || !x.dosage_form || fieldMatch(read.dosage_form, x.dosage_form) !== false;
+    }
+    if (!m) {
+      const keys = read.brand ? brandKeys(read.brand) : [], rb = keys[keys.length - 1] || '', rs_ = squash(read.strength);
+      let byName = keys.length ? D.medicines.filter((x) => sameName(x, keys)) : [];
+      // one letter off (Augmentine / Augmentin), but the rest of the name must agree: "Panadol Advance" is not "Panadol CF"
+      const rest = (v) => squash(String(v).replace(/^\W*[a-z]+/i, ''));
+      if (!byName.length && rb.length >= 6) byName = D.medicines.filter((x) => nearName(x.brand, read.brand) && Math.abs(squash(x.brand).length - rb.length) <= 1 && rest(x.brand) === rest(read.brand));
+      // "Caplets" and "Film-coated tablets" are tablets
+      const sameForm = (x) => { if (!read.dosage_form || !x.dosage_form) return true; const a = formKind(read.dosage_form), b = formKind(x.dosage_form); return a && b ? a === b : fieldMatch(read.dosage_form, x.dosage_form) !== false; };
       let ex = byName.filter((x) => (!rs_ || strengthMatch(read.strength, x.strength) || squash(x.brand).includes(rs_)) && sameForm(x));
       if (ex.length > 1 && rs_) { const st = ex.filter((x) => strengthMatch(read.strength, x.strength)); if (st.length) ex = st; }
-      if (ex.length === 1) { m = ex[0]; add('info', `The name matches ${nameStr(m)} by ${m.manufacturer ?? ''} in DawaGuard's DRAP list.`); }
+      if (ex.length === 1) { m = ex[0];
+        // found by its name: a missing registration number in the photo is usually just the angle, not a warning sign
+        const rn = !reg && checks.find((c) => c.level === 'warn' && c.text.startsWith('No registration number could be read'));
+        if (rn) { rn.level = 'info'; rn.text = `No registration number in the photo. The genuine pack prints DRAP Reg. No. ${m.reg_no}: check that it is on the box.`; regStatus = 'name_match'; }
+        add('info', `The name matches ${nameStr(m)} by ${m.manufacturer ?? ''} in DawaGuard's DRAP list${reg ? ` (DRAP Reg. No. ${m.reg_no}). Compare that number with the one on the pack` : ''}.`); }
       else if (ex.length > 1) add('info', `The name matches ${ex.length} products in DawaGuard's DRAP list (${ex.slice(0, 3).map((x) => x.brand).join(', ')}${ex.length > 3 ? '…' : ''}). Check the strength on the pack.`);
+      else if (read.brand) { const r = refByBrand(read.brand);
+        if (r) add('info', `${read.brand} (${r.n}) is in DawaGuard's medicine information, but not yet in its DRAP list, so its registration can't be confirmed here. Check it on DRAP's Mehfooz Dawa app.`); }
     }
     if (m && regStatus === 'registered') {
       for (const [f, label, lvl] of [['brand', 'Brand', 'fail'], ['generic_salt', 'Active ingredient', 'fail'], ['strength', 'Strength', 'warn'], ['dosage_form', 'Dosage form', 'warn'], ['manufacturer', 'Manufacturer', 'warn']]) {
@@ -203,7 +227,8 @@ export function createMed(D) {
     if (batch && !read.brand && !m) for (const a of D.alerts.filter((a) => a.batch && squash(a.batch) === squash(batch))) add('fail', `DRAP alert (${a.date}): batch ${a.batch} belongs to ${a.type.toLowerCase()} ${a.brand}. Do not use this pack; report it to DRAP.`);
     add('info', batch ? `No recall on record for batch ${batch} (this does not verify the batch).` : 'Batch number not readable, so batch recalls could not be checked.');
     const exp = parseExpiry(read.expiry);
-    if (!read.expiry) add('warn', 'Expiry date not readable. Check it on the pack before use.');
+    // a medicine DawaGuard has identified: an expiry just not in the photo is a reminder, not a warning sign
+    if (!read.expiry) add(m ? 'info' : 'warn', m ? 'Expiry date not in the photo. Check it on the pack before use, or type it below.' : 'Expiry date not readable. Check it on the pack before use.');
     else if (!exp) add('warn', `Could not understand the expiry "${read.expiry}". Check it on the pack.`);
     else { const days = Math.floor((exp - now) / 864e5); const d = exp.toISOString().slice(0, 7);
       if (days < 0) add('fail', `Expired (${d}). Do not use.`, 'expired'); else if (days < 90) add('warn', `Expires soon (${d}).`); else add('pass', `Not expired (expiry ${d}).`); }
@@ -238,10 +263,52 @@ export function createMed(D) {
     else if (batch && !batchHit && !batchAl.length) add('info', `Batch ${batch} is not on any DRAP fake or recall alert, but it has not been verified.`);
     if (read.is_loose === true) add('warn', 'These look like loose tablets without the original strip or box. Loose tablets cannot be identified safely from a photo; ask for the original pack.');
     else if (read.retail_price_printed === false) add('warn', 'No retail price could be found on the pack. Medicines sold in Pakistan normally print the retail price.');
-    for (const e of arr(read.spelling_errors)) add('warn', `Possible spelling or printing mistake: ${e}`);
-    for (const c of arr(read.physical_concerns)) add('warn', `Pack appearance: ${c}`);
+    for (const e of arr(read.spelling_errors)) add('warn', `Spelling or grammar mistake on the pack: ${e}. Genuine packs are carefully proofread; this is a common sign of a fake.`);
+    for (const c of arr(read.physical_concerns)) add('warn', `Packaging or print quality: ${c}`);
+    for (const c of arr(read.expiry_concerns)) add('warn', `The expiry or batch may have been changed: ${c}. Do not use it until a pharmacist has checked it.`);
+    for (const c of arr(read.seal_concerns)) add('warn', `Seal or blister: ${c}. Do not use a pack that may have been opened or tampered with.`);
+    for (const c of arr(read.registration_concerns)) add('warn', `Registration details: ${c}.`);
+    for (const c of arr(read.parts_disagree)) add('warn', `The parts of the pack don't agree: ${c}.`);
+    // every batch number and expiry printed on the pack must be the same (box and strip)
+    const ocr = (v) => squash(v).replace(/o/g, '0').replace(/[il]/g, '1');      // O/0 and I/1 are easy to misread
+    const batches = [...new Map(arr(read.batch_numbers_seen).concat(batch ? [batch] : []).map((b) => [ocr(cleanBatch(b)), cleanBatch(b)])).entries()].filter(([k]) => k.length >= 3);
+    if (batches.length > 1) add('warn', `Different batch numbers are printed on this pack (${batches.map(([, v]) => v).join(', ')}). The box and the strip of a genuine pack carry the same batch number. Check the pack with a pharmacist.`);
+    const exps = [...new Set(arr(read.expiry_dates_seen).concat(read.expiry ? [read.expiry] : []).map(parseExpiry).filter(Boolean).map((d) => d.toISOString().slice(0, 7)))];
+    if (exps.length > 1) add('warn', `Different expiry dates are printed on this pack (${exps.join(', ')}). A genuine pack has one expiry date everywhere. Check the pack with a pharmacist.`);
+    const mfg = parseExpiry(read.mfg_date);
+    if (mfg && exp) {
+      const yrs = (exp - mfg) / (365.25 * 864e5);
+      if (yrs <= 0) add('fail', `The expiry date (${read.expiry}) is not after the manufacturing date (${read.mfg_date}). This is a sign of a changed or fake date. Do not use it.`);
+      else if (yrs > 5.1) add('warn', `The expiry date is more than 5 years after manufacture (${read.mfg_date} to ${read.expiry}). Most medicines last 2 to 3 years, so the date may have been changed.`);
+    }
+    if (mfg && mfg - now > 31 * 864e5) add('warn', `The manufacturing date (${read.mfg_date}) is in the future. Check the dates on the pack.`);
+    // comparison with DawaGuard's genuine reference pack
+    const rp = read.ref_check && D.refPacks?.find((p) => p.id === read.ref_check.id);
+    let refOk = null;   // every genuine detail seen, no fake sign: matches DawaGuard's genuine pack
+    if (rp) {
+      const label = `${rp.brand}${rp.strength ? ' ' + rp.strength : ''}`;
+      if (read.ref_check.failed) add('info', `DawaGuard has a genuine ${label} pack to compare with, but the comparison could not be run this time. Scan again to compare.`);
+      else {
+        const seen = new Map(read.ref_check.marks.map((x) => [x.id, x])), signs = new Map(read.ref_check.fake_signs.map((x) => [x.id, x]));
+        for (const k of rp.genuine_marks) {
+          const r = seen.get(k.id)?.seen || 'unclear';
+          if (r === 'yes') add('pass', `Has ${k.text} (${k.where || 'on the pack'}), like the genuine ${label} pack.`);
+          else if (r === 'no') add('fail', `Missing a detail of the genuine ${label} pack: ${k.text} (${k.where || 'on the pack'}). This pack does not match the genuine one. Do not use it; show it to a pharmacist and report it to DRAP.`);
+          else add('warn', `Could not check one detail of the genuine ${label} pack: ${k.text} (${k.where || 'on the pack'}). Take a clear photo of that part and scan again.`);
+        }
+        for (const k of rp.fake_signs) if (signs.get(k.id)?.seen === 'yes') add('fail', `This pack shows a sign found on known fake ${label} packs: ${k.text} (${k.where || 'on the pack'}). Do not use it; report it to DRAP.`);
+        // every genuine detail seen: a batch that couldn't be read is something to check, not a reason to call it fake
+        const allSeen = rp.genuine_marks.every((k) => seen.get(k.id)?.seen === 'yes') && !rp.fake_signs.some((k) => signs.get(k.id)?.seen === 'yes');
+        if (allSeen && rp.genuine_marks.length) {
+          refOk = { name: label, by: 'DawaGuard', date: rp.added, ref: true };
+          const nb = checks.find((c) => c.level === 'fail' && c.text.includes("This pack's batch number could not be read"));
+          if (nb) { nb.level = 'info'; nb.text = `DRAP has found fake ${rp.brand} with batch ${batchAl.map((a) => a.batch).join(', ')}. Check that your pack's batch number is not one of these.`; }
+        }
+        add('info', `Compared with DawaGuard's record of a genuine ${label} pack (${rp.source}, ${rp.added}).`);
+      }
+    }
     // verified list: medicines with a team guide or a recorded genuine pack need no batch or reg. number
-    const vf = vg ? { name: vg.title, by: vg.author, date: vg.date, guideId: vg.id } : vk ? { name: vk.name, by: 'DawaGuard', date: vk.added, pack: { name: vk.name, price: vk.price, batch: vk.batch } } : null;
+    const vf = vg ? { name: vg.title, by: vg.author, date: vg.date, guideId: vg.id } : vk ? { name: vk.name, by: 'DawaGuard', date: vk.added, pack: { name: vk.name, price: vk.price, batch: vk.batch } } : refOk;
     const realFail = checks.some((c) => c.level === 'fail' && c.kind !== 'expired');
     if (vf && !realFail) {
       for (const c of checks) {
@@ -250,8 +317,8 @@ export function createMed(D) {
         else if (c.text.startsWith('Expiry date not readable')) { c.level = 'info'; c.text = 'Expiry date not readable in the photo. Check it on the pack before use.'; }
         else if (c.text.startsWith('The text read as the batch number')) c.level = 'info';
       }
-      checks.unshift({ level: 'pass', text: `Verified: ${vf.name} is on DawaGuard's verified medicine list (added by ${vf.by}, ${vf.date}). No batch number needed.` });
-      if (regStatus === 'no_number' || regStatus === 'unconfirmed') regStatus = 'verified';
+      checks.unshift({ level: 'pass', text: vf.ref ? `Verified: this pack matches DawaGuard's genuine ${vf.name} pack.` : `Verified: ${vf.name} is on DawaGuard's verified medicine list (added by ${vf.by}, ${vf.date}). No batch number needed.` });
+      if (regStatus === 'no_number' || regStatus === 'unconfirmed' || regStatus === 'name_match') regStatus = 'verified';
     }
     const verdict = realFail ? 'DO_NOT_USE' : checks.some((c) => c.kind === 'expired') ? 'EXPIRED' : vf ? 'VERIFIED' : checks.some((c) => c.level === 'warn') ? 'CAUTION' : 'NO_WARNINGS';
     return { verdict, checks, regStatus, medicine: m ? { ...brief(m), packs: latestByPack(m.reg_no).map(({ history, src, ...p }) => p) } : null,
@@ -260,6 +327,6 @@ export function createMed(D) {
       guide: vg ? { id: vg.id, title: vg.title } : null };
   }
 
-  return { search, pricesFor, latestByPack, substitutes, findReg, alertsFor, alertsByBatch, alertsByMaker, guidesFor, verifiedGuide, packSameProduct, knownBatch, packsForProduct,
+  return { refPackFor, search, pricesFor, latestByPack, substitutes, findReg, alertsFor, alertsByBatch, alertsByMaker, guidesFor, verifiedGuide, packSameProduct, knownBatch, packsForProduct,
     verifiedMedicine, refSearch, refForGeneric, refPublic, shopFind, shopFor, medsForCondition, identified, isStrong, runChecks, brief, nameStr };
 }

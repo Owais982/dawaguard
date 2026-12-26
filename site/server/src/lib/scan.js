@@ -1,10 +1,11 @@
 // Scan flow: photo -> AI reads the pack -> DawaGuard's own checks decide the result.
 // Stateless: follow-up steps (typed batch, corrected expiry) send back the "read" object.
-import { VISION_PROMPT } from '../ai/prompts.js';
+import { VISION_PROMPT, REF_PROMPT } from '../ai/prompts.js';
 import { squash, cleanBatch, batchError, parseExpiry } from './text.js';
 
 const STR_FIELDS = ['brand', 'generic_salt', 'strength', 'dosage_form', 'manufacturer', 'reg_no', 'batch_no', 'mfg_date', 'expiry', 'pack_size', 'batch_raw'];
 const BOOL_FIELDS = ['retail_price_printed', 'is_loose', 'is_medicine_pack', 'batch_typed', 'expiry_typed'];
+const LIST_FIELDS = ['physical_concerns', 'spelling_errors', 'batch_numbers_seen', 'expiry_dates_seen', 'expiry_concerns', 'seal_concerns', 'registration_concerns', 'parts_disagree'];
 
 /* keep only known fields with sane sizes: the read object also comes back from the browser */
 export function cleanRead(r) {
@@ -12,7 +13,13 @@ export function cleanRead(r) {
   for (const k of STR_FIELDS) if (r[k] != null && r[k] !== '') o[k] = String(r[k]).slice(0, 160);
   for (const k of BOOL_FIELDS) if (typeof r[k] === 'boolean') o[k] = r[k];
   if (Number.isFinite(+r.mrp_printed_pkr) && +r.mrp_printed_pkr > 0) o.mrp_printed_pkr = +r.mrp_printed_pkr;
-  for (const k of ['physical_concerns', 'spelling_errors']) if (Array.isArray(r[k])) o[k] = r[k].filter((x) => typeof x === 'string').slice(0, 8).map((x) => x.slice(0, 200));
+  for (const k of LIST_FIELDS) if (Array.isArray(r[k])) o[k] = r[k].filter((x) => typeof x === 'string' && x.trim()).slice(0, 8).map((x) => x.slice(0, 200));
+  const rc = r.ref_check;   // result of the reference-pack comparison: kept so the follow-up steps (typed batch, expiry) keep it
+  if (rc && typeof rc === 'object' && /^[a-z0-9-]{1,40}$/i.test(rc.id || '')) {
+    const one = (x) => x && typeof x === 'object' && /^[a-z0-9-]{1,40}$/i.test(x.id || '') && ['yes', 'no', 'unclear'].includes(x.seen) ? { id: x.id, seen: x.seen, note: typeof x.note === 'string' ? x.note.slice(0, 120) : '' } : null;
+    o.ref_check = { id: rc.id, marks: (Array.isArray(rc.marks) ? rc.marks : []).map(one).filter(Boolean).slice(0, 12), fake_signs: (Array.isArray(rc.fake_signs) ? rc.fake_signs : []).map(one).filter(Boolean).slice(0, 12) };
+    if (rc.failed === true) o.ref_check.failed = true;
+  }
   return o;
 }
 
@@ -32,6 +39,14 @@ export async function scanPhotos(ai, med, images, lang = 'en') {
   const info = out?.info && typeof out.info === 'object' ? out.info : null;
   if (raw.is_medicine_pack === false || (!raw.brand && !raw.generic_salt && !raw.batch_no && !raw.reg_no)) return { status: 'no_pack', read: cleanRead(raw) };
   const read = prepareRead(raw);
+  // a genuine reference pack exists for this medicine: a second look at the same photos for its details
+  const ref = med.refPackFor(read);
+  if (ref && read.is_loose !== true) {
+    try {
+      const rc = await ai.json({ prompt: REF_PROMPT(ref), images });
+      read.ref_check = cleanRead({ ref_check: { id: ref.id, marks: rc?.marks, fake_signs: rc?.fake_signs } }).ref_check || { id: ref.id, marks: [], fake_signs: [] };
+    } catch { read.ref_check = { id: ref.id, marks: [], fake_signs: [], failed: true }; }
+  }
   if (!read.batch_no && !med.isStrong(read) && !med.identified(read)) return { status: 'need_batch', read, info };
   return result(med, read, info);
 }

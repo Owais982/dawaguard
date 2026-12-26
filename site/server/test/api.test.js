@@ -111,3 +111,13 @@ test('security headers: camera allowed only for this site, Google Maps frames on
   assert.match(r.headers.get('permissions-policy'), /camera=\(self\)/);
   assert.match(r.headers.get('content-security-policy'), /frame-src https:\/\/www\.google\.com/);
 });
+
+test('scan: Brexin photo is compared with the genuine reference pack (second AI look)', async () => {
+  const p = (ref) => 'data:application/json;base64,' + Buffer.from(JSON.stringify({ read: { brand: 'Brexin', strength: '20 mg', dosage_form: 'Tablets', batch_no: 'BX1234', expiry: '06/2099', retail_price_printed: true }, ref })).toString('base64');
+  let r = (await A.call('POST', '/api/ai/scan', { images: [p({ marks: [{ id: 'bml', seen: 'no', note: 'no BML on the front' }] })] })).data;
+  assert.equal(r.status, 'result'); assert.equal(r.verdict, 'DO_NOT_USE'); assert.equal(r.read.ref_check.marks[0].seen, 'no');
+  // the typed-batch step keeps the comparison
+  const b = (await A.call('POST', '/api/ai/scan/batch', { read: r.read, batch: 'BX1234' })).data; assert.equal(b.verdict, 'DO_NOT_USE');
+  r = (await A.call('POST', '/api/ai/scan', { images: [p({ marks: [{ id: 'bml', seen: 'yes' }] })] })).data;
+  assert.notEqual(r.verdict, 'DO_NOT_USE'); assert.match(r.checks.map((c) => c.text).join('\n'), /like the genuine Brexin/);
+});

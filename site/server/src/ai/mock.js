@@ -1,15 +1,18 @@
 // Free test mode: no AI account. Lets the whole site run and be tested before an AI service is chosen.
-// - Pack reading: if the "photo" is a JSON text file ({"read": {...}}), that is used as what the AI read
+// - Pack reading: if the "photo" is a JSON text file ({"read": {...}, "ref": {...}}), that is used as what the AI read
+//   ("ref": its answer to the reference-pack comparison)
 //   (this is how the automated tests drive the scanner). A real photo gets "test mode" (nothing read).
 // - Chat: finds the medicine data with the same tools the real AI uses and lists what it found.
 import { runTool } from './tools.js';
 import { AiError } from './util.js';
 
 export function createMock() {
-  async function json({ images = [] }) {
+  async function json({ prompt = '', images = [] }) {
     const im = images[0];
     if (im && /json|text\/plain/.test(im.mime)) {
-      try { return JSON.parse(Buffer.from(im.data, 'base64').toString('utf8')); } catch { /* fall through */ }
+      let j = null; try { j = JSON.parse(Buffer.from(im.data, 'base64').toString('utf8')); } catch { /* fall through */ }
+      // the reference-pack comparison: the test file's "ref" is what the AI answered
+      if (j) return prompt.startsWith('REFERENCE CHECK') ? (j.ref || { marks: [], fake_signs: [] }) : j;
     }
     if (images.length) throw new AiError('test_mode', 'Test mode: no AI service is connected, so photos cannot be read yet.');
     return { identified: false };

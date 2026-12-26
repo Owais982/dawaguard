@@ -11,7 +11,7 @@ const MEHFOOZ = 'https://play.google.com/store/search?q=Mehfooz%20Dawa&c=apps';
 const LOOK = { VERIFIED: 'ok', NO_WARNINGS: 'ok', CAUTION: 'warn', EXPIRED: 'bad', DO_NOT_USE: 'bad' };
 const WORD = { VERIFIED: 'vVERIFIED', NO_WARNINGS: 'vREGISTERED', CAUTION: 'vCAUTION', EXPIRED: 'vEXPIRED', DO_NOT_USE: 'vDO_NOT_USE' };
 const SAY = { VERIFIED: 'sVERIFIED', NO_WARNINGS: 'sREGISTERED', CAUTION: 'sCAUTION', EXPIRED: 'sEXPIRED', DO_NOT_USE: 'sDO_NOT_USE' };
-const REG = { verified: ['regVerified', 'ok'], registered: ['regRegistered', 'ok'], unconfirmed: ['regUnconfirmed', 'warn'], mismatch: ['regMismatch', 'bad'], no_number: ['regNoNumber', 'warn'] };
+const REG = { verified: ['regVerified', 'ok'], registered: ['regRegistered', 'ok'], name_match: ['regInList', 'ok'], unconfirmed: ['regUnconfirmed', 'warn'], mismatch: ['regMismatch', 'bad'], no_number: ['regNoNumber', 'warn'] };
 const MARK = { pass: ['✓', 'text-ok'], warn: ['!', 'text-warn'], fail: ['✕', 'text-bad'], info: ['i', 'text-info'] };
 const BANNER = { ok: 'from-ok to-[#16a37f]', warn: 'from-warn to-[#c98a12]', bad: 'from-bad to-rose' };
 

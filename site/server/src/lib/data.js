@@ -1,6 +1,6 @@
 // Loads DawaGuard's medicine data (built by data/build_all.py) into memory once at start-up.
 // The data is read-only: DRAP list + prices, DRAP alerts, medicine reference, shop prices,
-// team guides, recorded genuine packs and the condition index.
+// team guides, recorded genuine packs, reference packs (what a genuine box looks like) and the condition index.
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -48,6 +48,14 @@ export function loadData(dir = process.env.DATA_DIR || DEFAULT_DIR) {
   for (const f of new Set(Object.values(manifest.shop.shards))) {
     for (const x of readJson(dir, f).items) if (!shopIds.has(x.id)) { shopIds.add(x.id); shop.push({ ...x, k: squash(x.name) }); }
   }
+  // reference packs: hand-written file, kept out of the generated data (data/build_all.py never touches it)
+  const okId = (v) => typeof v === 'string' && /^[a-z0-9-]{1,40}$/i.test(v);
+  const okMark = (k) => k && okId(k.id) && typeof k.text === 'string' && k.text.trim();
+  const refPacks = existsSync(join(dir, 'reference-packs.json'))
+    ? (readJson(dir, 'reference-packs.json').items || []).filter((p) => okId(p.id) && p.brand)
+      .map((p) => ({ ...p, genuine_marks: (p.genuine_marks || []).filter(okMark), fake_signs: (p.fake_signs || []).filter(okMark) }))
+      .filter((p) => p.genuine_marks.length || p.fake_signs.length)
+    : [];
   const maps = {};
   for (const [city, m] of Object.entries(manifest.maps || {})) if (m?.file && existsSync(join(dir, m.file.replace(/^data\//, '')))) maps[city] = readJson(dir, m.file);
 
@@ -57,7 +65,7 @@ export function loadData(dir = process.env.DATA_DIR || DEFAULT_DIR) {
     medicines: list.medicines, prices: list.prices, byReg, pricesByReg,
     meta: { label: list.label, date: list.date, sources: list.sources },
     alerts, alertsMeta: { url: alertsJson.url, source: alertsJson.source, updated: alertsJson.updated },
-    guides, packs, conditions, ref, refById, shop,
+    guides, packs, conditions, ref, refById, shop, refPacks,
     shopMeta: { checked: manifest.shop.checked || '', note: manifest.shop.note || '', shops: manifest.shop.shops || {} },
     refNote: manifest.ref.note || '', maps,
   };

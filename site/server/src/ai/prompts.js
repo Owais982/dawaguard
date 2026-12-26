@@ -87,9 +87,27 @@ Return only JSON:
 {"read": {"brand": string|null, "generic_salt": string|null, "strength": string|null, "dosage_form": string|null, "manufacturer": string|null,
   "reg_no": string|null (number after "Reg. No."/"Reg #"/"DRAP Reg", exactly as printed incl. leading zeros), "batch_no": string|null, "mfg_date": string|null,
   "expiry": string|null (the EXPIRY date only, printed after "Exp"/"Expiry"/"Use before"; never the manufacturing date "Mfg"/"MFD"; as printed), "pack_size": string|null, "mrp_printed_pkr": number|null,
-  "physical_concerns": string[] (visible problems only: blurred/uneven print, stickers over price/expiry/batch, damaged or resealed pack, colours or fonts that look off; empty if none),
-  "spelling_errors": string[] (misspelled words on the pack, e.g. "Paracetmol"; empty if none),
+  "physical_concerns": string[] (visible print and packaging quality problems only: blurred, smudged or uneven print, low-quality or pixelated printing, colours or fonts that look off, misaligned text, flimsy or badly cut box; empty if none),
+  "spelling_errors": string[] (spelling or grammar mistakes printed on the pack, English or Urdu, e.g. "Paracetmol", "Tablet's"; quote the wrong words; empty if none),
+  "batch_numbers_seen": string[] (EVERY batch number printed anywhere in the photos: box, strip, label, each as printed, one entry per place it appears),
+  "expiry_dates_seen": string[] (EVERY expiry date printed anywhere in the photos, each as printed, one entry per place),
+  "expiry_concerns": string[] (signs the expiry or batch was changed: sticker over it, overprinted or reprinted date, a different font, ink or colour from the rest of the print, scratched or rubbed area; empty if none),
+  "seal_concerns": string[] (broken, torn, cut, re-glued or missing seals or flaps, pushed-through or resealed blister pockets, foil peeled back; empty if none),
+  "registration_concerns": string[] (registration details that look wrong: "Reg. No." label with the number missing, number covered, smudged or altered, unusual format; empty if none),
+  "parts_disagree": string[] (differences BETWEEN parts of the pack, e.g. the strip and the box show a different brand spelling, strength, manufacturer, batch or expiry; empty if none or only one part is visible),
   "retail_price_printed": boolean|null (true if a retail price / MRP / "Rs." price is printed; null if that side is not visible),
   "is_loose": boolean (true if the photo shows only loose tablets/capsules without any strip, blister or box),
   "is_medicine_pack": boolean (false if no medicine pack, strip or label is visible in the photo, e.g. a hand, a wall or a blurred frame)},
  "info": ${INFO_SCHEMA}}`;
+
+/* second look, only for medicines with a reference pack: does this pack have the genuine pack's details? */
+export const REF_PROMPT = (p) => `REFERENCE CHECK. You compare photos of a medicine pack with notes about the GENUINE ${p.brand}${p.strength ? ' ' + p.strength : ''} pack.
+For each detail, look carefully at the photos and answer:
+- "yes": the detail is clearly visible on this pack, as described.
+- "no": the place where the detail should be IS clearly visible in the photos, and the detail is not there (or is clearly different).
+- "unclear": that part of the pack is not in the photos, is too small, blurred or hidden by glare, or you are not sure.
+Never answer "no" for a part of the pack that is not clearly visible. When unsure, answer "unclear".
+Genuine details:
+${p.genuine_marks.map((k) => `- id "${k.id}": ${k.text}. Where: ${k.where || 'anywhere on the pack'}`).join('\n')}
+${p.fake_signs.length ? `Details seen on KNOWN FAKES of this medicine (answer "yes" only if this pack clearly shows it):\n${p.fake_signs.map((k) => `- id "${k.id}": ${k.text}. Where: ${k.where || 'anywhere on the pack'}`).join('\n')}` : ''}
+Return only JSON: {"marks": [{"id": string, "seen": "yes"|"no"|"unclear", "note": string (under 15 words: what you saw)}], "fake_signs": [{"id": string, "seen": "yes"|"no"|"unclear", "note": string}]}`;

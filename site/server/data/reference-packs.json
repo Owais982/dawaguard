@@ -1,0 +1,24 @@
+{
+  "about": "Genuine packs DawaGuard compares scans against. Edit by hand: one entry per product (brand + strength + form). genuine_marks = details only the real pack has; fake_signs = details seen on known fakes. Each needs a short id (letters, digits, -), where it is, and what to look for in plain words.",
+  "items": [
+    {
+      "id": "brexin-20mg-tablet",
+      "brand": "Brexin",
+      "generic": "Piroxicam-beta-cyclodextrin",
+      "strength": "20 mg",
+      "form": "Tablet",
+      "maker": "Chiesi",
+      "pack": "20 scored tablets",
+      "source": "DawaGuard team, compared with a genuine pack",
+      "added": "2026-12-26",
+      "genuine_marks": [
+        {
+          "id": "bml",
+          "where": "front of the box, left side, below the Urdu name",
+          "text": "the letters \"BML\" printed sideways (rotated, reading top to bottom) in large thin letters"
+        }
+      ],
+      "fake_signs": []
+    }
+  ]
+}

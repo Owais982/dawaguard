@@ -75,3 +75,68 @@ test('typed batch flow: refused for unknown products, accepted for strong reads 
   assert.equal(withBatch(D, med, { expiry: '06/2028' }, alertBatch).verdict, 'DO_NOT_USE', 'name unreadable + DRAP alert batch');
   assert.equal(withBatch(D, med, { brand: 'Zyxorin', generic_salt: 'Paracetamol', strength: '500mg', expiry: '06/2028' }, 'AB1234').status, 'result');
 });
+
+test('Panadol 500 found by name however the pack prints it; Panadol Ultra known from medicine info', () => {
+  const base = { generic_salt: 'Paracetamol', strength: '500mg', expiry: '12/2099' };
+  for (const r of [{ brand: 'Panadol', dosage_form: 'Tablets' }, { brand: 'Panadol 500mg', dosage_form: 'Tablet' }, { brand: 'Panadol', dosage_form: 'Caplets' }, { brand: 'Panadol', dosage_form: 'Film coated tablets', reg_no: '000498' }]) {
+    const o = med.runChecks({ ...base, ...r });
+    assert.equal(o.medicine?.reg_no, '101138', JSON.stringify(r));
+    assert.ok(med.identified({ ...base, ...r }));
+  }
+  assert.equal(med.runChecks({ ...base, brand: 'Panadol', reg_no: '000498' }).regStatus, 'unconfirmed');
+  const adv = med.runChecks({ ...base, brand: 'Panadol Advance', dosage_form: 'Tablets' });
+  assert.equal(adv.medicine, null, 'a different Panadol product is not matched by its first word');
+  const u = { brand: 'Panadol Ultra', generic_salt: 'Paracetamol + Ibuprofen', strength: '250mg + 125mg', dosage_form: 'Tablets', expiry: '12/2099' };
+  assert.ok(med.identified(u));
+  const o = med.runChecks(u);
+  assert.equal(o.medicine, null);
+  assert.ok(o.checks.some((c) => /Panadol Ultra \(Paracetamol \+ ibuprofen\) is in DawaGuard's medicine information/.test(c.text)));
+  assert.equal(med.refSearch('panadol ultra')[0].x.n, 'Paracetamol + ibuprofen');
+});
+
+test('pack checks: spelling, changed expiry, seals, registration, parts that disagree, batch and expiry on box vs strip, dates', () => {
+  const r = scan({ ...base, brand: 'Dicloran', strength: '50mg', batch_no: 'DC1234', mfg_date: '01/2026',
+    spelling_errors: ['"Tablts"'], expiry_concerns: ['sticker over the expiry date'], seal_concerns: ['flap re-glued'],
+    registration_concerns: ['Reg. No. label but no number'], parts_disagree: ['strip says Dicloran, box says Dicloren'],
+    batch_numbers_seen: ['DC1234', 'DC9876'], expiry_dates_seen: ['06/2028', '06/2027'] });
+  const t = texts(r);
+  for (const re of [/Spelling or grammar mistake on the pack: "Tablts"/, /expiry or batch may have been changed: sticker/, /Seal or blister: flap re-glued/,
+    /Registration details: Reg. No. label/, /parts of the pack don't agree/, /Different batch numbers .*DC1234, DC9876/, /Different expiry dates .*2028-06, 2027-06/]) assert.match(t, re);
+  assert.notEqual(r.verdict, 'DO_NOT_USE');
+  // O/0 and I/1 misreads are not a different batch
+  assert.doesNotMatch(texts(scan({ ...base, brand: 'Dicloran', strength: '50mg', batch_no: 'DC1O34', batch_numbers_seen: ['DC1034', 'dc1o34'] })), /Different batch numbers/);
+  // expiry before manufacture: do not use; 7 years: warning
+  assert.equal(scan({ ...base, brand: 'Dicloran', strength: '50mg', mfg_date: '08/2028', expiry: '06/2028' }).verdict, 'DO_NOT_USE');
+  assert.match(texts(scan({ ...base, brand: 'Dicloran', strength: '50mg', mfg_date: '01/2021', expiry: '06/2028' })), /more than 5 years after manufacture/);
+});
+
+test('reference pack (Brexin): genuine mark seen, missing, unclear; other medicines untouched', () => {
+  const b = { brand: 'Brexin', generic_salt: 'Piroxicam-beta-cyclodextrin', strength: '20 mg', dosage_form: 'Tablets', manufacturer: 'Chiesi', batch_no: 'BX1234', expiry: '06/2028', retail_price_printed: true };
+  assert.equal(med.refPackFor(b)?.id, 'brexin-20mg-tablet');
+  assert.equal(med.refPackFor({ ...b, strength: '10 mg' }), null, 'another strength has no reference');
+  assert.equal(med.refPackFor({ brand: 'Panadol' }), null);
+  const withMark = (seen) => scan({ ...b, ref_check: { id: 'brexin-20mg-tablet', marks: [{ id: 'bml', seen }], fake_signs: [] } });
+  const yes = withMark('yes'); assert.notEqual(yes.verdict, 'DO_NOT_USE'); assert.match(texts(yes), /Has the letters "BML" .* like the genuine Brexin 20 mg pack/);
+  const no = withMark('no'); assert.equal(no.verdict, 'DO_NOT_USE'); assert.match(texts(no), /Missing a detail of the genuine Brexin 20 mg pack/);
+  const un = withMark('unclear'); assert.notEqual(un.verdict, 'DO_NOT_USE'); assert.match(texts(un), /Could not check one detail .* Take a clear photo/);
+  assert.match(texts(scan({ ...b, ref_check: { id: 'brexin-20mg-tablet', failed: true } })), /comparison could not be run/);
+  // a DRAP fake batch of Brexin is still caught
+  assert.equal(scan({ ...b, batch_no: 'W68C', ref_check: { id: 'brexin-20mg-tablet', marks: [{ id: 'bml', seen: 'yes' }] } }).verdict, 'DO_NOT_USE');
+});
+
+test('genuine Brexin with the batch not in the photo: check the batch, not "do not use"; fake look-alike stays "do not use"', () => {
+  const b = { brand: 'Brexin', strength: '20 mg', dosage_form: 'Scored tablets', manufacturer: 'Chiesi', retail_price_printed: true };
+  const real = scan({ ...b, ref_check: { id: 'brexin-20mg-tablet', marks: [{ id: 'bml', seen: 'yes' }] } });
+  assert.equal(real.verdict, 'VERIFIED', texts(real)); assert.equal(real.regStatus, 'verified');
+  assert.match(texts(real), /Verified: this pack matches DawaGuard's genuine Brexin 20 mg pack/); assert.match(texts(real), /fake Brexin with batch W68C, 1207863. Check that your pack/);
+  const fake = scan({ ...b, ref_check: { id: 'brexin-20mg-tablet', marks: [{ id: 'bml', seen: 'no' }] } });
+  assert.equal(fake.verdict, 'DO_NOT_USE'); assert.match(texts(fake), /DRAP has found fake or unsafe Brexin .* do not use it/);
+  const unsure = scan({ ...b, ref_check: { id: 'brexin-20mg-tablet', marks: [{ id: 'bml', seen: 'unclear' }] } });
+  assert.equal(unsure.verdict, 'DO_NOT_USE', 'nothing seen and fake batches exist: as before');
+  // Panadol found by name: no warning for a registration number the photo didn't show
+  const p = scan({ brand: 'Panadol', strength: '500mg', dosage_form: 'Tablets', expiry: '06/2028', retail_price_printed: true });
+  assert.match(texts(p), /genuine pack prints DRAP Reg. No. 101138/); assert.doesNotMatch(texts(p), /Every medicine registered in Pakistan must print one/);
+  assert.equal(p.verdict, 'NO_WARNINGS', texts(p)); assert.equal(p.regStatus, 'name_match');
+  // a medicine nobody can identify still gets the warnings
+  assert.equal(scan({ brand: 'Zyxorin', strength: '5mg', dosage_form: 'Tablets', retail_price_printed: true }).verdict, 'CAUTION');
+});
